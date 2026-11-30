@@ -20,3 +20,6 @@ last_updated: 2026-11-30
 | D-13 | 30 Nov | Design revamp after owner review: dark navy site + paper readiness pack (`.paper` token scope), Geist + IBM Plex Mono, shadcn (Base UI) + Magic UI, landing page at `/`, app at `/start`. Supersedes D-06 | Owner: first build looked unfinished; needed a real landing | Light-only paper UI |
 | D-14 | 30 Nov | Hero uses an SVG dotted world map (dotted-map) with India → destination routes instead of the WebGL cobe globe | Globe rendered as a blank disc without GPU; SVG renders everywhere | cobe globe |
 | D-15 | 30 Nov | Landing footer = 21st.dev Halftone Wordmark Footer reused from the team's Paradigm build | Owner asked for it | — |
+| D-16 | 30 Nov | Light neutral product UI (white, near-black, black primary; green = cleared/money, red = risk). Supersedes D-13 colours | Owner: cream/gold read as generic; wanted product-level SaaS | Dark navy |
+| D-17 | 30 Nov | Hero = 21st.dev "RevOps Pipeline Hero" (wrapcoders, id 47782) fed with our inputs → classify → pack → hand-off | Shows the product's real flow in the first screen | Dotted map hero |
+| D-18 | 30 Nov | App routes in an `(app)` group with our own sidebar shell; 21st "Dashboard Shell" (43212) not used: its helper file isn't served by the CLI | Ships today without another download | 21st shell |
