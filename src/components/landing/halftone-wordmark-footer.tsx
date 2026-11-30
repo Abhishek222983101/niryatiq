@@ -184,7 +184,7 @@ export default function HalftoneWordmarkFooter({
       m.font = `${o.fontWeight} 100px ${o.fontFamily}`
       const word = o.wordmark || " "
       // Fit to width, but never taller than the band under the link columns.
-      const fit = Math.min(hwfFitSize(m.measureText(word).width, w * 0.93), h * 0.5)
+      const fit = Math.min(hwfFitSize(m.measureText(word).width, w * 0.94), h * 0.6)
       m.font = `${o.fontWeight} ${fit}px ${o.fontFamily}`
       const box = m.measureText(word)
       const cap = box.actualBoundingBoxAscent || fit * 0.72

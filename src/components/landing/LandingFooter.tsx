@@ -10,7 +10,7 @@ export function LandingFooter() {
   const [h, setH] = useState(640);
   useEffect(() => {
     // Height = link block + one wordmark line, so there is no dead band between them.
-    const size = () => setH(window.innerWidth < 768 ? 660 : Math.round(250 + 0.22 * window.innerWidth));
+    const size = () => setH(window.innerWidth < 768 ? 660 : Math.round(262 + 0.22 * window.innerWidth));
     size();
     setFf(getComputedStyle(document.body).fontFamily);
     window.addEventListener("resize", size);
