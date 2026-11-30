@@ -6,6 +6,7 @@ import { useState } from "react";
 import { BookOpenCheck, ChevronsUpDown, FileScan, LayoutList, Menu, MessagesSquare, PanelLeftClose, PanelLeftOpen, Plus, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Mark } from "@/components/site/Mark";
+import { ThemeToggle } from "@/components/site/ThemeToggle";
 
 type Item = { href: string; label: string; icon: typeof Plus; soon?: boolean; match?: (p: string) => boolean };
 
@@ -88,6 +89,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <span className="truncate font-medium">{title}</span>
           </nav>
           <div className="ml-auto flex items-center gap-2">
+            <ThemeToggle className="size-8" />
             <span className="hidden items-center gap-2 rounded-md border border-hairline px-2.5 py-1 font-mono text-[12px] text-muted-foreground sm:inline-flex">
               <span className="size-1.5 rounded-full bg-[var(--good)]" /> Rules as of 30 Nov 2026
             </span>

@@ -138,6 +138,7 @@ export function LandingHero() {
       destinations={DESTS}
       presets={PRESETS}
       defaultPresetId="tshirts-uk"
+      showPartnerStrip={false}
       backedByLabel="Rules are read from"
       partners={PARTNERS}
       animatePulses

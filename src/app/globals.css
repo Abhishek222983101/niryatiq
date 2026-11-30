@@ -54,11 +54,54 @@
   color-scheme: light;
 }
 
-/* The readiness pack: a crisp document sheet. */
-.paper {
+.dark {
+  --bg: #0b0b0c;
+  --surface: #121214;
+  --surface-2: #1a1a1d;
+  --ink: #ededef;
+  --ink-muted: #a1a1aa;
+  --hairline: rgb(237 237 239 / 0.08);
+  --hairline-strong: rgb(237 237 239 / 0.14);
+  --brand: #ededef;
+  --brand-hover: #ffffff;
+  --brand-ink: #0b0b0c;
+  --brand-soft: rgb(237 237 239 / 0.06);
+  --good: #3fd08f;
+  --good-soft: rgb(63 208 143 / 0.12);
+  --warn: #f0b44a;
+  --warn-soft: rgb(240 180 74 / 0.12);
+  --risk: #f4766a;
+  --risk-soft: rgb(244 118 106 / 0.12);
+  --stamp: #9bb2f4;
+  color-scheme: dark;
+}
+
+/* The readiness pack: a crisp document sheet, always paper-light (a document on the desk). */
+.paper,
+.dark .paper {
+  --bg: #fafafa;
   --surface: #ffffff;
   --surface-2: #f6f6f7;
+  --ink: #09090b;
+  --ink-muted: #5f6068;
+  --hairline: rgb(9 9 11 / 0.07);
+  --hairline-strong: rgb(9 9 11 / 0.13);
+  --brand: #09090b;
+  --brand-hover: #27272a;
+  --brand-ink: #ffffff;
+  --good: #0f7b4b;
+  --good-soft: rgb(15 123 75 / 0.09);
+  --warn: #92560a;
+  --warn-soft: rgb(180 110 20 / 0.1);
+  --risk: #c2261b;
+  --risk-soft: rgb(194 38 27 / 0.07);
+  --stamp: #1f47b8;
+  --foreground: #09090b;
+  --muted-foreground: #5f6068;
+  --card: #ffffff;
+  --border: rgb(9 9 11 / 0.13);
   color: var(--ink);
+  color-scheme: light;
 }
 
 @theme inline {
@@ -100,7 +143,8 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-allo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
   --ease-out-soft: var(--ease);
 
@@ -132,6 +176,7 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-sans);
+    font-variation-settings: "ROND" 12;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -155,4 +200,14 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Editorial serif for page and section headlines. */
+.font-display,
+h1.display,
+h2.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-optical-sizing: auto;
 }

@@ -6,11 +6,13 @@ import { ArrowRight, Menu } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { Mark } from "./Mark";
+import { ThemeToggle } from "./ThemeToggle";
 
 const LINKS = [
   { href: "/#how", label: "How it works" },
   { href: "/#features", label: "What you get" },
   { href: "/#trust", label: "Why trust it" },
+  { href: "/#pricing", label: "Pricing" },
   { href: "/sources", label: "Sources" },
 ];
 
@@ -43,6 +45,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           {(
             <Link
               href="/start"

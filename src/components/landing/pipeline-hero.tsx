@@ -1235,7 +1235,7 @@ export function RevopsPipelineHero({
         {/* Hero Copy and Primary CTA */}
         <div className="relative z-10 mx-auto max-w-4xl px-4 pt-8 text-center sm:px-6 lg:pt-10">
           {eyebrow && <div className="mb-5 flex justify-center">{eyebrow}</div>}
-          <h1 className="mx-auto max-w-2xl text-4xl font-semibold tracking-[-0.035em] text-foreground text-balance sm:text-5xl lg:text-[60px] lg:leading-[1.04]">
+          <h1 className="font-display mx-auto max-w-3xl text-[44px] leading-[1.02] text-foreground text-balance sm:text-6xl lg:text-[76px] lg:leading-[0.98]">
             {headline}
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-muted-foreground sm:text-[17px]">
