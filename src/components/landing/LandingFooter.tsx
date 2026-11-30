@@ -8,17 +8,17 @@ export function LandingFooter() {
   const [ff, setFf] = useState<string | null>(null);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- one read of the resolved font after mount
   useEffect(() => setFf(getComputedStyle(document.body).fontFamily), []);
-  if (!ff) return <div style={{ height: 560 }} aria-hidden />;
+  if (!ff) return <div style={{ height: 600 }} aria-hidden />;
   return (
     <HalftoneWordmarkFooter
-      wordmark="niryatiq"
+      wordmark="paradigm"
       fontFamily={ff}
       monoFamily={ff}
-      height="560px"
+      height="600px"
       crop={0}
       palette={{ background: "#0a0f1a", ink: "#e9edf3", warm: "#f39237" }}
-      label="LogiTHON 3.0 · Problem statement 2"
-      meta="Advisory tool for Indian exporters. Rules as of 30 Nov 2026; check the source before you file."
+      label="NiryatIQ by Team Paradigm"
+      meta="Built for LogiTHON 3.0, problem statement 2. Advisory tool; rules as of 30 Nov 2026, check the source before you file."
       columns={[
         { title: "Product", links: [{ label: "Check a shipment", href: "/start" }, { label: "Sample pack: apparel to the UK", href: "/ship/demo-ramesh" }, { label: "Sample pack: steel to Germany", href: "/ship/demo-priya" }] },
         { title: "Trust", links: [{ label: "Every source we use", href: "/sources" }, { label: "How the AI is kept honest", href: "/#trust" }, { label: "Questions", href: "/#faq" }] },
