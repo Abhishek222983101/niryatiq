@@ -65,7 +65,7 @@ function OutputBox({ i, step, reduce }: { i: number; step: Step; reduce: boolean
     <div className={cn("flex h-full min-w-0 flex-col justify-center border bg-surface px-3 transition-colors duration-500", on ? "border-hairline-strong" : "border-hairline")}>
       <span className={cn("block truncate text-[13px] leading-5 transition-colors duration-500", !on && "text-muted-foreground")}><span className="md:hidden">{o.s}</span><span className="hidden md:inline">{o.k}</span></span>
       <span className="flex items-center justify-between gap-2">
-        <span className="hidden min-w-0 truncate text-[12px] leading-5 text-muted-foreground md:block">{on ? o.v : "waiting for the rules"}</span>
+        <span className="hidden min-w-0 truncate text-[12px] leading-5 text-muted-foreground md:block">{on ? o.v : "waiting…"}</span>
         <motion.span
           initial={false}
           animate={{ opacity: on ? 1 : 0, scale: on ? 1 : 1.35 }}

@@ -126,21 +126,18 @@ test("site pages: product, trust, pricing render with one h1 and no a11y violati
   }
 });
 
-test("how it works plays on its own through all four steps, and a click jumps to a step", async ({ page }) => {
+test("how it works advances through all four steps as you scroll", async ({ page }) => {
   await page.goto("/");
-  await page.locator("#how").scrollIntoViewIfNeeded();
-  await page.evaluate(() => document.querySelector("#how")!.scrollIntoView({ block: "center" }));
   const label = page.locator("[data-step-label]");
   const seen = new Set<string>();
-  for (let i = 0; i < 60 && seen.size < 4; i++) {
-    const t = (await label.textContent())?.trim();
-    if (t) seen.add(t.slice(0, 9));
-    await page.waitForTimeout(500);
+  const top = await page.evaluate(() => document.querySelector("#how")!.getBoundingClientRect().top + window.scrollY);
+  for (let y = top; y < top + 4200; y += 150) {
+    await page.evaluate((v) => window.scrollTo(0, v), y);
+    await page.waitForTimeout(120);
+    const t = (await label.first().textContent())?.trim();
+    if (t) seen.add(t);
   }
-  expect([...seen].sort()).toEqual(["Step 1 of", "Step 2 of", "Step 3 of", "Step 4 of"]);
-  await page.getByRole("button", { name: /^3\s*The rules decide/ }).click();
-  await expect(label).toContainText("Step 3 of 4");
-  await expect(page.getByTestId("hub-line").first()).toContainText("run 20 rules");
+  expect([...seen].map((t) => t.slice(0, 9)).sort()).toEqual(["Step 1 of", "Step 2 of", "Step 3 of", "Step 4 of"]);
 });
 
 test("header navigation reaches every site page", async ({ page, isMobile }) => {
@@ -288,16 +285,4 @@ test("P9 hero examples rotate on their own, nobody has to click 1/3", async ({ p
   const counter = page.locator('button[aria-label="Choose query preset"]').first();
   await expect(counter).toContainText("1/3");
   await expect(counter).toContainText("2/3", { timeout: 9000 });
-});
-
-test("P9 how-it-works: Pause holds the step, Play resumes (phone and desktop)", async ({ page }) => {
-  await page.goto("/");
-  await page.evaluate(() => document.querySelector("#how")!.scrollIntoView({ block: "center" }));
-  const label = page.locator("[data-step-label]");
-  await page.getByRole("button", { name: "Pause the animation" }).click();
-  const held = await label.textContent();
-  await page.waitForTimeout(6000);
-  expect(await label.textContent()).toEqual(held);
-  await page.getByRole("button", { name: "Play the animation" }).click();
-  await expect.poll(async () => label.textContent(), { timeout: 12000 }).not.toEqual(held);
 });

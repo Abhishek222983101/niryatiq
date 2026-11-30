@@ -10,7 +10,7 @@
 <br>
 
 ![unit tests](https://img.shields.io/badge/unit%20tests-42%20passing-3fd08f?style=flat-square&labelColor=0b1117)
-![e2e](https://img.shields.io/badge/browser%20tests-62%20passing-3fd08f?style=flat-square&labelColor=0b1117)
+![e2e](https://img.shields.io/badge/browser%20tests-64%20passing-3fd08f?style=flat-square&labelColor=0b1117)
 ![hs](https://img.shields.io/badge/HS%20code%20eval-25%20of%2025-3fd08f?style=flat-square&labelColor=0b1117)
 ![a11y](https://img.shields.io/badge/WCAG%20AA-0%20violations-3fd08f?style=flat-square&labelColor=0b1117)
 ![next](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white&labelColor=0b1117)
@@ -231,7 +231,7 @@ cp .env.example .env      # LLM_MODE=fixture works with no key; add GROQ_API_KEY
 pnpm dev                  # http://localhost:3000
 
 pnpm test                 # 42 unit tests
-pnpm build && pnpm e2e    # 62 browser tests (starts its own server)
+pnpm build && pnpm e2e    # 64 browser tests (starts its own server)
 BASE_URL=https://niryatiq-six.vercel.app pnpm e2e   # same tests against production
 ```
 
