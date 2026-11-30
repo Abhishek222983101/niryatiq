@@ -12,3 +12,8 @@ last_updated: 2026-11-30
 | D-05 | 30 Nov | Anthropic SDK, Haiku 5.5 + Sonnet 5.5 | Structured output quality; one provider | Multi-provider router (vision) |
 | D-06 | 30 Nov | Design: warm paper + ink + one saffron accent, IBM Plex | Customs-paper world; anti-slop rules | Navy/teal dark UI |
 | D-07 | 30 Nov | Deck uses Quasar 5.0 template structure (Slide 0 + 5) until LogiTHON confirms | Only template provided | — |
+| D-08 | 30 Nov | LLM = Groq: `openai/gpt-oss-120b` (classify), `llama-prompt-guard-2-86m` (injection screen). Replaces D-05 | Owner's key; fast; strict JSON-schema output | Anthropic |
+| D-09 | 30 Nov | No shadcn CLI; small hand-built components on our tokens + Radix Popover | Fewer deps, no stock look, faster | shadcn init |
+| D-10 | 30 Nov | Pack summary is a template filled from engine output | Cannot state anything the rules didn't; instant; free | LLM summary |
+| D-11 | 30 Nov | Production runs `LLM_MODE=live`: recorded answer first, else live call behind prompt-guard, 12 calls/IP/10 min, 300/day cap, 300-char input cap, model may only pick codes from search candidates; on any failure falls back to keyword search | Judges can type any product; key can't be drained or hijacked | Fixture-only public demo |
+| D-12 | 30 Nov | Commits carry the Co-Authored-By trailer (default; owner did not set a convention) | Transparency | No trailer — owner can change |

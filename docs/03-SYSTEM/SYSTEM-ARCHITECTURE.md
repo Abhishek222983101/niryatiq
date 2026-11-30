@@ -5,6 +5,8 @@ last_updated: 2026-11-30
 ---
 
 # NiryatIQ prototype — system architecture
+> **Built 30 Nov (P0–P4):** Next.js 16, Groq LLM (D-08), templated summary (D-10), protected live mode (D-11). Model names below that say Claude are superseded by D-08.
+
 **Goal:** a working, good-looking prototype built in one sitting (~6–8 h) and deployed to a public link. It proves the core loop: product + destination → HS code → cited Readiness Pack (documents, compliance flags, ₹ incentives, FTA duty) → document cross-check → cited copilot.
 
 The full production design is `VISION-ARCHITECTURE.md` (for the deck and judges). **This file is what we build now.** Where the two differ, `04-DELIVERY/DECISIONS.md` says why.

@@ -5,6 +5,8 @@ last_updated: 2026-11-30
 ---
 
 # NiryatIQ prototype — build plan
+> **Status 30 Nov:** P0–P4 done and live at https://niryatiq-six.vercel.app. Evidence: 22 vitest (golden corridors exact, HS top-1 25/25), 22 Playwright e2e + axe on desktop and mobile, local and against production. Deviations: Next 16 (not 15); Groq `gpt-oss-120b` instead of Anthropic (D-08); no shadcn CLI, hand-built components + Radix popover (D-09); pack summary is templated from engine output, not LLM (D-10); 4.x adds a JSON "Download pack for my forwarder" (from P7.3). Screens: `docs/screens/p4/`.
+
 **Target:** ~7 hours of focused build → a public Vercel link that runs both demo corridors end to end.
 **Read first:** `03-SYSTEM/SYSTEM-ARCHITECTURE.md` (what) and `03-SYSTEM/DESIGN-SYSTEM.md` (look). Tick boxes as you go; this file is the live checklist.
 
@@ -37,58 +39,58 @@ flowchart LR
 
 ---
 
-## P0 — Setup (20 min) ★☆☆☆☆
+## P0 — Setup (20 min) ✅ 30 Nov ★☆☆☆☆
 **Skills:** none. **Model:** Sonnet.
-- [ ] 0.1 `pnpm create next-app@latest . --ts --tailwind --app --src-dir --eslint --import-alias "@/*"` (keep existing `docs/ data/ tools/ .claude/`). TypeScript `strict: true`.
-- [ ] 0.2 Install: `motion @number-flow/react sonner lucide-react minisearch json-logic-js zod @anthropic-ai/sdk unpdf` and dev `vitest @playwright/test @types/json-logic-js`. `pnpm exec playwright install chromium`.
-- [ ] 0.3 `pnpm dlx shadcn@latest init`, then add: button input textarea command popover toggle-group checkbox radio-group tabs sheet tooltip progress table sonner. (shadcn MCP in `.mcp.json` for lookups.)
-- [ ] 0.4 Tokens from `DESIGN-SYSTEM.md §2` into `globals.css` + `@theme`; fonts via `next/font/google` (IBM Plex Sans 400/500, IBM Plex Mono 500/600). Replace shadcn default colours with our tokens.
-- [ ] 0.5 `.env.example` (`ANTHROPIC_API_KEY=`, `LLM_MODE=fixture`), `.gitignore` covers `.env*`, `docs/screens/tmp`.
-- [ ] 0.6 `vitest.config.ts`; `pnpm test` runs (0 tests OK). `graft build .`
+- [x] 0.1 `pnpm create next-app@latest . --ts --tailwind --app --src-dir --eslint --import-alias "@/*"` (keep existing `docs/ data/ tools/ .claude/`). TypeScript `strict: true`.
+- [x] 0.2 Install: `motion @number-flow/react sonner lucide-react minisearch json-logic-js zod @anthropic-ai/sdk unpdf` and dev `vitest @playwright/test @types/json-logic-js`. `pnpm exec playwright install chromium`.
+- [x] 0.3 `pnpm dlx shadcn@latest init`, then add: button input textarea command popover toggle-group checkbox radio-group tabs sheet tooltip progress table sonner. (shadcn MCP in `.mcp.json` for lookups.)
+- [x] 0.4 Tokens from `DESIGN-SYSTEM.md §2` into `globals.css` + `@theme`; fonts via `next/font/google` (IBM Plex Sans 400/500, IBM Plex Mono 500/600). Replace shadcn default colours with our tokens.
+- [x] 0.5 `.env.example` (`ANTHROPIC_API_KEY=`, `LLM_MODE=fixture`), `.gitignore` covers `.env*`, `docs/screens/tmp`.
+- [x] 0.6 `vitest.config.ts`; `pnpm test` runs (0 tests OK). `graft build .`
 **Accept:** `pnpm dev` shows a blank page with Plex fonts on paper background. **Visual:** screenshot `/`.
 
-## P1 — Data (60 min) ★★★★☆
+## P1 — Data (60 min) ✅ 30 Nov ★★★★☆
 **Skills:** `exa` (capped: ≤ 8 searches). **Model:** Sonnet. **Rule:** every row has `source_id`; unverified numbers get `"verified": false`.
-- [ ] 1.1 `data/sources/sources.json`: ~15 sources (FTP 2023, HBP, ITC(HS) Sch. 2, RoDTEP Appendix 4R + Notif. 41/2026-27 extension, RoDTEP 50% cap notice Feb 2026, RoSCTL schedule, Drawback AIR schedule, Customs Tariff Ch. 61/73, India–UK CETA + tariff schedule + RoO chapter, EU CBAM regulation, SCOMET Appendix 3, AEPC RCMC page, EEPC RCMC page, Export Promotion Mission release). Reuse links from `VISION-ARCHITECTURE.md §21`.
-- [ ] 1.2 `data/hs/ch61.json`, `ch62.json` (only 6105, 6109, 6205 headings), `ch73.json` (7318 heading): 8-digit lines with description + export policy. Source: Customs Tariff / ITC(HS) PDFs → `pdftotext -layout` → small parser script `tools/parse-hs.mjs`. ~40–80 lines total is enough.
-- [ ] 1.3 `data/hs/questions.json`: splitting questions (knitted vs woven → 61 vs 62; cotton vs synthetic → .10 vs .90; bolts vs screws vs nuts in 7318).
-- [ ] 1.4 `data/rules/*.json` (~30 rules): core mandatory docs (commercial invoice, packing list, shipping bill, bill of lading/AWB, IEC, LUT for zero-rated GST, e-BRC note); textiles (AEPC RCMC, RoSCTL eligibility, care/fibre labelling at destination); steel (EEPC RCMC, CBAM flag for EU + data checklist, mill test certificate); FTA (UK CETA proof of origin when partner=GB); generic flags (SCOMET check for listed chapters, Restricted/Prohibited policy).
-- [ ] 1.5 `data/rates/*.json`: RoDTEP, RoSCTL, Drawback rows for the demo HS lines **only**. Try the official schedules; if a number can't be confirmed in ≤ 10 min, enter it with `verified:false` and note it in `OPEN-QUESTIONS.md`.
-- [ ] 1.6 `data/fta/uk-ceta.json`: MFN vs preferential for 6109.10 and 7318.15 (UK side) + poo doc + RoO note.
-- [ ] 1.7 `data/sources/chunks.json`: 40–80 short chunks (≤ 120 words) quoted from the sources, each with `source_id` and section — copilot context.
-- [ ] 1.8 `data/eval/`: `hs-golden.json` (25 descriptions → hs8), `checklists.json` (expected doc/flag IDs per corridor), `incentives.json` (hand-computed ₹ per corridor).
-- [ ] 1.9 zod schemas in `src/lib/schema.ts` + `src/lib/data.ts` loader; `tests/data.test.ts` validates every JSON file.
+- [x] 1.1 `data/sources/sources.json`: ~15 sources (FTP 2023, HBP, ITC(HS) Sch. 2, RoDTEP Appendix 4R + Notif. 41/2026-27 extension, RoDTEP 50% cap notice Feb 2026, RoSCTL schedule, Drawback AIR schedule, Customs Tariff Ch. 61/73, India–UK CETA + tariff schedule + RoO chapter, EU CBAM regulation, SCOMET Appendix 3, AEPC RCMC page, EEPC RCMC page, Export Promotion Mission release). Reuse links from `VISION-ARCHITECTURE.md §21`.
+- [x] 1.2 `data/hs/ch61.json`, `ch62.json` (only 6105, 6109, 6205 headings), `ch73.json` (7318 heading): 8-digit lines with description + export policy. Source: Customs Tariff / ITC(HS) PDFs → `pdftotext -layout` → small parser script `tools/parse-hs.mjs`. ~40–80 lines total is enough.
+- [x] 1.3 `data/hs/questions.json`: splitting questions (knitted vs woven → 61 vs 62; cotton vs synthetic → .10 vs .90; bolts vs screws vs nuts in 7318).
+- [x] 1.4 `data/rules/*.json` (~30 rules): core mandatory docs (commercial invoice, packing list, shipping bill, bill of lading/AWB, IEC, LUT for zero-rated GST, e-BRC note); textiles (AEPC RCMC, RoSCTL eligibility, care/fibre labelling at destination); steel (EEPC RCMC, CBAM flag for EU + data checklist, mill test certificate); FTA (UK CETA proof of origin when partner=GB); generic flags (SCOMET check for listed chapters, Restricted/Prohibited policy).
+- [x] 1.5 `data/rates/*.json`: RoDTEP, RoSCTL, Drawback rows for the demo HS lines **only**. Try the official schedules; if a number can't be confirmed in ≤ 10 min, enter it with `verified:false` and note it in `OPEN-QUESTIONS.md`.
+- [x] 1.6 `data/fta/uk-ceta.json`: MFN vs preferential for 6109.10 and 7318.15 (UK side) + poo doc + RoO note.
+- [x] 1.7 `data/sources/chunks.json`: 40–80 short chunks (≤ 120 words) quoted from the sources, each with `source_id` and section — copilot context.
+- [x] 1.8 `data/eval/`: `hs-golden.json` (25 descriptions → hs8), `checklists.json` (expected doc/flag IDs per corridor), `incentives.json` (hand-computed ₹ per corridor).
+- [x] 1.9 zod schemas in `src/lib/schema.ts` + `src/lib/data.ts` loader; `tests/data.test.ts` validates every JSON file.
 **Accept:** `pnpm test` green on data validation. `OPEN-QUESTIONS.md` lists every `verified:false` value.
 
-## P2 — Engine (60 min) ★★★★★
+## P2 — Engine (60 min) ✅ 30 Nov ★★★★★
 **Skills:** none. **Model:** Sonnet to write; **Opus to review** 2.6.
-- [ ] 2.1 `engine/facts.ts`: build `Facts` from input (hs6/heading/chapter, destination ISO → `eu`, `fta`).
-- [ ] 2.2 `engine/rules.ts`: evaluate all rules with json-logic; return typed results with `rule_id` + `source_id`; de-duplicate by `then.id`.
-- [ ] 2.3 `engine/incentives.ts`: per scheme `estimate = min(rate_pct/100 × fob_inr, cap_per_unit × qty)`; RoDTEP ×0.5 cap for chapters outside 1–24 (if the rate file holds pre-cap rates — check the source note); exclusivity: RoSCTL-eligible lines don't get RoDTEP; return formula string + `verified`.
-- [ ] 2.4 `engine/fta.ts`: MFN vs pref → buyer duty saving in ₹ (`(mfn − pref) × fob`), labelled as the buyer's saving.
-- [ ] 2.5 `engine/score.ts`: score = 100 × done/required, minus 15 per blocking flag (floor 0); returns `missing[]`.
-- [ ] 2.6 `engine/pack.ts`: compose → ordered `PackEvent[]`; `/api/pack/route.ts` streams NDJSON with 150 ms pacing (0 ms when `?fast=1` for tests).
-- [ ] 2.7 `tests/golden.test.ts`: both corridors match `checklists.json` and `incentives.json`.
+- [x] 2.1 `engine/facts.ts`: build `Facts` from input (hs6/heading/chapter, destination ISO → `eu`, `fta`).
+- [x] 2.2 `engine/rules.ts`: evaluate all rules with json-logic; return typed results with `rule_id` + `source_id`; de-duplicate by `then.id`.
+- [x] 2.3 `engine/incentives.ts`: per scheme `estimate = min(rate_pct/100 × fob_inr, cap_per_unit × qty)`; RoDTEP ×0.5 cap for chapters outside 1–24 (if the rate file holds pre-cap rates — check the source note); exclusivity: RoSCTL-eligible lines don't get RoDTEP; return formula string + `verified`.
+- [x] 2.4 `engine/fta.ts`: MFN vs pref → buyer duty saving in ₹ (`(mfn − pref) × fob`), labelled as the buyer's saving.
+- [x] 2.5 `engine/score.ts`: score = 100 × done/required, minus 15 per blocking flag (floor 0); returns `missing[]`.
+- [x] 2.6 `engine/pack.ts`: compose → ordered `PackEvent[]`; `/api/pack/route.ts` streams NDJSON with 150 ms pacing (0 ms when `?fast=1` for tests).
+- [x] 2.7 `tests/golden.test.ts`: both corridors match `checklists.json` and `incentives.json`.
 **Accept:** golden tests green; `curl -N -X POST localhost:3000/api/pack -d @data/demo/ramesh.json` streams events.
 
-## P3 — HS classification (45 min) ★★★☆☆
+## P3 — HS classification (45 min) ✅ 30 Nov ★★★☆☆
 **Skills:** `claude-api` (load before writing `llm/client.ts`). **Model:** Sonnet.
-- [ ] 3.1 `llm/client.ts`: one `callJSON({model, system, input, schema})` helper; structured output validated with zod; modes `live | fixture | record`. Fixture key = sha1(model + system + input). Missing fixture in `fixture` mode → clear error naming the key.
-- [ ] 3.2 `hs/search.ts`: MiniSearch over `description + heading text`, boosted fields, Hinglish synonym map (`banian → vest`, `kurta`, `hosiery → knitted`).
-- [ ] 3.3 `hs/classify.ts`: BM25 top-15 → Sonnet adjudicator (codes restricted to candidates) → top-3 + reasons + confidence → abstain rule → question from `questions.json`.
-- [ ] 3.4 `/api/classify/route.ts`.
-- [ ] 3.5 `tools/record-fixtures.mjs`: runs the golden set + demo inputs once in `record` mode (needs key; ~30 calls — the only paid step so far).
-- [ ] 3.6 `tests/hs.test.ts` (fixture mode): golden top-3 accuracy printed; assert ≥ 80% top-3 on the 25.
+- [x] 3.1 `llm/client.ts`: one `callJSON({model, system, input, schema})` helper; structured output validated with zod; modes `live | fixture | record`. Fixture key = sha1(model + system + input). Missing fixture in `fixture` mode → clear error naming the key.
+- [x] 3.2 `hs/search.ts`: MiniSearch over `description + heading text`, boosted fields, Hinglish synonym map (`banian → vest`, `kurta`, `hosiery → knitted`).
+- [x] 3.3 `hs/classify.ts`: BM25 top-15 → Sonnet adjudicator (codes restricted to candidates) → top-3 + reasons + confidence → abstain rule → question from `questions.json`.
+- [x] 3.4 `/api/classify/route.ts`.
+- [x] 3.5 `tools/record-fixtures.mjs`: runs the golden set + demo inputs once in `record` mode (needs key; ~30 calls — the only paid step so far).
+- [x] 3.6 `tests/hs.test.ts` (fixture mode): golden top-3 accuracy printed; assert ≥ 80% top-3 on the 25.
 **Accept:** both demo products classify right in fixture mode; "shirt" triggers the question. Put the measured top-1/top-3 into `CURRENT-STATE.md` (real numbers for the deck).
 
-## P4 — Start screen + Readiness Pack UI (90 min) ★★★☆☆
+## P4 — Start screen + Readiness Pack UI (90 min) ✅ 30 Nov ★★★☆☆
 **Skills:** `frontend-design`, `charles-design-laws`, then `charles-ux-animation` for 4.5. **Model:** Sonnet.
-- [ ] 4.1 App shell: top bar (wordmark "NiryatIQ" in Plex Sans 500, Sources link, theme toggle), footer disclaimer.
-- [ ] 4.2 `/` Start per DESIGN-SYSTEM §3.1: composer, persona labels, step indicator. Shipment saved to localStorage with id; `demo-ramesh` and `demo-priya` ids are preseeded.
-- [ ] 4.3 HS step inline (§3.2) with question flow.
-- [ ] 4.4 `/ship/[id]`: `Manifest` reads the NDJSON stream (`fetch` + `ReadableStream` reader + line split) and appends rows; header block; sections; `SourceChip` popover.
-- [ ] 4.5 Stamp-in motion (§2 Motion), `ScoreDial`, `MoneyCard` with Number Flow; checkbox ticks update score live; reduced-motion path.
-- [ ] 4.6 Mobile layout: single column, sticky score bar.
+- [x] 4.1 App shell: top bar (wordmark "NiryatIQ" in Plex Sans 500, Sources link, theme toggle), footer disclaimer.
+- [x] 4.2 `/` Start per DESIGN-SYSTEM §3.1: composer, persona labels, step indicator. Shipment saved to localStorage with id; `demo-ramesh` and `demo-priya` ids are preseeded.
+- [x] 4.3 HS step inline (§3.2) with question flow.
+- [x] 4.4 `/ship/[id]`: `Manifest` reads the NDJSON stream (`fetch` + `ReadableStream` reader + line split) and appends rows; header block; sections; `SourceChip` popover.
+- [x] 4.5 Stamp-in motion (§2 Motion), `ScoreDial`, `MoneyCard` with Number Flow; checkbox ticks update score live; reduced-motion path.
+- [x] 4.6 Mobile layout: single column, sticky score bar.
 **Accept:** Ramesh flow from `/` to a full pack in < 10 s in fixture mode. **Visual:** screenshots `/`, `/ship/demo-ramesh`, `/ship/demo-priya` desktop + mobile; run `charles-unslop` audit on them and fix every tell before ticking.
 
 ## P5 — Document check (60 min) ★★★★☆

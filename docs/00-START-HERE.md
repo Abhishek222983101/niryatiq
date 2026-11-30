@@ -23,10 +23,10 @@ last_updated: 2026-11-30
 ## Current state
 | | |
 |---|---|
-| Stage | Docs + repo kit ready; no app code yet |
-| Next | BUILD-PLAN P0 (setup) |
+| Stage | P0–P4 built: start screen, HS classification, streamed readiness pack |
+| Next | P5 document check |
 | Blocking questions | none for the prototype; LogiTHON round-1 rules still unconfirmed (OPEN-QUESTIONS Q-01) |
-| Live link | — |
+| Live link | https://niryatiq-six.vercel.app |
 
 ## Hard rules
 1. LLMs for language, rules for law: rates, duties and documents come only from `data/`.

@@ -1,11 +1,11 @@
 {
   "project_name": "NiryatIQ (LogiTHON 3.0 PS2)",
   "onboarded": true,
-  "stage": "docs and kit ready, no code",
-  "current_focus": "Prototype build P0 setup",
-  "next_question": "LogiTHON round-1 deadline and template (Q-01)",
-  "open_questions": 4,
-  "assumptions": 3,
+  "stage": "P0-P4 built and live",
+  "current_focus": "P5 document check",
+  "next_question": "Verify illustrative incentive rates (Q-05)",
+  "open_questions": 7,
+  "assumptions": 2,
   "handoff_ready": false,
   "last_session": "2026-11-30",
   "last_updated": "2026-11-30"
