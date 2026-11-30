@@ -6,6 +6,7 @@ import { ArrowUpRight, Plus } from "lucide-react";
 import { DEMO, listShipments, getTicks, type Shipment } from "@/lib/store";
 import { formatHs } from "@/lib/hs-format";
 import { formatINR } from "@/lib/format";
+import { HowTo } from "@/components/landing/HowTo";
 import fta from "@data/fta/fta.json";
 
 const country = (iso: string) => fta.countries.find((c) => c.iso === iso)?.name ?? iso;
@@ -21,14 +22,14 @@ export function ShipmentList() {
     <div className="mx-auto w-full max-w-[1100px] px-4 py-8 md:px-8">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <h1 className="text-[24px] font-semibold tracking-[-0.02em]">My shipments</h1>
+          <h1 className="font-display text-[44px] leading-[1] md:text-[52px]">My shipments</h1>
           <p className="mt-1 text-[14px] text-muted-foreground">Saved in this browser. Demo shipments are always here.</p>
         </div>
-        <Link href="/start" className="inline-flex h-9 items-center gap-1.5 rounded-md bg-primary px-3.5 text-[14px] font-medium text-primary-foreground hover:bg-primary/90">
+        <Link href="/start" className="inline-flex h-9 items-center gap-1.5 rounded-[3px] bg-primary px-3.5 text-[14px] font-medium text-primary-foreground hover:bg-primary/90">
           <Plus className="size-4" /> New shipment
         </Link>
       </div>
-      <div className="mt-6 overflow-x-auto rounded-xl border border-hairline bg-surface">
+      <div className="mt-6 overflow-x-auto rounded-md border border-hairline bg-surface">
         <table className="w-full min-w-[720px] text-left text-[14px]">
           <thead className="border-b border-hairline text-[13px] text-muted-foreground">
             <tr>
@@ -63,6 +64,17 @@ export function ShipmentList() {
           </tbody>
         </table>
         {rows === null && <div className="h-32" />}
+      </div>
+      <div className="mt-8 border border-hairline bg-surface p-5">
+        <HowTo
+          compact
+          title="How to use this page"
+          steps={[
+            { title: "Open a shipment", do: "Click a product name, or the arrow at the end of its row.", see: "its readiness pack, with your ticks as you left them." },
+            { title: "Check progress", do: "Look at Documents ticked.", see: "how many of its documents you have collected." },
+            { title: "Add another", do: "Press New shipment.", see: "the form for a fresh pack; it appears here when built." },
+          ]}
+        />
       </div>
     </div>
   );

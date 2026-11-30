@@ -29,7 +29,7 @@ export function HowItWorks() {
       <h2 className="font-display max-w-[16ch] text-[42px] leading-[0.98] text-balance md:text-[64px]">From one sentence to a filing-ready pack.</h2>
       <p className="mt-5 max-w-[52ch] text-[16px] leading-7 text-muted-foreground md:text-[17px]">What happens when you describe a shipment, where the rules apply, and who gets the pack. Keep scrolling; the diagram follows.</p>
 
-      <div className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-[minmax(340px,0.62fr)_1.38fr] lg:gap-12">
+      <div className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-[minmax(320px,0.62fr)_minmax(0,1.38fr)] lg:gap-12">
         <div ref={list} className="relative pl-8 md:pl-10">
           <span className="absolute bottom-0 left-[5px] top-0 w-px bg-hairline-strong md:left-[7px]" aria-hidden />
           <motion.span className="absolute left-[5px] top-0 w-px origin-top bg-signal md:left-[7px]" style={{ scaleY: reduce ? scrollYProgress : fill, height: "100%" }} aria-hidden />

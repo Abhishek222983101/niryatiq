@@ -106,7 +106,7 @@ export function DocumentCheck() {
                 <div key={d.filename} className="border border-hairline bg-surface">
                   <div className="flex items-center justify-between border-b border-hairline px-3.5 py-2.5">
                     <p className="text-[13px] font-medium">{d.doc.kind === "invoice" ? "Invoice" : d.doc.kind === "packing_list" ? "Packing list" : "Document"}</p>
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">{d.method === "ai" ? <><Sparkles className="size-3" aria-hidden /> read by AI</> : "read by pattern"}</span>
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[12px] text-muted-foreground">{d.method === "ai" ? <><Sparkles className="size-3" aria-hidden /> read by AI</> : "read by pattern"}</span>
                   </div>
                   <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 px-3.5 py-3 text-[13px]">
                     {([["HS code", d.doc.hs8 ? formatHs(d.doc.hs8.padEnd(8, "0")) : null], ["Quantity", d.doc.qty != null ? `${formatNum(d.doc.qty)} ${d.doc.unit ?? ""}` : null], ["Total", d.doc.total_amount != null ? formatINR(d.doc.total_amount) : null], ["Net weight", d.doc.net_wt_kg != null ? `${formatNum(d.doc.net_wt_kg)} kg` : null], ["Gross weight", d.doc.gross_wt_kg != null ? `${formatNum(d.doc.gross_wt_kg)} kg` : null], ["Incoterm", d.doc.incoterm]] as const).map(([k, v]) => (

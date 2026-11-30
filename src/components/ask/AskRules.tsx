@@ -151,7 +151,7 @@ function Answer({ res }: { res: ChatResult }) {
       </div>
       <div className={cn("border-l-2 bg-surface px-4 py-4", res.grounded ? "border-[var(--good)]" : "border-[var(--warn)]")} data-answer>
         <p className="max-w-[62ch] text-[15px] leading-7">{words.slice(0, shown).join("")}</p>
-        <p className={cn("mt-3 inline-flex items-center gap-1.5 font-mono text-[11px]", res.grounded ? "text-[var(--good)]" : "text-[var(--warn)]")}>
+        <p className={cn("mt-3 inline-flex items-center gap-1.5 font-mono text-[12px]", res.grounded ? "text-[var(--good)]" : "text-[var(--warn)]")}>
           {res.grounded ? <ShieldCheck className="size-3.5" /> : <TriangleAlert className="size-3.5" />}
           {res.grounded ? (res.method === "ai" ? "Every number traced to a source" : "Closest source passage, word for word") : "Not found in our sources"}
         </p>
@@ -160,11 +160,11 @@ function Answer({ res }: { res: ChatResult }) {
             {cites.map((c) => (
               <li key={c.n}>
                 {c.url ? (
-                  <a href={c.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 border border-hairline-strong px-2 py-1 font-mono text-[11px] text-muted-foreground transition-colors hover:border-signal hover:text-signal" title={c.title}>
+                  <a href={c.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 border border-hairline-strong px-2 py-1 font-mono text-[12px] text-muted-foreground transition-colors hover:border-signal hover:text-signal" title={c.title}>
                     {c.label} <ExternalLink className="size-3" strokeWidth={1.75} aria-hidden />
                   </a>
                 ) : (
-                  <span className="inline-flex border border-hairline-strong px-2 py-1 font-mono text-[11px] text-muted-foreground" title={c.title}>{c.label}</span>
+                  <span className="inline-flex border border-hairline-strong px-2 py-1 font-mono text-[12px] text-muted-foreground" title={c.title}>{c.label}</span>
                 )}
               </li>
             ))}

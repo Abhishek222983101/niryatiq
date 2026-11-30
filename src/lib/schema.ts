@@ -79,6 +79,7 @@ export type Scheme = z.infer<typeof Scheme>;
 export const Country = z.object({
   iso: z.string().length(2),
   name: z.string(),
+  name_hi: z.string().optional(),
   eu: z.boolean(),
   fta: z.string().nullable(),
 });
@@ -172,6 +173,8 @@ export type FtaItem = {
   source_id: string;
 };
 
+export type AlertItem = { id: string; date: string; title: string; body: string; source_id: string };
+
 export type Pack = {
   input: ShipmentInput & { hs8: string };
   hs: HSLine;
@@ -181,6 +184,8 @@ export type Pack = {
   incentives: IncentiveItem[];
   fta: FtaItem | null;
   summary: string;
+  summary_hi: string;
+  alerts: AlertItem[];
   rules_as_of: string;
 };
 
@@ -190,7 +195,8 @@ export type PackEvent =
   | { type: "flag"; data: FlagItem }
   | { type: "incentive"; data: IncentiveItem }
   | { type: "fta"; data: FtaItem }
-  | { type: "summary"; data: string }
+  | { type: "summary"; data: { en: string; hi: string } }
+  | { type: "alert"; data: AlertItem }
   | { type: "done"; data: { documents: number; flags: number } }
   | { type: "error"; data: string };
 
@@ -199,4 +205,5 @@ export type ClassifyResult = {
   candidates: HSCandidate[];
   question: HSQuestion | null;
   method: "ai" | "keyword";
+  translated?: string;
 };

@@ -1,16 +1,16 @@
 import { sources } from "@/lib/data";
+import { HowTo } from "@/components/landing/HowTo";
 
 export const metadata = { title: "Sources — NiryatIQ" };
 
 export default function SourcesPage() {
   return (
-    <>
-    <div className="mx-auto w-full max-w-[1200px] px-5 pb-24 pt-12 md:px-8">
-      <h1 className="text-[28px] font-medium tracking-[-0.01em]">Where every rule comes from</h1>
-      <p className="mt-2 max-w-[62ch] text-[16px] leading-6 text-muted-ink">
+    <div className="mx-auto w-full max-w-[1100px] px-4 pb-24 pt-8 md:px-8">
+      <h1 className="font-display text-[44px] leading-[1] md:text-[56px]">Where every rule comes from</h1>
+      <p className="mt-3 max-w-[62ch] text-[16px] leading-7 text-muted-ink">
         NiryatIQ only states a document, rule or rate if it can point to one of these sources. The AI reads your product description; it never makes up a rule.
       </p>
-      <div tabIndex={0} role="region" aria-label="Sources table" className="mt-8 overflow-x-auto rounded-[14px] border border-hairline bg-surface">
+      <div tabIndex={0} role="region" aria-label="Sources table" className="mt-8 overflow-x-auto rounded-md border border-hairline bg-surface">
         <table className="w-full min-w-[640px] text-left text-[14px]">
           <thead className="bg-surface-2 text-[13px] text-muted-ink">
             <tr>
@@ -36,7 +36,17 @@ export default function SourcesPage() {
           </tbody>
         </table>
       </div>
+      <div className="mt-8 max-w-[760px] border border-hairline bg-surface p-5">
+        <HowTo
+          compact
+          title="How to check us"
+          steps={[
+            { title: "Open any source", do: "Click a title in the table.", see: "the official DGFT, CBIC, GOV.UK or EU page itself." },
+            { title: "Match it to a pack line", do: "On a pack, click a grey chip such as RFD-11 or Notif. 41/2026-27.", see: "the same title listed here." },
+            { title: "Spot what we haven't confirmed", do: "On a pack, look for amber “Illustrative rate” labels.", see: "those rates are placeholders until checked against the schedule." },
+          ]}
+        />
+      </div>
     </div>
-    </>
   );
 }

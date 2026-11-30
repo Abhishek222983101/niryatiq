@@ -1442,7 +1442,7 @@ export function RevopsPipelineHero({
                   aria-haspopup="listbox"
                   aria-expanded={presetMenuOpen}
                   aria-label="Choose query preset"
-                  className="inline-flex h-6 shrink-0 items-center gap-1 rounded-md border border-border/80 bg-muted/60 px-1.5 text-[10px] font-medium text-muted-foreground tabular-nums transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex h-6 shrink-0 items-center gap-1 rounded-md border border-border/80 bg-muted/60 px-1.5 text-[11px] font-medium text-muted-foreground tabular-nums transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <span>
                     {safePresets.findIndex((p) => p.id === activePreset.id) + 1}/{safePresets.length}
@@ -1605,7 +1605,7 @@ export function RevopsPipelineHero({
                   ))}
                 </span>
               </button>
-              <span className="shrink-0 rounded-md border border-border bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground tabular-nums">
+              <span className="shrink-0 rounded-md border border-border bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground tabular-nums">
                 {safePresets.findIndex((p) => p.id === activePreset.id) + 1}/{safePresets.length}
               </span>
             </div>

@@ -55,7 +55,7 @@ test("source chip opens the official source", async ({ page }) => {
 
 test("vague product asks one question, then classifies", async ({ page }) => {
   await page.goto("/start");
-  await page.getByLabel("Product").fill("t-shirts");
+  await page.getByLabel("Product", { exact: true }).fill("t-shirts");
   await page.getByLabel("FOB value").fill("500000");
   await page.getByLabel("Quantity").fill("2000");
   await page.getByRole("button", { name: "Find my tariff code" }).click();
@@ -64,12 +64,12 @@ test("vague product asks one question, then classifies", async ({ page }) => {
 
 test("unknown product shows a plain error and keeps the text", async ({ page }) => {
   await page.goto("/start");
-  await page.getByLabel("Product").fill("zzzz qqqq");
+  await page.getByLabel("Product", { exact: true }).fill("zzzz qqqq");
   await page.getByLabel("FOB value").fill("1000");
   await page.getByLabel("Quantity").fill("1");
   await page.getByRole("button", { name: "Find my tariff code" }).click();
   await expect(page.getByRole("alert").filter({ hasText: "couldn't match" })).toBeVisible();
-  await expect(page.getByLabel("Product")).toHaveValue("zzzz qqqq");
+  await expect(page.getByLabel("Product", { exact: true })).toHaveValue("zzzz qqqq");
 });
 
 test("missing shipment id shows a way out", async ({ page }) => {
@@ -213,3 +213,70 @@ test("app pages each have a visible how-to-use panel", async ({ page }) => {
     await expect(page.getByText("You should see").first()).toBeVisible();
   }
 });
+
+test("P7 pack: rule-change alerts match each pack, and the summary switches to Hindi", async ({ page }) => {
+  await page.goto("/ship/demo-ramesh");
+  await expect(page.locator('[data-alert="uk-ceta"]')).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator('[data-alert="rodtep-ext"]')).toHaveCount(0);
+  await page.getByRole("button", { name: "हिन्दी" }).click();
+  await expect(page.getByTestId("summary")).toContainText("यूनाइटेड किंगडम");
+  await expect(page.getByTestId("summary")).toContainText("97,800");
+  await page.getByRole("button", { name: "English" }).click();
+  await expect(page.getByTestId("summary")).toContainText("United Kingdom");
+  await page.goto("/ship/demo-priya");
+  await expect(page.locator('[data-alert="cbam-live"]')).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator('[data-alert="rodtep-ext"]')).toBeVisible();
+});
+
+test("P7 start: a Hindi product description is translated, then classified", async ({ page }) => {
+  await page.goto("/start");
+  await page.getByLabel("Product", { exact: true }).fill("सूती टी-शर्ट, निटेड");
+  await page.getByLabel("FOB value").fill("1200000");
+  await page.getByLabel("Quantity").fill("5000");
+  await page.getByRole("button", { name: "Find my tariff code" }).click();
+  await expect(page.getByTestId("translated")).toContainText("T-shirt", { timeout: 20_000 });
+  await expect(page.getByTestId("hs-code").first()).toHaveText("6109.10.00");
+});
+
+test("P7 404 page has a way back", async ({ page }) => {
+  const res = await page.goto("/this-page-does-not-exist");
+  expect(res?.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("isn't in the rulebook");
+  await page.getByRole("link", { name: "Go to the home page" }).click();
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test("P7 light mode is the default, even when the visitor's system is dark; the toggle switches and remembers", async ({ page, isMobile }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  await expect(page.locator("html")).not.toHaveClass(/dark/);
+  await page.getByRole("button", { name: "Switch to dark mode" }).click();
+  await expect(page.locator("html")).toHaveClass(/dark/);
+  await page.reload();
+  await expect(page.locator("html")).toHaveClass(/dark/);
+  expect(isMobile !== undefined).toBe(true);
+});
+
+const ROUTES = ["/", "/product", "/trust", "/pricing", "/start", "/shipments", "/sources", "/documents", "/ask", "/ship/demo-ramesh", "/ship/demo-priya"];
+
+test("P7 no page scrolls sideways", async ({ page }) => {
+  for (const r of ROUTES) {
+    await page.goto(r);
+    await page.waitForTimeout(r.startsWith("/ship") ? 4500 : 900);
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(over, `${r} overflows by ${over}px`).toBeLessThanOrEqual(1);
+  }
+});
+
+for (const theme of ["light", "dark"] as const) {
+  test(`P7 accessibility sweep, ${theme} theme: every page has no WCAG A/AA violations`, async ({ page }) => {
+    test.setTimeout(150_000);
+    await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
+    for (const r of ROUTES) {
+      await page.goto(r);
+      await page.waitForTimeout(r.startsWith("/ship") ? 4800 : 1800);
+      const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
+      expect(axe.violations.map((v) => `${theme} ${r} ${v.id}: ${v.nodes.length}`)).toEqual([]);
+    }
+  });
+}

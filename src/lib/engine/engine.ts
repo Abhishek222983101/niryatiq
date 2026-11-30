@@ -1,6 +1,7 @@
 import jsonLogic from "json-logic-js";
-import { countryByIso, fta, hsByCode, rates, rules, schemes, RULES_AS_OF } from "../data";
+import { alertRows, countryByIso, fta, hsByCode, rates, rules, schemes, RULES_AS_OF } from "../data";
 import type {
+  AlertItem,
   DocItem,
   Facts,
   FlagItem,
@@ -182,23 +183,47 @@ export function computeFta(facts: Facts): FtaItem | null {
   };
 }
 
-/** Plain-language summary written from the pack itself, so it cannot state anything the rules didn't. */
-export function summarise(p: Omit<Pack, "summary">): string {
+/** Rule changes that touch this exact pack (a scheme it claims, the trade deal it uses, a flag it raised). */
+export function alertsFor(p: Pick<Pack, "incentives" | "flags" | "hs" | "input">): AlertItem[] {
+  const country = countryByIso(p.input.destination);
+  return alertRows
+    .filter(({ applies: a }) => {
+      if (a.scheme && !p.incentives.some((i) => i.scheme === a.scheme && i.eligible)) return false;
+      if (a.chapter_gt != null && p.hs.chapter <= a.chapter_gt) return false;
+      if (a.fta && country?.fta !== a.fta) return false;
+      if (a.flag && !p.flags.some((f) => f.id === a.flag)) return false;
+      if (a.msme && !p.input.msme) return false;
+      return true;
+    })
+    .map(({ id, date, title, body, source_id }) => ({ id, date, title, body, source_id }))
+    .sort((x, y) => y.date.localeCompare(x.date));
+}
+
+/** Plain-language summary written from the pack itself, so it cannot state anything the rules didn't. English and Hindi. */
+export function summarise(p: Omit<Pack, "summary" | "summary_hi" | "alerts">): { en: string; hi: string } {
   const mandatory = p.documents.filter((d) => d.class === "mandatory").length;
   const other = p.documents.length - mandatory;
   const money = p.incentives.reduce((s, i) => s + (i.eligible && i.amount_inr ? i.amount_inr : 0), 0);
   const block = p.flags.find((f) => f.severity === "block");
-  const parts = [
-    `Your ${p.input.product} (${formatHs(p.hs.hs8)}) can be exported${p.hs.policy === "Free" ? " freely" : ` only under ${p.hs.policy} policy`} to ${p.country.name}.`,
+  const hs = formatHs(p.hs.hs8);
+  const free = p.hs.policy === "Free";
+  const saving = p.fta && p.fta.buyer_saving_inr > 0;
+  const en = [
+    `Your ${p.input.product} (${hs}) can be exported${free ? " freely" : ` only under ${p.hs.policy} policy`} to ${p.country.name}.`,
     `You need ${mandatory} core documents and ${other} more for this product and market.`,
-  ];
-  if (money > 0) parts.push(`You can claim about ${formatINR(money)} in export incentives.`);
-  if (p.fta && p.fta.buyer_saving_inr > 0)
-    parts.push(
-      `Your buyer saves about ${formatINR(p.fta.buyer_saving_inr)} in import duty under ${p.fta.agreement_name} if you send proof of origin.`,
-    );
-  if (block) parts.push(`Watch out: ${block.title}.`);
-  return parts.join(" ");
+    ...(money > 0 ? [`You can claim about ${formatINR(money)} in export incentives.`] : []),
+    ...(saving ? [`Your buyer saves about ${formatINR(p.fta!.buyer_saving_inr)} in import duty under ${p.fta!.agreement_name} if you send proof of origin.`] : []),
+    ...(block ? [`Watch out: ${block.title}.`] : []),
+  ].join(" ");
+  const cn = p.country.name_hi ?? p.country.name;
+  const hi = [
+    `आपका ${p.input.product} (${hs}) ${cn} को ${free ? "बिना रोक-टोक" : `${p.hs.policy} नीति के तहत`} निर्यात किया जा सकता है।`,
+    `इस उत्पाद और बाज़ार के लिए आपको ${mandatory} मुख्य दस्तावेज़ और ${other} अतिरिक्त दस्तावेज़ चाहिए।`,
+    ...(money > 0 ? [`आप निर्यात प्रोत्साहनों में लगभग ${formatINR(money)} का दावा कर सकते हैं।`] : []),
+    ...(saving ? [`मूल-प्रमाण भेजने पर आपके खरीदार को आयात शुल्क में लगभग ${formatINR(p.fta!.buyer_saving_inr)} की बचत होगी।`] : []),
+    ...(block ? ["सावधान: ऊपर दी गई चेतावनी पर कार्रवाई ज़रूरी है।"] : []),
+  ].join(" ");
+  return { en, hi };
 }
 
 export function formatHs(hs8: string) {
@@ -218,15 +243,17 @@ export function buildPack(input: ShipmentInput & { hs8: string }): Pack {
     fta: computeFta(facts),
     rules_as_of: RULES_AS_OF,
   };
-  return { ...base, summary: summarise(base) };
+  const sum = summarise(base);
+  return { ...base, summary: sum.en, summary_hi: sum.hi, alerts: alertsFor(base) };
 }
 
 /** The order rows appear on the manifest. */
 export function packEvents(pack: Pack): PackEvent[] {
   const ev: PackEvent[] = [
     { type: "start", data: { input: pack.input, hs: pack.hs, country: pack.country, rules_as_of: pack.rules_as_of } },
-    { type: "summary", data: pack.summary },
+    { type: "summary", data: { en: pack.summary, hi: pack.summary_hi } },
     ...pack.flags.map((data) => ({ type: "flag" as const, data })),
+    ...pack.alerts.map((data) => ({ type: "alert" as const, data })),
     ...pack.documents.map((data) => ({ type: "document" as const, data })),
     ...pack.incentives.map((data) => ({ type: "incentive" as const, data })),
   ];

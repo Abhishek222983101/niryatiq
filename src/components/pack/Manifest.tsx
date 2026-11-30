@@ -5,8 +5,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import NumberFlow from "@number-flow/react";
 import { toast } from "sonner";
-import { Check, FileText, RotateCcw } from "lucide-react";
-import type { Country, DocItem, FlagItem, FtaItem, HSLine, IncentiveItem, PackEvent } from "@/lib/schema";
+import { Check, FileText, RotateCcw, Volume2 } from "lucide-react";
+import type { AlertItem, Country, DocItem, FlagItem, FtaItem, HSLine, IncentiveItem, PackEvent } from "@/lib/schema";
 import { getDocCheck, getShipment, getTicks, setTicks, type DocCheck, type Shipment } from "@/lib/store";
 import { formatHs } from "@/lib/hs-format";
 import { formatINR, formatNum } from "@/lib/format";
@@ -18,7 +18,8 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 type Head = { hs: HSLine; country: Country; rules_as_of: string };
 type State = {
   head: Head | null;
-  summary: string | null;
+  summary: { en: string; hi: string } | null;
+  alerts: AlertItem[];
   docs: DocItem[];
   flags: FlagItem[];
   incentives: IncentiveItem[];
@@ -26,7 +27,7 @@ type State = {
   done: boolean;
   error: string | null;
 };
-const INITIAL: State = { head: null, summary: null, docs: [], flags: [], incentives: [], fta: null, done: false, error: null };
+const INITIAL: State = { head: null, summary: null, alerts: [], docs: [], flags: [], incentives: [], fta: null, done: false, error: null };
 
 export function Manifest({ id }: { id: string }) {
   const [shipment, setShipment] = useState<Shipment | null | undefined>(undefined);
@@ -34,6 +35,17 @@ export function Manifest({ id }: { id: string }) {
   const [ticks, setTickState] = useState<string[]>([]);
   const started = useRef(false);
   const [docCheck, setDocCheckState] = useState<DocCheck | null>(null);
+  const [lang, setLang] = useState<"en" | "hi">("en");
+  const [speaking, setSpeaking] = useState(false);
+  const speak = () => {
+    if (!st.summary || typeof speechSynthesis === "undefined") return;
+    if (speaking) { speechSynthesis.cancel(); setSpeaking(false); return; }
+    const u = new SpeechSynthesisUtterance(st.summary[lang]);
+    u.lang = lang === "hi" ? "hi-IN" : "en-IN";
+    u.onend = () => setSpeaking(false);
+    setSpeaking(true);
+    speechSynthesis.speak(u);
+  };
 
   useEffect(() => {
     setShipment(getShipment(id));
@@ -83,6 +95,8 @@ export function Manifest({ id }: { id: string }) {
             return { ...x, head: ev.data };
           case "summary":
             return { ...x, summary: ev.data };
+          case "alert":
+            return { ...x, alerts: [...x.alerts, ev.data] };
           case "document":
             return { ...x, docs: [...x.docs, ev.data] };
           case "flag":
@@ -259,15 +273,42 @@ export function Manifest({ id }: { id: string }) {
           )}
 
           {st.summary && (
-            <motion.p
+            <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.4, ease: EASE }}
-              className="border-b border-hairline px-5 py-5 text-[16px] leading-7 md:px-8"
-              data-testid="summary"
+              className="border-b border-hairline px-5 py-5 md:px-8"
             >
-              {st.summary}
-            </motion.p>
+              <div className="mb-3 flex items-center justify-between gap-3">
+                <div className="inline-flex rounded-[3px] border border-hairline-strong p-0.5 text-[12px]" role="group" aria-label="Summary language">
+                  {([["en", "English"], ["hi", "हिन्दी"]] as const).map(([k, l]) => (
+                    <button key={k} type="button" aria-pressed={lang === k} onClick={() => { setLang(k); if (speaking) { speechSynthesis.cancel(); setSpeaking(false); } }} className={`rounded-[2px] px-2.5 py-1 transition-colors ${lang === k ? "bg-ink text-bg" : "text-muted-ink hover:text-ink"}`}>
+                      {l}
+                    </button>
+                  ))}
+                </div>
+                <button type="button" onClick={speak} className="inline-flex items-center gap-1.5 text-[13px] text-muted-ink underline decoration-hairline-strong underline-offset-4 hover:text-ink">
+                  <Volume2 className="size-3.5" aria-hidden strokeWidth={1.75} /> {speaking ? "Stop" : "Read aloud"}
+                </button>
+              </div>
+              <p className="text-[16px] leading-7" data-testid="summary" lang={lang === "hi" ? "hi" : "en"}>
+                {st.summary[lang]}
+              </p>
+            </motion.div>
+          )}
+
+          {st.alerts.length > 0 && (
+            <Section title="Rule changes that affect this pack" note="Already reflected in the amounts and documents below">
+              {st.alerts.map((a) => (
+                <Row key={a.id} stamp="CHANGED" tone="warn">
+                  <div data-testid="alert-row" data-alert={a.id}>
+                    <p className="text-[16px] font-medium leading-6">{a.title}</p>
+                    <p className="mt-0.5 max-w-[62ch] text-[14px] leading-5 text-muted-ink">{a.body}</p>
+                    <div className="mt-2 flex items-center gap-2 text-[13px] text-muted-ink"><span className="font-mono">{a.date}</span><SourceChip id={a.source_id} /></div>
+                  </div>
+                </Row>
+              ))}
+            </Section>
           )}
 
           <div aria-live="polite">
@@ -331,6 +372,7 @@ function download(s: Shipment, st: State) {
     shipment: { product: s.product, hs8: s.hs8, destination: s.destination, mode: s.mode, fob_inr: s.fob_inr, qty: s.qty, unit: s.unit },
     rules_as_of: st.head?.rules_as_of,
     summary: st.summary,
+    rule_changes: st.alerts,
     flags: st.flags,
     documents: st.docs,
     incentives: st.incentives,

@@ -3,7 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, Loader2 } from "lucide-react";
+import { ArrowRight, Loader2, Mic, MicOff } from "lucide-react";
+import { HowTo } from "@/components/landing/HowTo";
 import type { ClassifyResult, Country, HSCandidate } from "@/lib/schema";
 import { DEMO, newId, saveShipment, type Shipment } from "@/lib/store";
 import { formatHs } from "@/lib/hs-format";
@@ -22,6 +23,13 @@ export function StartFlow({ countries }: { countries: Country[] }) {
   const [result, setResult] = useState<ClassifyResult | null>(null);
   const [chosen, setChosen] = useState<string | null>(null);
   const hsRef = useRef<HTMLDivElement>(null);
+  const [listening, setListening] = useState(false);
+  const [voiceLang, setVoiceLang] = useState<"en-IN" | "hi-IN">("en-IN");
+  const [canListen, setCanListen] = useState(false);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- feature-detect speech recognition once after mount
+    setCanListen(typeof window !== "undefined" && !!((window as unknown as { SpeechRecognition?: unknown }).SpeechRecognition || (window as unknown as { webkitSpeechRecognition?: unknown }).webkitSpeechRecognition));
+  }, []);
   const ids = { product: useId(), dest: useId(), fob: useId(), qty: useId() };
 
   const step = result ? 2 : 1;
@@ -64,6 +72,21 @@ export function StartFlow({ countries }: { countries: Country[] }) {
     if (result) hsRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [result]);
 
+  function listen() {
+    type Rec = { lang: string; interimResults: boolean; start: () => void; stop: () => void; onresult: (e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void; onend: () => void; onerror: () => void };
+    const w = window as unknown as { SpeechRecognition?: new () => Rec; webkitSpeechRecognition?: new () => Rec };
+    const R = w.SpeechRecognition ?? w.webkitSpeechRecognition;
+    if (!R) return;
+    const rec = new R();
+    rec.lang = voiceLang;
+    rec.interimResults = false;
+    rec.onresult = (e) => set("product", e.results[0][0].transcript);
+    rec.onend = () => setListening(false);
+    rec.onerror = () => { setListening(false); setError("We couldn't hear you. Check the microphone is allowed, or type the product."); };
+    setListening(true);
+    rec.start();
+  }
+
   function answer(add: string) {
     const product = `${draft.product} ${add}`.trim();
     setDraft((d) => ({ ...d, product }));
@@ -97,7 +120,7 @@ export function StartFlow({ countries }: { countries: Country[] }) {
     <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-5 pb-24 pt-12 md:grid-cols-12 md:gap-8 md:px-8 md:pt-16">
       <section className="md:col-span-7">
         <Steps current={step} />
-        <h1 className="mt-6 text-[30px] font-medium leading-[1.12] tracking-[-0.02em] md:text-[40px]">
+        <h1 className="font-display mt-6 text-[44px] leading-[0.98] md:text-[60px]">
           What are you shipping, and where?
         </h1>
         <p className="mt-3 max-w-[54ch] text-[16px] leading-6 text-muted-ink">
@@ -105,16 +128,30 @@ export function StartFlow({ countries }: { countries: Country[] }) {
         </p>
 
         <form
-          className="mt-8 rounded-2xl border border-hairline bg-surface p-5 md:p-6"
+          className="mt-8 rounded-md border border-hairline bg-surface p-5 md:p-6"
           onSubmit={(e) => {
             e.preventDefault();
             if (step === 2 && chosen) build();
             else if (detailsOk) void classify();
           }}
         >
-          <label htmlFor={ids.product} className="text-[14px] font-medium">
-            Product
-          </label>
+          <div className="flex items-center justify-between gap-3">
+            <label htmlFor={ids.product} className="text-[14px] font-medium">
+              Product
+            </label>
+            {canListen && (
+              <div className="flex items-center gap-2">
+                <div className="inline-flex rounded-[3px] border border-hairline-strong p-0.5 text-[12px]" role="group" aria-label="Speaking language">
+                  {([["en-IN", "EN"], ["hi-IN", "हिं"]] as const).map(([k, l]) => (
+                    <button key={k} type="button" aria-pressed={voiceLang === k} onClick={() => setVoiceLang(k)} className={`rounded-[2px] px-2 py-0.5 ${voiceLang === k ? "bg-ink text-bg" : "text-muted-ink"}`}>{l}</button>
+                  ))}
+                </div>
+                <button type="button" onClick={listen} disabled={listening} aria-label="Speak the product description" className="inline-flex h-8 items-center gap-1.5 rounded-[3px] border border-hairline-strong px-2.5 text-[13px] text-muted-ink transition-colors hover:text-ink disabled:opacity-60">
+                  {listening ? <MicOff className="size-3.5 animate-pulse text-risk" aria-hidden /> : <Mic className="size-3.5" aria-hidden />} {listening ? "Listening" : "Speak"}
+                </button>
+              </div>
+            )}
+          </div>
           <textarea
             id={ids.product}
             value={draft.product}
@@ -122,9 +159,9 @@ export function StartFlow({ countries }: { countries: Country[] }) {
             rows={2}
             maxLength={300}
             placeholder="e.g. 100% cotton knitted round-neck t-shirts"
-            className="mt-2 w-full resize-none rounded-[10px] border border-hairline-strong bg-bg px-3.5 py-3 text-[16px] leading-6 placeholder:text-muted-ink/70 focus:border-brand focus:outline-none"
+            className="mt-2 w-full resize-none rounded-[3px] border border-hairline-strong bg-bg px-3.5 py-3 text-[16px] leading-6 placeholder:text-muted-ink/70 focus:border-brand focus:outline-none"
           />
-          <p className="mt-1.5 text-[13px] text-muted-ink">Name the material and the item. Hindi or English words both work.</p>
+          <p className="mt-1.5 text-[13px] text-muted-ink">Name the material and the item. English, Roman Hindi (sooti t-shirt) or Hindi script all work.</p>
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <div>
@@ -135,7 +172,7 @@ export function StartFlow({ countries }: { countries: Country[] }) {
                 id={ids.dest}
                 value={draft.destination}
                 onChange={(e) => set("destination", e.target.value)}
-                className="mt-2 h-11 w-full rounded-[10px] border border-hairline-strong bg-bg px-3 text-[16px] focus:border-brand focus:outline-none"
+                className="mt-2 h-11 w-full rounded-[3px] border border-hairline-strong bg-bg px-3 text-[16px] focus:border-brand focus:outline-none"
               >
                 {countries.map((c) => (
                   <option key={c.iso} value={c.iso}>
@@ -146,7 +183,7 @@ export function StartFlow({ countries }: { countries: Country[] }) {
             </div>
             <fieldset>
               <legend className="text-[14px] font-medium">Mode</legend>
-              <div className="mt-2 grid h-11 grid-cols-2 rounded-[10px] border border-hairline-strong bg-bg p-1">
+              <div className="mt-2 grid h-11 grid-cols-2 rounded-[3px] border border-hairline-strong bg-bg p-1">
                 {(["sea", "air"] as const).map((m) => (
                   <label
                     key={m}
@@ -172,7 +209,7 @@ export function StartFlow({ countries }: { countries: Country[] }) {
                   value={draft.fob}
                   onChange={(e) => set("fob", e.target.value)}
                   placeholder="12,00,000"
-                  className="h-11 w-full rounded-[10px] border border-hairline-strong bg-bg pl-8 pr-3 font-mono text-[16px] tabular focus:border-brand focus:outline-none"
+                  className="h-11 w-full rounded-[3px] border border-hairline-strong bg-bg pl-8 pr-3 font-mono text-[16px] tabular focus:border-brand focus:outline-none"
                 />
               </div>
               {fob > 0 && <p className="mt-1.5 font-mono text-[13px] text-muted-ink">{formatINR(fob)}</p>}
@@ -188,13 +225,13 @@ export function StartFlow({ countries }: { countries: Country[] }) {
                   value={draft.qty}
                   onChange={(e) => set("qty", e.target.value)}
                   placeholder="5,000"
-                  className="h-11 min-w-0 flex-1 rounded-[10px] border border-hairline-strong bg-bg px-3 font-mono text-[16px] tabular focus:border-brand focus:outline-none"
+                  className="h-11 min-w-0 flex-1 rounded-[3px] border border-hairline-strong bg-bg px-3 font-mono text-[16px] tabular focus:border-brand focus:outline-none"
                 />
                 <select
                   aria-label="Unit"
                   value={draft.unit}
                   onChange={(e) => set("unit", e.target.value)}
-                  className="h-11 rounded-[10px] border border-hairline-strong bg-bg px-2 text-[15px] focus:border-brand focus:outline-none"
+                  className="h-11 rounded-[3px] border border-hairline-strong bg-bg px-2 text-[15px] focus:border-brand focus:outline-none"
                 >
                   <option value="pcs">pcs</option>
                   <option value="kg">kg</option>
@@ -211,7 +248,7 @@ export function StartFlow({ countries }: { countries: Country[] }) {
                 initial={{ opacity: 0, y: -4 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                className="mt-5 rounded-[10px] border border-risk/25 bg-risk-soft px-3.5 py-3 text-[14px] leading-5 text-risk"
+                className="mt-5 rounded-[3px] border border-risk/25 bg-risk-soft px-3.5 py-3 text-[14px] leading-5 text-risk"
               >
                 {error}
               </motion.p>
@@ -222,7 +259,7 @@ export function StartFlow({ countries }: { countries: Country[] }) {
             <button
               type="submit"
               disabled={!detailsOk || busy}
-              className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-brand px-5 text-[16px] font-medium text-brand-ink transition-[background-color,transform] duration-150 ease-out-soft hover:bg-brand-hover active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 sm:w-auto"
+              className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-[3px] bg-brand px-5 text-[16px] font-medium text-brand-ink transition-[background-color,transform] duration-150 ease-out-soft hover:bg-brand-hover active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 sm:w-auto"
             >
               {busy ? <Loader2 className="size-[18px] animate-spin" aria-hidden /> : null}
               {busy ? "Finding the tariff code" : "Find my tariff code"}
@@ -244,7 +281,7 @@ export function StartFlow({ countries }: { countries: Country[] }) {
                     <button
                       type="submit"
                       disabled={!chosen || !detailsOk || busy}
-                      className="inline-flex h-12 items-center justify-center gap-2 rounded-[10px] bg-brand px-5 text-[16px] font-medium text-brand-ink transition-[background-color,transform] duration-150 ease-out-soft hover:bg-brand-hover active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
+                      className="inline-flex h-12 items-center justify-center gap-2 rounded-[3px] bg-brand px-5 text-[16px] font-medium text-brand-ink transition-[background-color,transform] duration-150 ease-out-soft hover:bg-brand-hover active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
                     >
                       Build my readiness pack
                       <ArrowRight className="size-[18px]" aria-hidden strokeWidth={1.5} />
@@ -275,6 +312,17 @@ export function StartFlow({ countries }: { countries: Country[] }) {
             line="Fastener maker, Pune"
             onFill={fill}
             onOpen={() => router.push("/ship/demo-priya")}
+          />
+        </div>
+        <div className="mt-6 border border-hairline bg-surface p-4">
+          <HowTo
+            compact
+            title="How to use this page"
+            steps={[
+              { title: "Describe what you ship", do: "Type it, tap Speak, or press Fill the form under an example.", see: "your words kept in the box; Hindi works too." },
+              { title: "Confirm the tariff code", do: "Press Find my tariff code and check the code and its reasons.", see: "a code with a confidence bar, or one question if it's unsure." },
+              { title: "Build the pack", do: "Press Build my readiness pack.", see: "documents, flags and ₹ appearing row by row, each with a source." },
+            ]}
           />
         </div>
       </aside>
@@ -336,7 +384,7 @@ function HsStep({
               type="button"
               disabled={busy}
               onClick={() => onAnswer(o.add)}
-              className="h-12 rounded-[10px] border border-hairline-strong bg-bg px-4 text-left text-[16px] transition-colors duration-150 hover:border-brand disabled:opacity-50"
+              className="h-12 rounded-[3px] border border-hairline-strong bg-bg px-4 text-left text-[16px] transition-colors duration-150 hover:border-brand disabled:opacity-50"
             >
               {o.label}
             </button>
@@ -355,7 +403,7 @@ function HsStep({
   }
   return (
     <div>
-      <CodeCard c={candidateFor(result, chosen) ?? top} method={result.method} />
+      <CodeCard c={candidateFor(result, chosen) ?? top} method={result.method} translated={result.translated} />
       {alts.length > 0 && (
         <fieldset className="mt-5">
           <legend className="text-[14px] text-muted-ink">Not quite right? Other close codes</legend>
@@ -363,7 +411,7 @@ function HsStep({
             {[top, ...alts].map((c) => (
               <label
                 key={c.hs8}
-                className={`flex cursor-pointer items-start gap-3 rounded-[10px] border px-3.5 py-3 transition-colors duration-150 ${
+                className={`flex cursor-pointer items-start gap-3 rounded-[3px] border px-3.5 py-3 transition-colors duration-150 ${
                   chosen === c.hs8 ? "border-brand bg-brand-soft" : "border-hairline hover:border-hairline-strong"
                 }`}
               >
@@ -386,10 +434,11 @@ function candidateFor(r: ClassifyResult, hs8: string | null): HSCandidate | unde
   return r.candidates.find((c) => c.hs8 === hs8);
 }
 
-function CodeCard({ c, method }: { c: HSCandidate; method: ClassifyResult["method"] }) {
+function CodeCard({ c, method, translated }: { c: HSCandidate; method: ClassifyResult["method"]; translated?: string }) {
   const pct = Math.round(c.confidence * 100);
   return (
     <div className="mt-1" data-testid="hs-card">
+      {translated && <p className="mb-2 text-[13px] text-muted-ink" data-testid="translated">Understood as: <span className="text-ink">{translated}</span></p>}
       <p className="text-[14px] text-muted-ink">{c.heading_text}</p>
       <p className="mt-1 font-mono text-[32px] font-medium leading-10 tracking-[-0.01em]" data-testid="hs-code">
         {formatHs(c.hs8)}
@@ -429,7 +478,7 @@ function PersonaLabel({
   onOpen: () => void;
 }) {
   return (
-    <div className="group relative rounded-[14px] border border-hairline bg-surface p-4">
+    <div className="group relative rounded-md border border-hairline bg-surface p-4">
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-[15px] font-medium">{who}</p>

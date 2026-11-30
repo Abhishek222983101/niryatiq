@@ -8,6 +8,7 @@ import ratesJson from "@data/rates/rates.json";
 import schemesJson from "@data/schemes.json";
 import ftaJson from "@data/fta/fta.json";
 import personasJson from "@data/demo/personas.json";
+import alertsJson from "@data/alerts.json";
 import { Chunk, FtaData, HSLine, HSQuestion, Rate, Rule, Scheme, Source } from "./schema";
 
 /** All reference data, validated once at load. A bad row fails loudly at build/test time. */
@@ -20,6 +21,7 @@ export const rates = z.array(Rate).parse(ratesJson);
 export const schemes = z.array(Scheme).parse(schemesJson);
 export const fta = FtaData.parse(ftaJson);
 export const personas = personasJson;
+export const alertRows = z.array(z.object({ id: z.string(), date: z.string(), title: z.string(), body: z.string(), source_id: z.string(), applies: z.object({ scheme: z.string().optional(), chapter_gt: z.number().optional(), fta: z.string().optional(), flag: z.string().optional(), msme: z.boolean().optional() }) })).parse(alertsJson);
 
 export const RULES_AS_OF = "2026-11-30";
 
@@ -44,6 +46,7 @@ export function danglingSourceIds(): string[] {
     ...fta.tariffs.map((x) => x.source_id),
     ...Object.values(fta.agreements).map((x) => x.source_id),
     ...chunks.map((x) => x.source_id),
+    ...alertRows.map((x) => x.source_id),
   ];
   return [...new Set(cited.filter((id) => !sourceIds.has(id)))];
 }

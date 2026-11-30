@@ -1,0 +1,53 @@
+[
+ {
+  "id": "rodtep-ext",
+  "date": "2026-09-30",
+  "title": "RoDTEP extended to 31 December 2026",
+  "body": "Rates and value caps are unchanged. The scheme now runs on short extensions, so check the end date before you plan a shipment.",
+  "source_id": "rodtep-ext-41",
+  "applies": {
+   "scheme": "RoDTEP"
+  }
+ },
+ {
+  "id": "rodtep-cap",
+  "date": "2026-02-23",
+  "title": "RoDTEP rates halved outside HS Chapters 1–24",
+  "body": "The rate you see is already the capped rate (50% of the notified one).",
+  "source_id": "rodtep-cap-60",
+  "applies": {
+   "scheme": "RoDTEP",
+   "chapter_gt": 24
+  }
+ },
+ {
+  "id": "uk-ceta",
+  "date": "2026-07-15",
+  "title": "India–UK CETA is in force",
+  "body": "UK duty is removed on 99% of Indian goods, but only if your shipment carries valid proof of origin.",
+  "source_id": "uk-ceta-force",
+  "applies": {
+   "fta": "UK_CETA"
+  }
+ },
+ {
+  "id": "cbam-live",
+  "date": "2026-01-01",
+  "title": "EU carbon border tax now applies",
+  "body": "Your EU buyer pays for the emissions in these goods and will ask you for plant-level emissions data.",
+  "source_id": "cbam-definitive",
+  "applies": {
+   "flag": "CBAM"
+  }
+ },
+ {
+  "id": "epm",
+  "date": "2025-11-12",
+  "title": "Export Promotion Mission approved (₹25,060 crore)",
+  "body": "New trade-finance support for MSME exporters, delivered on one DGFT platform once guidelines go live.",
+  "source_id": "epm",
+  "applies": {
+   "msme": true
+  }
+ }
+]

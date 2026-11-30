@@ -1,17 +1,98 @@
 {
- "countries":[
-  {"iso":"GB","name":"United Kingdom","eu":false,"fta":"UK_CETA"},
-  {"iso":"DE","name":"Germany","eu":true,"fta":null},
-  {"iso":"FR","name":"France","eu":true,"fta":null},
-  {"iso":"NL","name":"Netherlands","eu":true,"fta":null},
-  {"iso":"IT","name":"Italy","eu":true,"fta":null},
-  {"iso":"AE","name":"United Arab Emirates","eu":false,"fta":"UAE_CEPA"},
-  {"iso":"AU","name":"Australia","eu":false,"fta":"AU_ECTA"},
-  {"iso":"US","name":"United States","eu":false,"fta":null}
+ "countries": [
+  {
+   "iso": "GB",
+   "name": "United Kingdom",
+   "eu": false,
+   "fta": "UK_CETA",
+   "name_hi": "यूनाइटेड किंगडम"
+  },
+  {
+   "iso": "DE",
+   "name": "Germany",
+   "eu": true,
+   "fta": null,
+   "name_hi": "जर्मनी"
+  },
+  {
+   "iso": "FR",
+   "name": "France",
+   "eu": true,
+   "fta": null,
+   "name_hi": "फ्रांस"
+  },
+  {
+   "iso": "NL",
+   "name": "Netherlands",
+   "eu": true,
+   "fta": null,
+   "name_hi": "नीदरलैंड"
+  },
+  {
+   "iso": "IT",
+   "name": "Italy",
+   "eu": true,
+   "fta": null,
+   "name_hi": "इटली"
+  },
+  {
+   "iso": "AE",
+   "name": "United Arab Emirates",
+   "eu": false,
+   "fta": "UAE_CEPA",
+   "name_hi": "संयुक्त अरब अमीरात"
+  },
+  {
+   "iso": "AU",
+   "name": "Australia",
+   "eu": false,
+   "fta": "AU_ECTA",
+   "name_hi": "ऑस्ट्रेलिया"
+  },
+  {
+   "iso": "US",
+   "name": "United States",
+   "eu": false,
+   "fta": null,
+   "name_hi": "अमेरिका"
+  }
  ],
- "agreements":{"UK_CETA":{"name":"India–UK CETA","in_force":"2026-07-15","source_id":"uk-ceta-force"},"UAE_CEPA":{"name":"India–UAE CEPA","in_force":"2022-05-01","source_id":"dgft-ftp-2023"},"AU_ECTA":{"name":"India–Australia ECTA","in_force":"2022-12-29","source_id":"dgft-ftp-2023"}},
- "tariffs":[
-  {"agreement":"UK_CETA","partner":"GB","hs6":"610910","mfn_pct":12,"pref_pct":0,"verified":true,"source_id":"uk-ceta-apparel"},
-  {"agreement":null,"partner":"EU","hs6":"731815","mfn_pct":3.7,"pref_pct":null,"verified":false,"note":"No India–EU trade agreement in force for this shipment; EU MFN duty shown is illustrative.","source_id":"eu-cbam-steel"}
+ "agreements": {
+  "UK_CETA": {
+   "name": "India–UK CETA",
+   "in_force": "2026-07-15",
+   "source_id": "uk-ceta-force"
+  },
+  "UAE_CEPA": {
+   "name": "India–UAE CEPA",
+   "in_force": "2022-05-01",
+   "source_id": "dgft-ftp-2023"
+  },
+  "AU_ECTA": {
+   "name": "India–Australia ECTA",
+   "in_force": "2022-12-29",
+   "source_id": "dgft-ftp-2023"
+  }
+ },
+ "tariffs": [
+  {
+   "agreement": "UK_CETA",
+   "partner": "GB",
+   "hs6": "610910",
+   "mfn_pct": 12,
+   "pref_pct": 0,
+   "verified": true,
+   "source_id": "uk-ceta-apparel"
+  },
+  {
+   "agreement": null,
+   "partner": "EU",
+   "hs6": "731815",
+   "mfn_pct": 3.7,
+   "pref_pct": null,
+   "verified": false,
+   "note": "No India–EU trade agreement in force for this shipment; EU MFN duty shown is illustrative.",
+   "source_id": "eu-cbam-steel"
+  }
  ]
 }

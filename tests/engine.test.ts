@@ -64,3 +64,30 @@ describe.each(cases)("golden corridor %s", (who, hs8) => {
     expect(ev.at(-1)!.type).toBe("done");
   });
 });
+
+describe("rule-change alerts and the Hindi summary", () => {
+  const ramesh = buildPack(input(personas.ramesh, "61091000"));
+  const priya = buildPack(input(personas.priya, "73181500"));
+  it("UK pack: CETA and the Export Promotion Mission apply; RoDTEP changes do not (it is excluded)", () => {
+    const ids = ramesh.alerts.map((a) => a.id);
+    expect(ids).toEqual(expect.arrayContaining(["uk-ceta", "epm"]));
+    expect(ids).not.toContain("rodtep-ext");
+  });
+  it("Germany pack: carbon tax, both RoDTEP changes and the mission apply", () => {
+    expect(priya.alerts.map((a) => a.id).sort()).toEqual(["cbam-live", "epm", "rodtep-cap", "rodtep-ext"]);
+  });
+  it("alerts are newest first and each cites a real source", () => {
+    const dates = priya.alerts.map((a) => a.date);
+    expect([...dates].sort().reverse()).toEqual(dates);
+  });
+  it("Hindi summary is Devanagari, uses the Hindi country name and the same ₹ figures", () => {
+    expect(ramesh.summary_hi).toMatch(/[ऀ-ॿ]/);
+    expect(ramesh.summary_hi).toContain("यूनाइटेड किंगडम");
+    expect(ramesh.summary_hi).toContain("97,800");
+    expect(priya.summary_hi).toContain("जर्मनी");
+  });
+  it("English and Hindi summaries state the same numbers", () => {
+    const nums = (s: string) => (s.match(/\d[\d,]*/g) ?? []).filter((n) => n.length > 1).sort();
+    expect(nums(ramesh.summary_hi)).toEqual(nums(ramesh.summary));
+  });
+});

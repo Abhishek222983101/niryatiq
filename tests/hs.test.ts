@@ -37,3 +37,18 @@ describe("HS classification (recorded answers, no live calls)", () => {
     expect(ok).toBe(12);
   });
 });
+
+import { needsTranslation } from "@/lib/hs/translate";
+describe("translation gate and Hindi classification", () => {
+  it("only non-Latin text needs translating", () => {
+    expect(needsTranslation("सूती टी-शर्ट")).toBe(true);
+    expect(needsTranslation("sooti t-shirt, ₹240 each")).toBe(false);
+    expect(needsTranslation("100% cotton knitted t-shirts")).toBe(false);
+  });
+  it("Hindi product text is translated then classified correctly (recorded answers)", async () => {
+    const { translateToEnglish } = await import("@/lib/hs/translate");
+    const en = await translateToEnglish("सूती टी-शर्ट, निटेड");
+    expect(en.toLowerCase()).toContain("t-shirt");
+    expect((await classify(en)).candidates[0].hs8).toBe("61091000");
+  });
+});

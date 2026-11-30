@@ -52,7 +52,7 @@ function Card({ title, aside, children, on, className }: { title: string; aside?
 function Arrow({ label, active }: { label: string; active: boolean }) {
   return (
     <div className="relative hidden w-[60px] shrink-0 flex-col items-center justify-center md:flex lg:w-[72px]" aria-hidden>
-      <span className="mb-2 text-center font-mono text-[10px] leading-tight text-muted-foreground">{label}</span>
+      <span className="mb-2 text-center font-mono text-[11px] leading-tight text-muted-foreground">{label}</span>
       <span className={cn("relative block h-px w-full border-t border-dashed transition-colors duration-500", active ? "border-signal" : "border-hairline-strong")}>
         <span className={cn("absolute -right-px -top-[3px] size-[5px] rotate-45 border-r border-t transition-colors duration-500", active ? "border-signal" : "border-hairline-strong")} />
       </span>
@@ -85,7 +85,7 @@ export function StageDiagram({ step, className }: { step: Step; className?: stri
 
         <div className="flex items-stretch gap-0">
           {/* LEFT: what you give */}
-          <div className={cn("flex-1", show("left"))}>
+          <div className={cn("min-w-0 flex-1", show("left"))}>
             <Card title="Your shipment" on={focus === "left"}>
               <div className="grid gap-2.5 text-[13px]">
                 <div className="flex items-start gap-2.5">
@@ -107,7 +107,7 @@ export function StageDiagram({ step, className }: { step: Step; className?: stri
           <Arrow label={a1} active={step >= 1} />
 
           {/* MIDDLE: what NiryatIQ does */}
-          <div className={cn("flex-1", show("mid"))}>
+          <div className={cn("min-w-0 flex-1", show("mid"))}>
             <Card title={step === 2 ? "Rules engine" : "Tariff search"} aside={step === 2 ? "20 rules" : step === 1 ? "AI picks" : "idle"} on={focus === "mid"}>
               <AnimatePresence mode="wait" initial={false}>
                 {step <= 1 && (
@@ -144,7 +144,7 @@ export function StageDiagram({ step, className }: { step: Step; className?: stri
           <Arrow label={a2} active={step >= 2} />
 
           {/* RIGHT: what comes out */}
-          <div className={cn("flex-1", show("right"))}>
+          <div className={cn("min-w-0 flex-1", show("right"))}>
             <Card title="Readiness pack" aside={step === 3 ? "12 docs" : "empty"} on={focus === "right"}>
               <ul className="grid gap-1.5">
                 {PACK.map(([t, tag], i) => {
@@ -152,7 +152,7 @@ export function StageDiagram({ step, className }: { step: Step; className?: stri
                   return (
                     <motion.li key={t} initial={false} animate={{ x: on ? 0 : -4 }} transition={{ duration: 0.4, delay: on ? i * 0.14 : 0 }} className={cn("flex items-center justify-between gap-2 border-b border-hairline pb-1.5 text-[12px] transition-colors duration-500 last:border-b-0", !on && "text-muted-foreground")}>
                       <span className="truncate">{t}</span>
-                      <motion.span initial={false} animate={{ opacity: on ? 1 : 0, scale: on ? 1 : 1.3, rotate: on ? -4 : -12 }} transition={{ duration: 0.22, delay: on ? 0.2 + i * 0.14 : 0, ease: EASE }} className={cn("shrink-0 rounded-[3px] border-[1.5px] px-1.5 py-px font-mono text-[10px] font-semibold tracking-[0.06em]", tag === "REQUIRED" ? "border-[var(--stamp)] text-[var(--stamp)]" : "border-[var(--good)] text-[var(--good)]")}>
+                      <motion.span initial={false} animate={{ opacity: on ? 1 : 0, scale: on ? 1 : 1.3, rotate: on ? -4 : -12 }} transition={{ duration: 0.22, delay: on ? 0.2 + i * 0.14 : 0, ease: EASE }} className={cn("shrink-0 rounded-[3px] border-[1.5px] px-1.5 py-px font-mono text-[11px] font-semibold tracking-[0.06em]", tag === "REQUIRED" ? "border-[var(--stamp)] text-[var(--stamp)]" : "border-[var(--good)] text-[var(--good)]")}>
                         {tag}
                       </motion.span>
                     </motion.li>

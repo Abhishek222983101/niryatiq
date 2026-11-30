@@ -16,7 +16,7 @@ export async function POST(req: Request) {
     const msg = e instanceof EngineError ? e.message : "Could not build the pack.";
     return NextResponse.json({ error: msg }, { status: 422 });
   }
-  const pace = new URL(req.url).searchParams.get("fast") === "1" ? 0 : 140;
+  const pace = new URL(req.url).searchParams.get("fast") === "1" ? 0 : 100;
   const enc = new TextEncoder();
   const stream = new ReadableStream({
     async start(controller) {

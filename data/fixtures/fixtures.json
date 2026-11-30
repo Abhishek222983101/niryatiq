@@ -841,5 +841,37 @@
    2
   ],
   "grounded": true
+ },
+ "25f77b44e9714a97a1301bd5059a47c37bce6064": {
+  "english": "Cotton T-shirt, knitted"
+ },
+ "a963d8b97c53383026966f35864e1a7019877487": {
+  "picks": [
+   {
+    "hs8": "61091000",
+    "confidence": 0.97,
+    "reasons": [
+     "Product described as \"Cotton T‑shirt\" matches the heading \"T‑shirts, singlets and other vests, knitted or crocheted\"",
+     "Material is cotton, which is specified in the subheading description for 61091000",
+     "Construction is knitted, aligning with the chapter 61 (knitted garments) rule"
+    ]
+   }
+  ]
+ },
+ "fd1c30b3525a1edafb94c7f3b0782955a64c8974": {
+  "english": "M10 hex bolt made of galvanized steel"
+ },
+ "d8dff8c63a20ec09dea18c6b691ff30ecbbb645c": {
+  "picks": [
+   {
+    "hs8": "73181500",
+    "confidence": 0.97,
+    "reasons": [
+     "Product is a bolt (screw/bolt) made of iron or steel",
+     "Description matches \"Other screws and bolts of iron or steel\"",
+     "No specific sub‑heading for nuts, rivets or washers applies"
+    ]
+   }
+  ]
  }
 }
