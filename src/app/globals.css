@@ -224,3 +224,16 @@ h2.display {
   letter-spacing: -0.012em;
 }
 
+
+/* react-isokit plate sits directly on the framed ground. */
+.hero-iso {
+  background: transparent !important;
+  border-color: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+.hero-iso .ik-footer {
+  padding: 0 4px;
+  font-size: 11px;
+  white-space: normal;
+}

@@ -6,7 +6,24 @@ import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { cn } from "@/lib/utils";
 import { Eyebrow } from "./Frame";
-import { StageDiagram, type Step } from "./StageDiagram";
+import { useTheme } from "next-themes";
+import { IsoShipment } from "./IsoShipment";
+
+type Step = 0 | 1 | 2 | 3;
+
+/* The Meridian-style frame: dotted ground, signal-blue corner ticks, [ example ] tag. The machine sits inside it. */
+function Stage({ step }: { step: Step }) {
+  const { resolvedTheme } = useTheme();
+  return (
+    <div className="relative border border-dashed border-hairline-strong bg-[radial-gradient(var(--hairline-strong)_1px,transparent_1px)] [background-size:14px_14px] p-3 md:p-5">
+      {["left-[-1px] top-[-1px] border-l border-t", "right-[-1px] top-[-1px] border-r border-t", "bottom-[-1px] left-[-1px] border-b border-l", "bottom-[-1px] right-[-1px] border-b border-r"].map((c) => (
+        <span key={c} className={cn("pointer-events-none absolute size-2.5 border-signal", c)} aria-hidden />
+      ))}
+      <p className="mb-1 text-right font-mono text-[11px] text-muted-foreground">[ example ]</p>
+      <IsoShipment stage={step} theme={resolvedTheme === "dark" ? "dark" : "light"} />
+    </div>
+  );
+}
 
 const STEPS = [
   { n: "1", title: "Describe the shipment", text: "Product in plain words, destination, mode, FOB value and quantity. Hindi or English words both work. Add the invoice and packing list if you have them." },
@@ -43,7 +60,7 @@ export function HowItWorks() {
                   {s.title}
                 </h3>
                 <p className="mt-3 max-w-[44ch] text-[15px] leading-7 text-muted-foreground md:pl-7 md:text-[16px]">{s.text}</p>
-                <div className="mt-6 lg:hidden"><StageDiagram step={i as Step} /></div>
+                <div className="mt-6 lg:hidden"><Stage step={i as Step} /></div>
               </div>
             );
           })}
@@ -52,7 +69,7 @@ export function HowItWorks() {
         <div className="hidden lg:block">
           <div className="sticky top-[max(6rem,calc(50vh-250px))]">
             <p className="sr-only" data-step-label>Step {STEPS[active].n} of 4: {STEPS[active].title}</p>
-            <StageDiagram step={active} />
+            <Stage step={active} />
             <div className="mt-4 flex items-center gap-1.5" role="presentation">
               {STEPS.map((s, i) => (
                 <span key={s.n} className="h-[3px] flex-1 bg-hairline-strong">
