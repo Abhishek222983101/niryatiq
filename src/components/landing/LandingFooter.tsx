@@ -6,6 +6,7 @@ import HalftoneWordmarkFooter from "./halftone-wordmark-footer";
 /** Canvas can't resolve CSS variables, so read the real font family once mounted. */
 export function LandingFooter() {
   const [ff, setFf] = useState<string | null>(null);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- one read of the resolved font after mount
   useEffect(() => setFf(getComputedStyle(document.body).fontFamily), []);
   if (!ff) return <div style={{ height: 560 }} aria-hidden />;
   return (
