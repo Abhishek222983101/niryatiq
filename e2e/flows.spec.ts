@@ -258,12 +258,18 @@ test("P7 light mode is the default, even when the visitor's system is dark; the 
 
 const ROUTES = ["/", "/product", "/trust", "/pricing", "/start", "/shipments", "/sources", "/documents", "/ask", "/ship/demo-ramesh", "/ship/demo-priya"];
 
-test("P7 no page scrolls sideways", async ({ page }) => {
-  for (const r of ROUTES) {
-    await page.goto(r);
-    await page.waitForTimeout(r.startsWith("/ship") ? 4500 : 900);
-    const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    expect(over, `${r} overflows by ${over}px`).toBeLessThanOrEqual(1);
+test("P7 no page is wider than the device (checked at 360, 375 and 390 px on phones)", async ({ page, isMobile }) => {
+  test.setTimeout(120_000);
+  const widths = isMobile ? [360, 375, 390] : [1280];
+  for (const w of widths) {
+    await page.setViewportSize({ width: w, height: 800 });
+    for (const r of ROUTES) {
+      await page.goto(r);
+      await page.waitForTimeout(r.startsWith("/ship") ? 3800 : 700);
+      // innerWidth grows with the page on phones, so compare against the width the device really has
+      const over = await page.evaluate((dw) => document.documentElement.scrollWidth - dw, w);
+      expect(over, `${r} at ${w}px is ${over}px too wide`).toBeLessThanOrEqual(1);
+    }
   }
 });
 

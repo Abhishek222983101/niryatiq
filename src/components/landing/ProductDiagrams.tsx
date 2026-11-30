@@ -14,7 +14,7 @@ const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
 
 function Split({ eyebrow, title, text, points, children, flip }: { eyebrow: string; title: string; text: string; points: [string, string][]; children: React.ReactNode; flip?: boolean }) {
   return (
-    <div className={cn("grid items-start gap-10 lg:gap-14", flip ? "lg:grid-cols-[minmax(0,1.4fr)_minmax(280px,0.6fr)]" : "lg:grid-cols-[minmax(280px,0.6fr)_minmax(0,1.4fr)]")}>
+    <div className={cn("grid grid-cols-[minmax(0,1fr)] items-start gap-10 lg:gap-14", flip ? "lg:grid-cols-[minmax(0,1.4fr)_minmax(280px,0.6fr)]" : "lg:grid-cols-[minmax(280px,0.6fr)_minmax(0,1.4fr)]")}>
       <div className={cn(flip && "lg:order-2")}>
         <Eyebrow>{eyebrow}</Eyebrow>
         <h2 className="font-display text-[40px] leading-[0.98] text-balance md:text-[56px]">{title}</h2>
@@ -56,7 +56,7 @@ export function IncentiveSection({ rows, fob, buyerSaving, dutyFrom, dutyTo }: {
         ]}
       >
         <Frame ap={ap} label="[ example · Ramesh, t-shirts to the UK ]">
-          <div className="grid gap-2">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-2">
             <div className="flex items-center justify-between border border-hairline bg-surface px-3 py-2 text-[13px]">
               <span className="text-muted-foreground">FOB value</span>
               <span className="font-mono">{inr(fob)}</span>
@@ -86,7 +86,7 @@ export function IncentiveSection({ rows, fob, buyerSaving, dutyFrom, dutyTo }: {
             })}
             <AnimatePresence initial={false}>
               {step >= 2 && (
-                <motion.div key="sum" initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.4, ease: EASE }} className="grid gap-2 sm:grid-cols-2">
+                <motion.div key="sum" initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.4, ease: EASE }} className="grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-2">
                   <div className="border border-[var(--good)]/40 bg-surface px-3 py-2.5 shadow-[inset_0_0_0_100px_color-mix(in_srgb,var(--good)_6%,transparent)]">
                     <p className="text-[12px] text-muted-foreground">You claim</p>
                     <p className="font-display text-[34px] leading-none text-[var(--good)]">{inr(total)}</p>
@@ -160,14 +160,14 @@ export function DocCheckSection() {
         ]}
       >
         <Frame ap={ap} label="[ example · the demo files with mistakes ]">
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-2">
             <Sheet title="Invoice" icon={FileText} rows={INV} step={step} />
             <Sheet title="Packing list" icon={Package} rows={PKG} step={step} />
           </div>
           <div className="mt-2 min-h-[132px]">
             <AnimatePresence mode="wait" initial={false}>
               {step === 2 ? (
-                <motion.ul key="f" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="grid gap-1.5">
+                <motion.ul key="f" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="grid grid-cols-[minmax(0,1fr)] gap-1.5">
                   {FINDINGS.map(([t, fix], i) => (
                     <motion.li key={t} initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.18, duration: 0.35, ease: EASE }} className="flex items-start gap-2.5 border border-hairline bg-surface px-3 py-2">
                       <AlertTriangle className="mt-0.5 size-4 shrink-0 text-[var(--risk)]" strokeWidth={1.8} aria-hidden />

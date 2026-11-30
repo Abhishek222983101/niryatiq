@@ -61,8 +61,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Mobile drawer */}
       {open && (
         <div className="fixed inset-0 z-50 md:hidden">
-          <button className="absolute inset-0 bg-black/30" aria-label="Close menu" onClick={() => setOpen(false)} />
-          <aside className="relative flex h-full w-[272px] flex-col border-r border-hairline bg-surface" aria-label="App">
+          <button className="fade-in absolute inset-0 bg-black/30 backdrop-blur-[2px]" aria-label="Close menu" onClick={() => setOpen(false)} />
+          <aside className="drawer-in relative flex h-full w-[84vw] max-w-[300px] flex-col border-r border-hairline bg-surface" aria-label="App">
             <button className="absolute right-3 top-3.5 inline-flex size-8 items-center justify-center rounded-md hover:bg-muted" onClick={() => setOpen(false)} aria-label="Close menu">
               <X className="size-4" />
             </button>
@@ -84,10 +84,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             {collapsed ? <PanelLeftOpen className="size-[18px]" strokeWidth={1.6} /> : <PanelLeftClose className="size-[18px]" strokeWidth={1.6} />}
           </button>
           <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-2 text-[14px]">
-            <Link href="/" className="text-muted-foreground hover:text-foreground">
+            <Link href="/" className="hidden text-muted-foreground hover:text-foreground sm:inline">
               NiryatIQ
             </Link>
-            <span className="text-muted-foreground">/</span>
+            <span className="hidden text-muted-foreground sm:inline">/</span>
             <span className="truncate font-medium">{title}</span>
           </nav>
           <div className="ml-auto flex items-center gap-2">
@@ -97,7 +97,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </span>
             {!path.startsWith("/start") && (
               <Link href="/start" className="inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-3 text-[13px] font-medium text-primary-foreground hover:bg-primary/90">
-                <Plus className="size-3.5" strokeWidth={2} /> New shipment
+                <Plus className="size-3.5" strokeWidth={2} /> <span className="whitespace-nowrap"><span className="hidden sm:inline">New shipment</span><span className="sm:hidden">New</span></span>
               </Link>
             )}
           </div>

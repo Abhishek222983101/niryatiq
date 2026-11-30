@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowRight, Menu } from "lucide-react";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { Mark } from "./Mark";
 import { ThemeToggle } from "./ThemeToggle";
@@ -65,22 +65,30 @@ export function SiteHeader() {
             <SheetTrigger className="inline-flex size-10 items-center justify-center rounded-[3px] text-ink hover:bg-surface-2 md:hidden" aria-label="Open menu">
               <Menu className="size-5" strokeWidth={1.75} />
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] border-hairline bg-bg">
-              <SheetHeader>
-                <SheetTitle className="flex items-center gap-2 text-ink">
-                  <Mark className="size-5 text-brand" /> NiryatIQ
+            <SheetContent side="left" showCloseButton className="w-[84vw] max-w-[340px] gap-0 border-r border-hairline bg-background p-0 text-foreground">
+              <SheetHeader className="flex-row items-center gap-2 border-b border-hairline px-5 py-4">
+                <SheetTitle className="flex items-center gap-2 text-[17px] font-medium text-foreground">
+                  <Mark className="size-5" /> NiryatIQ
                 </SheetTitle>
               </SheetHeader>
-              <nav className="grid gap-1 px-4" aria-label="Mobile">
-                {LINKS.map((l) => (
-                  <Link key={l.href} href={l.href} className="rounded-[8px] px-3 py-3 text-[16px] text-ink hover:bg-surface-2">
-                    {l.label}
-                  </Link>
-                ))}
-                <Link href="/start" className="mt-3 inline-flex h-12 items-center justify-center rounded-[3px] bg-brand font-medium text-brand-ink">
-                  Check a shipment
-                </Link>
+              <nav className="flex-1 overflow-y-auto px-2 py-3" aria-label="Mobile">
+                <ul>
+                  {LINKS.map((l) => (
+                    <li key={l.href}>
+                      <SheetClose render={<Link href={l.href} />} className="flex items-center justify-between border-b border-hairline px-3 py-4 text-[18px] transition-colors hover:bg-surface-2">
+                        {l.label}
+                        <ArrowRight className="size-4 text-muted-foreground" strokeWidth={1.5} aria-hidden />
+                      </SheetClose>
+                    </li>
+                  ))}
+                </ul>
               </nav>
+              <div className="border-t border-hairline p-4">
+                <SheetClose render={<Link href="/start" />} className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[3px] bg-brand text-[15px] font-medium text-brand-ink">
+                  Check a shipment <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden />
+                </SheetClose>
+                <p className="mt-3 text-center text-[12px] text-muted-foreground">Rules as of 30 Nov 2026 · every line cites its source</p>
+              </div>
             </SheetContent>
           </Sheet>
         </div>

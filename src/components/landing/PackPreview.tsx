@@ -23,22 +23,22 @@ export function PackPreview({ who }: { who: "ramesh" | "priya" }) {
   const initials = p.name.slice(0, 1);
 
   return (
-    <Link href={`/ship/${p.id}`} className="group flex h-full flex-col border border-hairline bg-surface transition-colors duration-200 hover:border-hairline-strong">
-      <div className="flex items-center gap-3 px-5 pb-4 pt-5">
+    <Link href={`/ship/${p.id}`} className="group flex h-full min-w-0 flex-col border border-hairline bg-surface transition-colors duration-200 hover:border-hairline-strong">
+      <div className="flex min-w-0 items-center gap-3 px-5 pb-4 pt-5">
         <span className="grid size-9 place-items-center border border-hairline-strong font-display text-[20px] leading-none">{initials}</span>
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <p className="text-[16px] font-medium leading-5">{p.name}</p>
           <p className="truncate text-[13px] text-muted-foreground">{p.business} · {p.city}</p>
         </div>
-        <span className="ml-auto font-mono text-[12px] text-muted-foreground">{p.product.split(" ").slice(-2).join(" ")} → {pack.country.name}</span>
+        <span className="ml-auto hidden min-w-0 shrink-0 truncate font-mono text-[12px] text-muted-foreground sm:block">{p.product.split(" ").slice(-2).join(" ")} → {pack.country.name}</span>
       </div>
 
       <div className="relative mx-5 h-[252px] overflow-hidden border border-dashed border-hairline-strong bg-[radial-gradient(var(--hairline-strong)_1px,transparent_1px)] px-4 pt-5 [background-size:14px_14px]">
         <div className="paper mx-auto w-full max-w-[400px] border border-hairline-strong bg-surface p-4 shadow-[0_18px_40px_-24px_rgb(0_0_0/0.4)] transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
           <div className="flex items-start justify-between gap-3 border-b border-hairline pb-3">
             <div className="min-w-0">
-              <p className="font-mono text-[11px] text-muted-foreground">Export readiness pack</p>
-              <p className="mt-0.5 truncate text-[14px] font-medium leading-5">{p.product}</p>
+              <p className="whitespace-nowrap font-mono text-[11px] text-muted-foreground">Readiness pack</p>
+              <p className="mt-0.5 line-clamp-2 text-[14px] font-medium leading-5">{p.product}</p>
             </div>
             <div className="text-right">
               <p className="font-mono text-[11px] text-muted-foreground">HS code</p>

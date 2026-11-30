@@ -59,7 +59,7 @@ export default function Home() {
         <Eyebrow>Try it</Eyebrow>
         <h2 className="font-display text-[42px] leading-[0.98] md:text-[60px]">Open a real pack.</h2>
         <p className="mt-4 max-w-[52ch] text-[16px] leading-7 text-muted-foreground">Two exporters we designed this around. Both packs are built live by the same engine you&apos;ll use.</p>
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
+        <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
           <PackPreview who="ramesh" />
           <PackPreview who="priya" />
         </div>

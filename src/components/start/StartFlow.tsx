@@ -117,7 +117,7 @@ export function StartFlow({ countries }: { countries: Country[] }) {
   }
 
   return (
-    <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-5 pb-24 pt-12 md:grid-cols-12 md:gap-8 md:px-8 md:pt-16">
+    <div className="mx-auto grid w-full max-w-[1200px] grid-cols-[minmax(0,1fr)] gap-12 px-5 pb-24 pt-12 md:grid-cols-12 md:gap-8 md:px-8 md:pt-16">
       <section className="md:col-span-7">
         <Steps current={step} />
         <h1 className="font-display mt-6 text-[44px] leading-[0.98] md:text-[60px]">
@@ -135,7 +135,7 @@ export function StartFlow({ countries }: { countries: Country[] }) {
             else if (detailsOk) void classify();
           }}
         >
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
             <label htmlFor={ids.product} className="text-[14px] font-medium">
               Product
             </label>
@@ -333,23 +333,19 @@ export function StartFlow({ countries }: { countries: Country[] }) {
 function Steps({ current }: { current: number }) {
   const steps = ["Product", "Tariff code", "Readiness pack"];
   return (
-    <ol className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]" aria-label="Progress">
+    <ol className="grid max-w-[520px] grid-cols-3 gap-2" aria-label="Progress">
       {steps.map((s, i) => {
         const n = i + 1;
         const state = n < current ? "done" : n === current ? "now" : "next";
         return (
-          <li key={s} className="flex items-center gap-3" aria-current={state === "now" ? "step" : undefined}>
-            <span className={`flex items-center gap-2 ${state === "next" ? "text-muted-ink" : "text-ink"}`}>
-              <span
-                className={`flex size-5 items-center justify-center rounded-full font-mono text-[11px] ${
-                  state === "now" ? "bg-brand text-brand-ink" : state === "done" ? "bg-ink text-bg" : "border border-hairline-strong"
-                }`}
-              >
-                {n}
-              </span>
-              {s}
+          <li key={s} aria-current={state === "now" ? "step" : undefined}>
+            <span className="block h-[3px] bg-hairline-strong">
+              <span className={`block h-full bg-signal transition-[width] duration-500 ${state === "done" ? "w-full" : state === "now" ? "w-1/2" : "w-0"}`} />
             </span>
-            {n < steps.length && <span className="h-px w-6 bg-hairline-strong" aria-hidden />}
+            <span className={`mt-2 flex items-baseline gap-1.5 text-[13px] leading-4 ${state === "next" ? "text-muted-ink" : "text-ink"}`}>
+              <span className={`font-mono text-[12px] ${state === "next" ? "" : "text-signal"}`}>{n}</span>
+              <span className="min-w-0 truncate">{s === "Readiness pack" ? (<><span className="sm:hidden">Pack</span><span className="hidden sm:inline">{s}</span></>) : s}</span>
+            </span>
           </li>
         );
       })}
