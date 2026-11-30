@@ -1,50 +1,80 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Two surfaces, one product:
+ *  - the site is night-shift navy (the port at night, the globe)
+ *  - the readiness pack is a paper document laid on it (.paper scope)
+ * Saffron (--brand) is the only accent: the primary action and money.
+ */
 :root {
-  --bg: #f4f1ea;
-  --surface: #fbf9f4;
-  --surface-2: #efebe2;
-  --ink: #16202b;
-  --ink-muted: #5a6470;
-  --hairline: rgb(22 32 43 / 0.09);
-  --hairline-strong: rgb(22 32 43 / 0.16);
-  --accent: #a9530f;
-  --accent-hover: #924709;
-  --accent-ink: #ffffff;
-  --accent-soft: rgb(169 83 15 / 0.09);
-  --good: #0e7c66;
-  --good-soft: rgb(14 124 102 / 0.1);
-  --warn: #855409;
-  --warn-soft: rgb(183 121 31 / 0.12);
+  --bg: #0a0f1a;
+  --surface: #0f1726;
+  --surface-2: #152033;
+  --ink: #e9edf3;
+  --ink-muted: #9aa6b8;
+  --hairline: rgb(233 237 243 / 0.08);
+  --hairline-strong: rgb(233 237 243 / 0.15);
+  --brand: #f39237;
+  --brand-hover: #f7a65a;
+  --brand-ink: #1b0f03;
+  --brand-soft: rgb(243 146 55 / 0.12);
+  --good: #3cc6a4;
+  --good-soft: rgb(60 198 164 / 0.12);
+  --warn: #e9ad45;
+  --warn-soft: rgb(233 173 69 / 0.14);
+  --risk: #f4766a;
+  --risk-soft: rgb(244 118 106 / 0.12);
+  --stamp: #9bb2f4;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* shadcn contract */
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface-2);
+  --popover-foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-ink);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--surface-2);
+  --accent-foreground: var(--ink);
+  --destructive: var(--risk);
+  --border: var(--hairline-strong);
+  --input: var(--hairline-strong);
+  --ring: var(--brand);
+  --radius: 0.625rem;
+  color-scheme: dark;
+}
+
+.paper {
+  --bg: #f4efe4;
+  --surface: #fbf8f1;
+  --surface-2: #efe9dc;
+  --ink: #17202b;
+  --ink-muted: #545f6d;
+  --hairline: rgb(23 32 43 / 0.09);
+  --hairline-strong: rgb(23 32 43 / 0.17);
+  --brand: #a9530f;
+  --brand-hover: #924709;
+  --brand-ink: #ffffff;
+  --brand-soft: rgb(169 83 15 / 0.09);
+  --good: #0d7a64;
+  --good-soft: rgb(13 122 100 / 0.1);
+  --warn: #835308;
+  --warn-soft: rgb(183 121 31 / 0.13);
   --risk: #b42318;
   --risk-soft: rgb(180 35 24 / 0.08);
   --stamp: #2b4c9b;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color: var(--ink);
   color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f151c;
-    --surface: #151d26;
-    --surface-2: #1c2630;
-    --ink: #e9edf1;
-    --ink-muted: #9aa6b2;
-    --hairline: rgb(233 237 241 / 0.08);
-    --hairline-strong: rgb(233 237 241 / 0.16);
-    --accent: #f0913a;
-    --accent-hover: #f4a35a;
-    --accent-ink: #1a1006;
-    --accent-soft: rgb(240 145 58 / 0.14);
-    --good: #3fb59a;
-    --good-soft: rgb(63 181 154 / 0.14);
-    --warn: #e0a43a;
-    --warn-soft: rgb(224 164 58 / 0.14);
-    --risk: #f0675b;
-    --risk-soft: rgb(240 103 91 / 0.12);
-    --stamp: #8ba6ee;
-    color-scheme: dark;
-  }
 }
 
 @theme inline {
@@ -52,13 +82,13 @@
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-ink: var(--ink);
-  --color-muted: var(--ink-muted);
+  --color-muted-ink: var(--ink-muted);
   --color-hairline: var(--hairline);
   --color-hairline-strong: var(--hairline-strong);
-  --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-ink: var(--accent-ink);
-  --color-accent-soft: var(--accent-soft);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
   --color-good: var(--good);
   --color-good-soft: var(--good-soft);
   --color-warn: var(--warn);
@@ -66,37 +96,71 @@
   --color-risk: var(--risk);
   --color-risk-soft: var(--risk-soft);
   --color-stamp: var(--stamp);
-  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
   --ease-out-soft: var(--ease);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+
+  --animate-marquee: marquee var(--duration) infinite linear;
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
 }
 
-html {
-  background: var(--bg);
-}
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    background: var(--bg);
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
   border-radius: 6px;
 }
 
-/* Paper grain for the manifest sheet: a faint ruled line, like a carbon form. */
-.sheet {
-  background-color: var(--surface);
-  background-image: linear-gradient(to bottom, transparent 39px, var(--hairline) 40px);
-  background-size: 100% 40px;
-  background-position: 0 8px;
-}
-.sheet-plain {
-  background-color: var(--surface);
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -104,10 +168,7 @@ body {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-.tabular {
-  font-variant-numeric: tabular-nums;
 }

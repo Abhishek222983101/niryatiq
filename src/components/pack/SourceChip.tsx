@@ -10,7 +10,7 @@ export function SourceChip({ id }: { id: string }) {
   return (
     <Popover.Root>
       <Popover.Trigger
-        className="inline-flex h-6 items-center rounded-[6px] border border-hairline-strong px-2 font-mono text-[11px] text-muted transition-colors duration-150 hover:border-stamp hover:text-stamp"
+        className="inline-flex h-6 items-center rounded-[6px] border border-hairline-strong px-2 font-mono text-[11px] text-muted-ink transition-colors duration-150 hover:border-stamp hover:text-stamp"
         aria-label={`Source: ${s.title}`}
       >
         {s.ref ?? s.issuer.split(/[,(]/)[0].trim()}
@@ -23,8 +23,8 @@ export function SourceChip({ id }: { id: string }) {
           className="z-50 w-[300px] rounded-[12px] border border-hairline-strong bg-surface p-4 text-[14px] leading-5 shadow-[0_8px_24px_-12px_rgb(22_32_43/0.25)] data-[state=open]:animate-in"
         >
           <p className="font-medium">{s.title}</p>
-          <p className="mt-1 text-muted">{s.issuer}</p>
-          {s.published && <p className="mt-1 text-[13px] text-muted">Published {s.published}</p>}
+          <p className="mt-1 text-muted-ink">{s.issuer}</p>
+          {s.published && <p className="mt-1 text-[13px] text-muted-ink">Published {s.published}</p>}
           <a
             href={s.url}
             target="_blank"

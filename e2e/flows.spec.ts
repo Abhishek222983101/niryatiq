@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 test("home: one clear question, demo labels, no a11y violations", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/start");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("What are you shipping, and where?");
   await expect(page.getByRole("button", { name: "Find my tariff code" })).toBeDisabled();
   const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
@@ -10,7 +10,7 @@ test("home: one clear question, demo labels, no a11y violations", async ({ page 
 });
 
 test("W1 Ramesh: form → tariff code → stamped pack with money and UK duty", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/start");
   await page.getByRole("button", { name: "Fill the form" }).first().click();
   await page.getByRole("button", { name: "Find my tariff code" }).click();
   await expect(page.getByTestId("hs-code").first()).toHaveText("6109.10.00");
@@ -54,7 +54,7 @@ test("source chip opens the official source", async ({ page }) => {
 });
 
 test("vague product asks one question, then classifies", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/start");
   await page.getByLabel("Product").fill("t-shirts");
   await page.getByLabel("FOB value").fill("500000");
   await page.getByLabel("Quantity").fill("2000");
@@ -63,7 +63,7 @@ test("vague product asks one question, then classifies", async ({ page }) => {
 });
 
 test("unknown product shows a plain error and keeps the text", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/start");
   await page.getByLabel("Product").fill("zzzz qqqq");
   await page.getByLabel("FOB value").fill("1000");
   await page.getByLabel("Quantity").fill("1");
@@ -95,4 +95,15 @@ test("API refuses bad input and prompt injection never reaches the model in fixt
   expect(bad.status()).toBe(400);
   const pack = await request.post("/api/pack", { data: { product: "a", destination: "GB" } });
   expect(pack.status()).toBe(400);
+});
+
+test("landing: hero, sections, CTA to the app, no a11y violations", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Every document, rule and rupee");
+  for (const id of ["how", "features", "trust", "faq"]) await expect(page.locator(`#${id}`)).toBeAttached();
+  await page.waitForTimeout(2500);
+  const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
+  expect(axe.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+  await page.getByRole("link", { name: "Check a shipment" }).first().click();
+  await expect(page).toHaveURL(/\/start$/);
 });

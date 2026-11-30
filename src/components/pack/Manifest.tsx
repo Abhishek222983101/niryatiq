@@ -131,9 +131,9 @@ export function Manifest({ id }: { id: string }) {
     return (
       <div className="mx-auto max-w-[640px] px-5 py-24">
         <h1 className="text-[28px] font-medium">We can&apos;t find that shipment</h1>
-        <p className="mt-2 text-muted">Shipments are saved in this browser. Start a new one, or open a demo pack.</p>
+        <p className="mt-2 text-muted-ink">Shipments are saved in this browser. Start a new one, or open a demo pack.</p>
         <div className="mt-6 flex gap-4">
-          <Link href="/" className="inline-flex h-12 items-center rounded-[10px] bg-accent px-5 font-medium text-accent-ink">
+          <Link href="/start" className="inline-flex h-12 items-center rounded-[10px] bg-brand px-5 font-medium text-brand-ink">
             Start a shipment
           </Link>
           <Link href="/ship/demo-ramesh" className="inline-flex h-12 items-center text-ink underline underline-offset-4">
@@ -150,7 +150,7 @@ export function Manifest({ id }: { id: string }) {
   ];
 
   return (
-    <div className="mx-auto grid w-full max-w-[1120px] gap-8 px-5 pb-24 pt-8 md:grid-cols-12 md:px-8 md:pt-12">
+    <div className="mx-auto grid w-full max-w-[1200px] gap-8 px-5 pb-24 pt-8 md:grid-cols-12 md:px-8 md:pt-12">
       {/* Side rail first on mobile as a compact bar */}
       <aside className="md:order-2 md:col-span-4">
         <div className="sticky top-4 grid gap-4">
@@ -158,7 +158,7 @@ export function Manifest({ id }: { id: string }) {
             <div className="flex items-center gap-5">
               <ScoreDial value={score} ready={st.done} />
               <div>
-                <p className="text-[14px] text-muted">Readiness</p>
+                <p className="text-[14px] text-muted-ink">Readiness</p>
                 <p className="text-[15px] leading-5">
                   {!st.done ? "Checking rules" : left === 0 ? "All documents ticked" : `${left} of ${st.docs.length} documents left`}
                 </p>
@@ -166,11 +166,11 @@ export function Manifest({ id }: { id: string }) {
             </div>
           </div>
           <div className="rounded-[14px] border border-hairline bg-surface p-5" data-testid="money-card">
-            <p className="text-[14px] text-muted">Money on the table</p>
+            <p className="text-[14px] text-muted-ink">Money on the table</p>
             <p className="mt-1 font-mono text-[30px] font-medium leading-9 tracking-[-0.01em] tabular" data-testid="money-total" data-value={money}>
               <NumberFlow value={money} locales="en-IN" format={{ style: "currency", currency: "INR", maximumFractionDigits: 0 }} />
             </p>
-            <p className="mt-1 text-[13px] text-muted">Estimated export incentives for this shipment</p>
+            <p className="mt-1 text-[13px] text-muted-ink">Estimated export incentives for this shipment</p>
             {st.fta && st.fta.buyer_saving_inr > 0 && (
               <p className="mt-3 border-t border-hairline pt-3 text-[14px] leading-5">
                 Your buyer also saves <span className="font-mono tabular">{formatINR(st.fta.buyer_saving_inr)}</span> in {st.head?.country.name} duty. Use it in your price talks.
@@ -182,11 +182,11 @@ export function Manifest({ id }: { id: string }) {
               type="button"
               disabled={!st.done}
               onClick={() => download(shipment, st)}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-[10px] bg-accent px-5 font-medium text-accent-ink transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[0.98] disabled:opacity-45"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-[10px] bg-brand px-5 font-medium text-brand-ink transition-[background-color,transform] duration-150 hover:bg-brand-hover active:scale-[0.98] disabled:opacity-45"
             >
               <FileText className="size-[18px]" aria-hidden strokeWidth={1.5} /> Download pack for my forwarder
             </button>
-            <Link href="/" className="inline-flex h-11 items-center justify-center text-[14px] text-ink underline decoration-hairline-strong underline-offset-4 hover:decoration-ink">
+            <Link href="/start" className="inline-flex h-11 items-center justify-center text-[14px] text-ink underline decoration-hairline-strong underline-offset-4 hover:decoration-ink">
               Start another shipment
             </Link>
           </div>
@@ -194,11 +194,11 @@ export function Manifest({ id }: { id: string }) {
       </aside>
 
       <article className="md:order-1 md:col-span-8" aria-busy={!st.done}>
-        <div className="sheet-plain overflow-hidden rounded-[14px] border border-hairline-strong shadow-[0_1px_0_var(--hairline-strong),0_12px_32px_-24px_rgb(22_32_43/0.35)]">
+        <div className="paper overflow-hidden rounded-[14px] border border-hairline-strong bg-surface text-ink shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8)]">
           <header className="border-b border-hairline-strong px-5 pb-5 pt-6 md:px-8">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="font-mono text-[13px] text-muted">Export readiness pack</p>
+                <p className="font-mono text-[13px] text-muted-ink">Export readiness pack</p>
                 <h1 className="mt-1 text-[24px] font-medium leading-8 tracking-[-0.01em] md:text-[28px] md:leading-9">{shipment.product}</h1>
               </div>
               <button
@@ -207,7 +207,7 @@ export function Manifest({ id }: { id: string }) {
                   started.current = true;
                   void run(shipment);
                 }}
-                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[8px] px-2 text-[13px] text-muted hover:text-ink"
+                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[8px] px-2 text-[13px] text-muted-ink hover:text-ink"
               >
                 <RotateCcw className="size-3.5" aria-hidden strokeWidth={1.5} /> Re-run
               </button>
@@ -279,7 +279,7 @@ export function Manifest({ id }: { id: string }) {
           </div>
 
           {!st.done && !st.error && (
-            <div className="flex items-center gap-3 px-5 py-6 text-[14px] text-muted md:px-8">
+            <div className="flex items-center gap-3 px-5 py-6 text-[14px] text-muted-ink md:px-8">
               <span className="relative flex size-2">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-stamp/50" />
                 <span className="relative inline-flex size-2 rounded-full bg-stamp" />
@@ -288,7 +288,7 @@ export function Manifest({ id }: { id: string }) {
             </div>
           )}
           {st.done && (
-            <p className="border-t border-hairline-strong px-5 py-4 text-[13px] text-muted md:px-8">
+            <p className="border-t border-hairline-strong px-5 py-4 text-[13px] text-muted-ink md:px-8">
               Each line shows the rule behind it. Rates marked illustrative are placeholders until checked against the official schedule.
             </p>
           )}
@@ -320,7 +320,7 @@ function download(s: Shipment, st: State) {
 function Field({ label, value, mono }: { label: string; value: string; mono?: boolean }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[12px] text-muted">{label}</dt>
+      <dt className="text-[12px] text-muted-ink">{label}</dt>
       <dd className={`truncate ${mono ? "font-mono tabular" : ""}`} title={value}>
         {value}
       </dd>
@@ -332,7 +332,7 @@ function Section({ title, note, children }: { title: string; note: string; child
   return (
     <section className="border-b border-hairline px-5 py-5 last:border-b-0 md:px-8">
       <h2 className="text-[17px] font-medium">{title}</h2>
-      <p className="text-[13px] text-muted">{note}</p>
+      <p className="text-[13px] text-muted-ink">{note}</p>
       <ul className="mt-3 divide-y divide-hairline">{children}</ul>
     </section>
   );
@@ -381,9 +381,9 @@ function DocRow({ d, ticked, onToggle }: { d: DocItem; ticked: boolean; onToggle
           {ticked && <Check className="size-3.5" strokeWidth={2.5} aria-hidden />}
         </button>
         <div className="min-w-0">
-          <p className={`text-[16px] font-medium leading-6 ${ticked ? "text-muted line-through decoration-hairline-strong" : ""}`}>{d.title}</p>
-          <p className="mt-0.5 max-w-[62ch] text-[14px] leading-5 text-muted">{d.why}</p>
-          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted">
+          <p className={`text-[16px] font-medium leading-6 ${ticked ? "text-muted-ink line-through decoration-hairline-strong" : ""}`}>{d.title}</p>
+          <p className="mt-0.5 max-w-[62ch] text-[14px] leading-5 text-muted-ink">{d.why}</p>
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted-ink">
             {d.issuer && <span>{d.issuer}</span>}
             {d.stage && <span>· {d.stage}</span>}
             <SourceChip id={d.source_id} />
@@ -400,7 +400,7 @@ function FlagRow({ f }: { f: FlagItem }) {
     <Row stamp={f.severity === "block" ? "ACTION" : "NOTE"} tone={tone}>
       <div data-testid="flag-row" data-flag={f.id} className={`border-l-2 pl-3 ${f.severity === "block" ? "border-risk" : f.severity === "warn" ? "border-warn" : "border-stamp"}`}>
         <p className="text-[16px] font-medium leading-6">{f.title}</p>
-        <p className="mt-0.5 max-w-[62ch] text-[14px] leading-5 text-muted">{f.why}</p>
+        <p className="mt-0.5 max-w-[62ch] text-[14px] leading-5 text-muted-ink">{f.why}</p>
         <div className="mt-2">
           <SourceChip id={f.source_id} />
         </div>
@@ -415,13 +415,13 @@ function IncentiveRow({ i }: { i: IncentiveItem }) {
       <div data-testid="incentive-row" data-scheme={i.scheme} >
         <div className="flex flex-wrap items-baseline justify-between gap-x-4">
           <p className="text-[16px] font-medium leading-6">
-            {i.name} <span className="font-normal text-muted">· {i.long}</span>
+            {i.name} <span className="font-normal text-muted-ink">· {i.long}</span>
           </p>
           {i.amount_inr !== null && <p className="font-mono text-[16px] tabular text-good">{formatINR(i.amount_inr)}</p>}
         </div>
-        <p className="mt-0.5 font-mono text-[13px] text-muted">{i.formula}</p>
-        {i.eligible && <p className="mt-1 max-w-[62ch] text-[14px] leading-5 text-muted">{i.claim}</p>}
-        <div className="mt-2 flex flex-wrap items-center gap-2 text-[13px] text-muted">
+        <p className="mt-0.5 font-mono text-[13px] text-muted-ink">{i.formula}</p>
+        {i.eligible && <p className="mt-1 max-w-[62ch] text-[14px] leading-5 text-muted-ink">{i.claim}</p>}
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-[13px] text-muted-ink">
           {!i.verified && <span className="rounded-[6px] bg-warn-soft px-2 py-0.5 text-warn">Illustrative rate</span>}
           {i.valid_until && <span>Valid until {i.valid_until}</span>}
           {i.note && i.verified && <span>{i.note}</span>}
@@ -438,19 +438,19 @@ function FtaRow({ f }: { f: FtaItem }) {
       <div data-testid="fta-row">
         <div className="grid grid-cols-3 gap-4 text-[14px]">
           <div>
-            <p className="text-[12px] text-muted">Normal duty</p>
+            <p className="text-[12px] text-muted-ink">Normal duty</p>
             <p className="font-mono text-[18px] tabular">{f.mfn_pct ?? "–"}%</p>
           </div>
           <div>
-            <p className="text-[12px] text-muted">With agreement</p>
+            <p className="text-[12px] text-muted-ink">With agreement</p>
             <p className="font-mono text-[18px] tabular">{f.pref_pct === null ? "–" : `${f.pref_pct}%`}</p>
           </div>
           <div>
-            <p className="text-[12px] text-muted">Buyer saves</p>
+            <p className="text-[12px] text-muted-ink">Buyer saves</p>
             <p className="font-mono text-[18px] tabular text-good">{formatINR(f.buyer_saving_inr)}</p>
           </div>
         </div>
-        {f.note && <p className="mt-2 max-w-[62ch] text-[14px] leading-5 text-muted">{f.note}</p>}
+        {f.note && <p className="mt-2 max-w-[62ch] text-[14px] leading-5 text-muted-ink">{f.note}</p>}
         <div className="mt-2 flex items-center gap-2 text-[13px]">
           {!f.verified && <span className="rounded-[6px] bg-warn-soft px-2 py-0.5 text-warn">Illustrative rate</span>}
           <SourceChip id={f.source_id} />
@@ -472,7 +472,7 @@ function ScoreDial({ value, ready }: { value: number; ready: boolean }) {
           cy="32"
           r={r}
           fill="none"
-          stroke="var(--accent)"
+          stroke="var(--brand)"
           strokeWidth="6"
           strokeLinecap="round"
           strokeDasharray={c}

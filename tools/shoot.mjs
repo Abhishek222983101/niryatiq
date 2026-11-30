@@ -8,7 +8,7 @@ mkdirSync(out, { recursive: true })
 const browser = await chromium.launch()
 for (const vp of [{ name: 'desktop', width: 1280, height: 900 }, { name: 'mobile', width: 390, height: 844 }]) {
   for (const mode of modesArg.split(',')) {
-    const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, reducedMotion: 'reduce' })
+    const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, reducedMotion: 'no-preference' })
     await ctx.addInitScript((m) => localStorage.setItem('niryatiq.prefs.v1', JSON.stringify({ state: { mode: m }, version: 1 })), mode)
     const page = await ctx.newPage()
     for (const r of routesArg.split(',')) {
