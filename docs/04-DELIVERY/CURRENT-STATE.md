@@ -16,4 +16,4 @@ Live: https://niryatiq-six.vercel.app · Repo: github.com/Abhishek222983101/niry
 | Prompt-injection screen, rate limit | Real in production | live curl: injection refused |
 | HS coverage | Only Ch. 61 (6104/6105/6109/6110), 62 (6205/6206), 73 (7318). Products outside get the nearest covered code or "couldn't match" | Q-06 |
 | Document check (P5), Copilot (P6) | Not built | — |
-| Dark mode | Tokens exist; not reviewed | — |
+| Landing page + dark site + paper pack | Real, 24 e2e (desktop + mobile, axe) green on production | `docs/screens/p4r/` |
