@@ -1,12 +1,12 @@
 {
   "project_name": "NiryatIQ (LogiTHON 3.0 PS2)",
   "onboarded": true,
-  "stage": "P0-P8 built, deployed, verified",
+  "stage": "P0-P8 built and deployed; 7.5 and 8.4 open",
   "current_focus": "Owner: record pitch video, verify rates (Q-05)",
   "next_question": "Verify illustrative incentive rates (Q-05)",
   "open_questions": 7,
   "assumptions": 2,
-  "handoff_ready": true,
+  "handoff_ready": false,
   "last_session": "2026-11-30",
   "last_updated": "2026-11-30"
 }

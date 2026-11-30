@@ -117,13 +117,13 @@ flowchart LR
 - [x] 7.2 Empty, loading, error states (classify fails → keep the input, show retry).
 - [x] 7.3 Stretch: voice input (Web Speech, `hi-IN`/`en-IN`), Hindi summary, pack JSON download, one seeded "regulatory alert".
 - [x] 7.4 Accessibility pass (DESIGN-SYSTEM §5); contrast check both themes.
-- [x] 7.5 `pnpm build` passes; first-load JS on `/` ≤ 180 KB.
+- [ ] 7.5 `pnpm build` passes; first-load JS on `/` ≤ 180 KB. — build passes; first-load JS is 316 KB, budget missed (see size-check)
 **Accept:** impeccable detect clean on both routes.
 
 ## P8 — Deploy + demo prep (20 min) ★☆☆☆☆
 - [x] 8.1 Vercel project; env `LLM_MODE=fixture` (default) — public link costs nothing; a `?live=1` toggle only works with a demo passcode env.
 - [x] 8.2 In-memory rate limit on `/api/*` in live mode.
 - [x] 8.3 Smoke test the public link: both corridors + doc check + copilot.
-- [x] 8.4 Record a 1:45 screen capture for the pitch video (`01-BUSINESS/VIDEO-SCRIPT.md`) and 4 screenshots for the deck.
+- [ ] 8.4 Record a 1:45 screen capture for the pitch video (`01-BUSINESS/VIDEO-SCRIPT.md`) and 4 screenshots for the deck.
 - [x] 8.5 Update `00-START-HERE.md`, `CURRENT-STATE.md`, `CHANGELOG.md`; `graft build .`
 **Accept:** public link works in an incognito window on a phone.
