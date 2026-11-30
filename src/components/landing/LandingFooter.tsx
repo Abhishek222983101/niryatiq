@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable react-hooks/set-state-in-effect -- reads viewport width and the resolved font once after mount */
 
 import { useEffect, useState } from "react";
 import HalftoneWordmarkFooter from "./halftone-wordmark-footer";
@@ -10,7 +11,6 @@ export function LandingFooter() {
   useEffect(() => {
     // Height = link block + one wordmark line, so there is no dead band between them.
     const size = () => setH(window.innerWidth < 768 ? 660 : Math.round(250 + 0.22 * window.innerWidth));
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- measure the viewport once after mount
     size();
     setFf(getComputedStyle(document.body).fontFamily);
     window.addEventListener("resize", size);
