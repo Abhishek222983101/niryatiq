@@ -5,10 +5,16 @@ import { WhatYouGet } from "@/components/landing/WhatYouGet";
 import { RulebookChangelog } from "@/components/landing/RulebookChangelog";
 import { FinalCta } from "@/components/landing/FinalCta";
 import { HowTo } from "@/components/landing/HowTo";
+import { DocCheckSection, IncentiveSection } from "@/components/landing/ProductDiagrams";
+import { buildPack } from "@/lib/engine/engine";
+import { personas } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Product — NiryatIQ", description: "What a NiryatIQ readiness pack contains: documents, flags, incentives and trade-deal duty, each with its source." };
 
 export default function ProductPage() {
+  const r = personas.ramesh;
+  const pack = buildPack({ product: r.product, destination: r.destination, mode: "sea", fob_inr: r.fob_inr, qty: r.qty, unit: r.unit, msme: r.msme, hs8: "61091000" });
+  const rows = pack.incentives.map((i) => ({ scheme: i.scheme, name: i.name, amount: i.amount_inr, eligible: i.eligible, formula: i.formula, why: i.excluded_by ? `Not claimable together with ${i.excluded_by}` : undefined }));
   return (
     <>
       <PageHero eyebrow="Product" title="One pack for everything a shipment needs.">
@@ -25,7 +31,13 @@ export default function ProductPage() {
           ]}
         />
       </Frame>
-      <Frame tone="muted" inner="px-3 py-14 md:px-6 md:py-20">
+      <Frame inner="py-16 md:py-24">
+        <IncentiveSection rows={rows} fob={r.fob_inr} buyerSaving={pack.fta?.buyer_saving_inr ?? 0} dutyFrom={pack.fta?.mfn_pct ?? 0} dutyTo={pack.fta?.pref_pct ?? 0} />
+      </Frame>
+      <Frame tone="muted" inner="py-16 md:py-24">
+        <DocCheckSection />
+      </Frame>
+      <Frame inner="px-3 py-14 md:px-6 md:py-20">
         <WhatYouGet />
       </Frame>
       <Frame grid>

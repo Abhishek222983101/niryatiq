@@ -125,7 +125,7 @@ Today that knowledge sits with a few forwarders and CHAs, in English-only PDFs a
 
 <table>
 <tr>
-<td width="50%"><img src="docs/assets/shots/01-landing.png" alt="Landing page"><br><sub><b>Home</b>: the story, with a scroll-driven isometric diagram of the flow.</sub></td>
+<td width="50%"><img src="docs/assets/shots/01-landing.png" alt="Landing page"><br><sub><b>Home</b>: the story, with an animated diagram of the flow that plays on its own.</sub></td>
 <td width="50%"><img src="docs/assets/shots/02-start.png" alt="Check a shipment"><br><sub><b>Check a shipment</b>: type or speak; Hindi works.</sub></td>
 </tr>
 <tr>
@@ -187,12 +187,33 @@ Every page also has a "How to use this page" panel that says what to do and what
 
 <br>
 
+## 🚀 Future scope: from prototype to production
+
+This build is a deliberately narrow prototype: two corridors, 18 tariff lines, recorded AI answers on the public demo. The architecture (rules as data, AI only for language, cite or abstain) is what we would keep. Everything below is **planned, not built**.
+
+| Phase | What we would build | Why it matters |
+|---|---|---|
+| **1. Full tariff and verified rates** | All ITC-HS 8-digit lines (about 12,000), every RoDTEP, RoSCTL and drawback rate loaded from the official schedules, each row reviewed and marked `verified: true` | Removes the "Illustrative" labels. This is the biggest gap between the prototype and something an exporter can rely on |
+| **2. Rule-change monitoring** | A watcher on DGFT, CBIC, Ministry of Textiles and EU/UK gazettes. A new notification becomes a draft rule, a human reviews it, and affected shipments get an alert | Rules change every month. Today the alerts are seeded examples |
+| **3. More corridors and trade deals** | EU–India FTA, UAE CEPA, Australia ECTA, EFTA and the US, each with its proof-of-origin rules and country-specific documents | Covers where Indian MSMEs actually ship |
+| **4. Filing integrations** | Pre-fill the shipping bill for ICEGATE, RCMC and IEC checks, e-BRC and scrip tracking, hand-off to the forwarder or CHA in their format | Turns the checklist into the filing itself |
+| **5. Real document intelligence** | Vision-based reading of scanned invoices, packing lists, certificates of origin and bills of lading; cross-check all of them, not only two | Real paperwork is photographed, stamped and messy |
+| **6. Languages and channels** | Hindi, Tamil, Gujarati and Marathi text and voice, plus WhatsApp so an exporter can send a photo of an invoice and get the pack back | Where small exporters already work |
+| **7. Accounts and teams** | Sign-in, saved shipments in a database, team roles, an audit trail of who changed what, data stored in India under the DPDP Act | Needed before any real business data goes in |
+| **8. API for software and brokers** | Pack, classify and cross-check as an API for ERPs, Tally add-ons, forwarders and banks | The distribution route to many exporters at once |
+| **9. Buyer-side tools** | A buyer portal for CBAM emissions data and origin proofs, shared with the exporter | The EU carbon tax makes this a live pain point |
+| **10. Trust at scale** | A large labelled evaluation set per corridor, a licensed customs broker reviewing the rulebook, regression tests on every rule change, and published accuracy numbers | The only honest way to claim reliability |
+
+**What stays the same in production:** the AI never decides a rule or a rate; every line carries a source; unknown means "not found in our sources"; and a person at a broker reviews the rulebook.
+
+<br>
+
 ## 🛠️ Tech
 
 | Layer | Choice |
 |---|---|
 | App | Next.js 16 (App Router, Turbopack), React 19, TypeScript strict |
-| UI | Tailwind v4, shadcn (Base UI), Magic UI and 21st.dev components, `motion`, `react-isokit` for the isometric diagram, Allo + Instrument Serif + IBM Plex Mono |
+| UI | Tailwind v4, `motion`, hand-built animated diagrams, Allo + Instrument Serif + IBM Plex Mono |
 | AI | Groq: `openai/gpt-oss-120b` (reasoning), `gpt-oss-20b` (fast extraction), `llama-prompt-guard-2-86m` (injection screen) |
 | Data and rules | JSON files validated with `zod` 4, JSON-Logic, MiniSearch (BM25) |
 | Documents | `unpdf` for PDF text, pdf demo files generated from HTML |
@@ -239,9 +260,5 @@ docs/                plan, architecture, design system, decisions, open question
 [System architecture](docs/03-SYSTEM/SYSTEM-ARCHITECTURE.md) · [Design system](docs/03-SYSTEM/DESIGN-SYSTEM.md) · [Data model](docs/03-SYSTEM/DATA-MODEL.md) · [Build plan](docs/04-DELIVERY/BUILD-PLAN.md) · [Decisions](docs/04-DELIVERY/DECISIONS.md) · [Open questions](docs/04-DELIVERY/OPEN-QUESTIONS.md) · [Video script](docs/01-BUSINESS/VIDEO-SCRIPT.md)
 
 <br>
-
-## 🙏 Credits
-
-21st.dev component authors · [Magic UI](https://magicui.design) · [shadcn/ui](https://ui.shadcn.com) · [react-isokit](https://www.npmjs.com/package/react-isokit) · Allo and Instrument Serif (SIL OFL) · Paradigm halftone footer · official data from DGFT, CBIC, GOV.UK and EU TAXUD, each linked on the [Sources](https://niryatiq-six.vercel.app/sources) page.
 
 <div align="center"><sub>Built for LogiTHON 3.0 by Team Paradigm.</sub></div>

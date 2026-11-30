@@ -126,19 +126,21 @@ test("site pages: product, trust, pricing render with one h1 and no a11y violati
   }
 });
 
-test("how it works advances through all four steps as you scroll", async ({ page }) => {
+test("how it works plays on its own through all four steps, and a click jumps to a step", async ({ page }) => {
   await page.goto("/");
-  const label = page.locator("[data-step-label]");
   await page.locator("#how").scrollIntoViewIfNeeded();
+  await page.evaluate(() => document.querySelector("#how")!.scrollIntoView({ block: "center" }));
+  const label = page.locator("[data-step-label]");
   const seen = new Set<string>();
-  const top = await page.evaluate(() => document.querySelector("#how")!.getBoundingClientRect().top + window.scrollY);
-  for (let y = top; y < top + 3600; y += 160) {
-    await page.evaluate((v) => window.scrollTo(0, v), y);
-    await page.waitForTimeout(120);
-    const t = (await label.first().textContent())?.trim();
-    if (t) seen.add(t);
+  for (let i = 0; i < 60 && seen.size < 4; i++) {
+    const t = (await label.textContent())?.trim();
+    if (t) seen.add(t.slice(0, 9));
+    await page.waitForTimeout(500);
   }
-  expect([...seen].map((t) => t.slice(0, 9)).sort()).toEqual(["Step 1 of", "Step 2 of", "Step 3 of", "Step 4 of"]);
+  expect([...seen].sort()).toEqual(["Step 1 of", "Step 2 of", "Step 3 of", "Step 4 of"]);
+  await page.getByRole("button", { name: /^3\s*The rules decide/ }).click();
+  await expect(label).toContainText("Step 3 of 4");
+  await expect(page.getByTestId("hub-line").first()).toContainText("run 20 rules");
 });
 
 test("header navigation reaches every site page", async ({ page, isMobile }) => {
@@ -288,16 +290,14 @@ test("P9 hero examples rotate on their own, nobody has to click 1/3", async ({ p
   await expect(counter).toContainText("2/3", { timeout: 9000 });
 });
 
-test("P9 how-it-works: the pinned diagram follows the scroll on phones and desktops", async ({ page }) => {
+test("P9 how-it-works: Pause holds the step, Play resumes (phone and desktop)", async ({ page }) => {
   await page.goto("/");
-  const top = await page.evaluate(() => document.querySelector("#how")!.getBoundingClientRect().top + scrollY);
-  const label = page.locator("[data-step-label], .lg\\:hidden >> text=/^\\d\\/4/").first();
-  await page.evaluate((y) => scrollTo(0, y + 330), top);
-  await page.waitForTimeout(800);
-  const before = await page.locator("main").innerText();
-  await page.evaluate((y) => scrollTo(0, y + 330 + 1300), top);
-  await page.waitForTimeout(1200);
-  const after = await page.locator("main").innerText();
-  expect(after).not.toEqual(before);
-  expect(label).toBeTruthy();
+  await page.evaluate(() => document.querySelector("#how")!.scrollIntoView({ block: "center" }));
+  const label = page.locator("[data-step-label]");
+  await page.getByRole("button", { name: "Pause the animation" }).click();
+  const held = await label.textContent();
+  await page.waitForTimeout(6000);
+  expect(await label.textContent()).toEqual(held);
+  await page.getByRole("button", { name: "Play the animation" }).click();
+  await expect.poll(async () => label.textContent(), { timeout: 12000 }).not.toEqual(held);
 });

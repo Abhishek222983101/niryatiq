@@ -1064,7 +1064,9 @@ export function RevopsPipelineHero({
 
   // Cycle the example queries on its own (nobody should have to click the 1/3 control to see the others).
   const cycleRef = React.useRef(handleCyclePreset);
-  cycleRef.current = handleCyclePreset;
+  React.useEffect(() => {
+    cycleRef.current = handleCyclePreset;
+  });
   React.useEffect(() => {
     if (presetMenuOpen || safePresets.length < 2) return;
     if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

@@ -225,15 +225,34 @@ h2.display {
 }
 
 
-/* react-isokit plate sits directly on the framed ground. */
-.hero-iso {
-  background: transparent !important;
-  border-color: transparent !important;
-  padding: 0 !important;
-  box-shadow: none !important;
+/* Step progress bar: fills over the step's duration, then the next step starts. */
+@keyframes dg-fill {
+  from { width: 0; }
+  to { width: 100%; }
 }
-.hero-iso .ik-footer {
-  padding: 0 4px;
-  font-size: 11px;
-  white-space: normal;
+.dg-fill {
+  animation-name: dg-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+/* Wires: dashes travel along the path while a wire is live. */
+@keyframes dg-flow {
+  to { stroke-dashoffset: -20; }
+}
+.dg-wire-live {
+  stroke-dasharray: 5 5;
+  animation: dg-flow 0.9s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dg-wire-live { animation: none; }
+}
+
+@keyframes dg-fill-y {
+  from { height: 0; }
+  to { height: 100%; }
+}
+.dg-fill-y {
+  animation-name: dg-fill-y;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
 }
