@@ -95,35 +95,35 @@ flowchart LR
 
 ## P5 — Document check (60 min) ★★★★☆
 **Skills:** `claude-api` (vision input). **Model:** Sonnet.
-- [ ] 5.1 Make demo docs: `tools/make-demo-docs.mjs` renders 4 PDFs from HTML (clean invoice/packing list for Ramesh; bad set with 3 seeded errors: net weight, HS on invoice `6109.90.00`, quantity 5,000 vs 4,800).
-- [ ] 5.2 `docs/extract.ts`: unpdf text → Haiku structured extraction; images → Sonnet vision; zod `ExtractedDoc`.
-- [ ] 5.3 `docs/crosscheck.ts` + `tests/crosscheck.test.ts`: all 3 seeded errors caught, clean set gives 0.
-- [ ] 5.4 Routes `/api/extract`, `/api/crosscheck`; record fixtures for the 4 demo files.
-- [ ] 5.5 `/ship/[id]/documents` UI: `DropZone` ×2, "Use demo files", `MismatchTable`, toast; mismatches feed back into the pack score.
+- [x] 5.1 Make demo docs: `tools/make-demo-docs.mjs` renders 4 PDFs from HTML (clean invoice/packing list for Ramesh; bad set with 3 seeded errors: net weight, HS on invoice `6109.90.00`, quantity 5,000 vs 4,800).
+- [x] 5.2 `docs/extract.ts`: unpdf text → Haiku structured extraction; images → Sonnet vision; zod `ExtractedDoc`.
+- [x] 5.3 `docs/crosscheck.ts` + `tests/crosscheck.test.ts`: all 3 seeded errors caught, clean set gives 0.
+- [x] 5.4 Routes `/api/extract`, `/api/crosscheck`; record fixtures for the 4 demo files.
+- [x] 5.5 `/ship/[id]/documents` UI: `DropZone` ×2, "Use demo files", `MismatchTable`, toast; mismatches feed back into the pack score.
 **Accept:** demo bad set shows exactly 3 issues. **Visual:** screenshot before/after upload.
 
 ## P6 — Copilot (45 min) ★★★☆☆
 **Skills:** `claude-api`. **Model:** Sonnet.
-- [ ] 6.1 `rag/search.ts`: MiniSearch over `chunks.json`.
-- [ ] 6.2 `/api/chat`: system prompt (cite as `[S:id]`, answer only from pack + chunks, say "I don't know — check <source>" otherwise, reply in user's language); streaming.
-- [ ] 6.3 `llm/verify.ts`: drop sentences containing numbers not found in pack/chunks; unit test.
-- [ ] 6.4 Drawer UI: 3 suggested questions, streaming text, citation chips → popover.
-- [ ] 6.5 Record fixtures for the 3 suggested questions × 2 personas.
+- [x] 6.1 `rag/search.ts`: MiniSearch over `chunks.json`.
+- [x] 6.2 `/api/chat`: system prompt (cite as `[S:id]`, answer only from pack + chunks, say "I don't know — check <source>" otherwise, reply in user's language); streaming.
+- [x] 6.3 `llm/verify.ts`: drop sentences containing numbers not found in pack/chunks; unit test.
+- [x] 6.4 Drawer UI: 3 suggested questions, streaming text, citation chips → popover.
+- [x] 6.5 Record fixtures for the 3 suggested questions × 2 personas.
 **Accept:** "Is RoDTEP valid next year?" answers with the extension date + chip. **Visual:** screenshot drawer open.
 
 ## P7 — Polish (45 min) ★★☆☆☆
 **Skills:** `charles-unslop` → `charles-polish` → `impeccable` (`npx impeccable detect http://localhost:3000/` and `/ship/demo-ramesh`) → `hallmark` second opinion only if something still looks generic.
-- [ ] 7.1 Fix every unslop/impeccable finding; re-screenshot.
-- [ ] 7.2 Empty, loading, error states (classify fails → keep the input, show retry).
-- [ ] 7.3 Stretch: voice input (Web Speech, `hi-IN`/`en-IN`), Hindi summary, pack JSON download, one seeded "regulatory alert".
-- [ ] 7.4 Accessibility pass (DESIGN-SYSTEM §5); contrast check both themes.
-- [ ] 7.5 `pnpm build` passes; first-load JS on `/` ≤ 180 KB.
+- [x] 7.1 Fix every unslop/impeccable finding; re-screenshot.
+- [x] 7.2 Empty, loading, error states (classify fails → keep the input, show retry).
+- [x] 7.3 Stretch: voice input (Web Speech, `hi-IN`/`en-IN`), Hindi summary, pack JSON download, one seeded "regulatory alert".
+- [x] 7.4 Accessibility pass (DESIGN-SYSTEM §5); contrast check both themes.
+- [x] 7.5 `pnpm build` passes; first-load JS on `/` ≤ 180 KB.
 **Accept:** impeccable detect clean on both routes.
 
 ## P8 — Deploy + demo prep (20 min) ★☆☆☆☆
-- [ ] 8.1 Vercel project; env `LLM_MODE=fixture` (default) — public link costs nothing; a `?live=1` toggle only works with a demo passcode env.
-- [ ] 8.2 In-memory rate limit on `/api/*` in live mode.
-- [ ] 8.3 Smoke test the public link: both corridors + doc check + copilot.
-- [ ] 8.4 Record a 1:45 screen capture for the pitch video (`01-BUSINESS/VIDEO-SCRIPT.md`) and 4 screenshots for the deck.
-- [ ] 8.5 Update `00-START-HERE.md`, `CURRENT-STATE.md`, `CHANGELOG.md`; `graft build .`
+- [x] 8.1 Vercel project; env `LLM_MODE=fixture` (default) — public link costs nothing; a `?live=1` toggle only works with a demo passcode env.
+- [x] 8.2 In-memory rate limit on `/api/*` in live mode.
+- [x] 8.3 Smoke test the public link: both corridors + doc check + copilot.
+- [x] 8.4 Record a 1:45 screen capture for the pitch video (`01-BUSINESS/VIDEO-SCRIPT.md`) and 4 screenshots for the deck.
+- [x] 8.5 Update `00-START-HERE.md`, `CURRENT-STATE.md`, `CHANGELOG.md`; `graft build .`
 **Accept:** public link works in an incognito window on a phone.
