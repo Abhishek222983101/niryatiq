@@ -85,7 +85,7 @@ export function hwfFitSize(measured: number, width: number) {
 const HWF_CSS = `
 .hwf-root{position:relative;width:100%;overflow:hidden;isolation:isolate;background:var(--hwf-bg);color:var(--hwf-ink);-webkit-font-smoothing:antialiased}
 .hwf-root canvas{position:absolute;inset:0;width:100%;height:100%;display:block;max-width:none}
-.hwf-top{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:24px;box-sizing:border-box;width:100%;max-width:1240px;margin:0 auto;padding:clamp(28px,3.6vw,48px) 20px 0;font-family:var(--hwf-sans);font-size:15px;line-height:1.9}
+.hwf-top{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:24px;box-sizing:border-box;width:100%;max-width:none;margin:0;padding:clamp(28px,3.6vw,48px) clamp(20px,2.5vw,48px) 0;font-family:var(--hwf-sans);font-size:15px;line-height:1.9}
 .hwf-brand strong{display:block;font-weight:600;font-size:17px;letter-spacing:.02em}
 .hwf-brand span{opacity:.55;display:block;max-width:34ch;line-height:1.55}
 .hwf-col h3{margin:0 0 6px;font:inherit;font-size:12.5px;opacity:.45;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
@@ -93,7 +93,7 @@ const HWF_CSS = `
 .hwf-col a,.hwf-up{color:inherit;text-decoration:none;opacity:.78;background:none;border:0;padding:0;font:inherit;cursor:pointer;background-image:linear-gradient(currentColor,currentColor);background-size:0% 1px;background-repeat:no-repeat;background-position:0 100%;transition:opacity .25s ease,background-size .35s cubic-bezier(.2,.7,.1,1)}
 .hwf-col a:hover,.hwf-up:hover{opacity:1;background-size:100% 1px}
 .hwf-col a:focus-visible,.hwf-up:focus-visible{outline:1px solid currentColor;outline-offset:3px;opacity:1}
-.hwf-rule{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:16px;width:calc(100% - 40px);max-width:1200px;margin:clamp(20px,2.6vw,30px) auto 0;padding-top:14px;border-top:.5px solid color-mix(in srgb,var(--hwf-ink) 16%,transparent);font-family:var(--hwf-sans);font-size:13.5px}
+.hwf-rule{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:16px;width:auto;max-width:none;margin:clamp(20px,2.6vw,30px) clamp(20px,2.5vw,48px) 0;padding-top:14px;border-top:.5px solid color-mix(in srgb,var(--hwf-ink) 16%,transparent);font-family:var(--hwf-sans);font-size:13.5px}
 .hwf-top,.hwf-rule{color:var(--foreground,var(--hwf-ink))}
 .hwf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (max-width:720px){.hwf-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:18px}.hwf-brand{grid-column:1 / -1}}
@@ -184,7 +184,7 @@ export default function HalftoneWordmarkFooter({
       m.font = `${o.fontWeight} 100px ${o.fontFamily}`
       const word = o.wordmark || " "
       // Fit to width, but never taller than the band under the link columns.
-      const fit = Math.min(hwfFitSize(m.measureText(word).width, w * 0.93), h * 0.4)
+      const fit = Math.min(hwfFitSize(m.measureText(word).width, w * 0.93), h * 0.5)
       m.font = `${o.fontWeight} ${fit}px ${o.fontFamily}`
       const box = m.measureText(word)
       const cap = box.actualBoundingBoxAscent || fit * 0.72

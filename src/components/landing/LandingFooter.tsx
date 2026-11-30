@@ -8,13 +8,13 @@ export function LandingFooter() {
   const [ff, setFf] = useState<string | null>(null);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- one read of the resolved font after mount
   useEffect(() => setFf(getComputedStyle(document.body).fontFamily), []);
-  if (!ff) return <div style={{ height: 600 }} aria-hidden />;
+  if (!ff) return <div style={{ height: "clamp(560px, 42vw, 820px)" }} aria-hidden />;
   return (
     <HalftoneWordmarkFooter
       wordmark="paradigm"
       fontFamily={ff}
       monoFamily={ff}
-      height="600px"
+      height="clamp(560px, 42vw, 820px)"
       crop={0}
       palette={{ background: "#0a0f1a", ink: "#e9edf3", warm: "#f39237" }}
       label="NiryatIQ by Team Paradigm"
