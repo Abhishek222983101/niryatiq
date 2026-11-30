@@ -120,7 +120,7 @@ export function LandingHero() {
       showNavbar={false}
       eyebrow={
         <Link
-          href="/sources"
+          href="/product"
           className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-[12px] text-muted-foreground shadow-xs transition-colors hover:text-foreground"
         >
           <span className="size-1.5 rounded-full bg-[var(--good)]" /> Rules updated 30 Nov 2026 · RoDTEP extended to 31 Dec

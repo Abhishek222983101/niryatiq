@@ -100,7 +100,8 @@ test("API refuses bad input and prompt injection never reaches the model in fixt
 test("landing: hero, sections, CTA to the app, no a11y violations", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Every document, rule and rupee");
-  for (const id of ["how", "features", "trust", "faq"]) await expect(page.locator(`#${id}`)).toBeAttached();
+  await expect(page.locator("#how")).toBeAttached();
+  for (const href of ["/product", "/trust", "/pricing"]) await expect(page.getByRole("link", { name: "Read more" }).and(page.locator(`a[href="${href}"]`))).toHaveCount(1);
   await page.waitForTimeout(2500);
   const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
   expect(axe.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
@@ -113,4 +114,36 @@ test("app shell: sidebar navigates between shipments and a pack", async ({ page 
   await expect(page.getByRole("heading", { name: "My shipments" })).toBeVisible();
   await page.getByRole("link", { name: "zinc-plated steel hex bolts M10", exact: true }).click();
   await expect(page.locator('[data-flag="CBAM"]')).toBeVisible({ timeout: 15_000 });
+});
+
+test("site pages: product, trust, pricing render with one h1 and no a11y violations", async ({ page }) => {
+  for (const [path, h1] of [["/product", "One pack for everything a shipment needs."], ["/trust", "The AI reads. The rules decide."], ["/pricing", "Free for your first shipments."]] as const) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(h1);
+    await page.waitForTimeout(1800);
+    const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
+    expect(axe.violations.map((v) => `${path} ${v.id}: ${v.nodes.length}`)).toEqual([]);
+  }
+});
+
+test("how it works advances through all four steps as you scroll", async ({ page }) => {
+  await page.goto("/");
+  const label = page.locator("[data-step-label]:visible");
+  await page.locator("#how").scrollIntoViewIfNeeded();
+  const seen = new Set<string>();
+  const top = await page.evaluate(() => document.querySelector("#how")!.getBoundingClientRect().top + window.scrollY);
+  for (let y = top; y < top + 3600; y += 160) {
+    await page.evaluate((v) => window.scrollTo(0, v), y);
+    await page.waitForTimeout(120);
+    const t = (await label.first().textContent())?.trim();
+    if (t) seen.add(t);
+  }
+  expect([...seen].sort()).toEqual(["Step 01 / 04", "Step 02 / 04", "Step 03 / 04", "Step 04 / 04"]);
+});
+
+test("header navigation reaches every site page", async ({ page, isMobile }) => {
+  await page.goto("/");
+  if (isMobile) await page.getByRole("button", { name: "Open menu" }).click();
+  await page.getByRole("link", { name: "Pricing", exact: true }).last().click();
+  await expect(page).toHaveURL(/\/pricing$/);
 });

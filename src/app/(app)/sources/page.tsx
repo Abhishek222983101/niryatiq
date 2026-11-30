@@ -10,7 +10,7 @@ export default function SourcesPage() {
       <p className="mt-2 max-w-[62ch] text-[16px] leading-6 text-muted-ink">
         NiryatIQ only states a document, rule or rate if it can point to one of these sources. The AI reads your product description; it never makes up a rule.
       </p>
-      <div className="mt-8 overflow-x-auto rounded-[14px] border border-hairline bg-surface">
+      <div tabIndex={0} role="region" aria-label="Sources table" className="mt-8 overflow-x-auto rounded-[14px] border border-hairline bg-surface">
         <table className="w-full min-w-[640px] text-left text-[14px]">
           <thead className="bg-surface-2 text-[13px] text-muted-ink">
             <tr>

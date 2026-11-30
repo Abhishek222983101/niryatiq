@@ -37,16 +37,18 @@ const PLANS = [
   },
 ];
 
-export function Pricing() {
+export function Pricing({ heading = true }: { heading?: boolean }) {
   const [yearly, setYearly] = useState(true);
   return (
     <div>
-      <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-        <div>
-          <Eyebrow>Pricing</Eyebrow>
-          <h2 className="font-display max-w-[18ch] text-[36px] leading-[1.05] md:text-[48px]">Free for your first shipments.</h2>
-          <p className="mt-4 max-w-[48ch] text-[16px] leading-7 text-muted-foreground">Proposed plans for launch. Prices in rupees, before GST.</p>
-        </div>
+      <div className={cn("flex flex-col items-start justify-between gap-6 md:flex-row md:items-end", !heading && "md:justify-end")}>
+        {heading && (
+          <div>
+            <Eyebrow>Pricing</Eyebrow>
+            <h2 className="font-display max-w-[18ch] text-[36px] leading-[1.05] md:text-[48px]">Free for your first shipments.</h2>
+            <p className="mt-4 max-w-[48ch] text-[16px] leading-7 text-muted-foreground">Proposed plans for launch. Prices in rupees, before GST.</p>
+          </div>
+        )}
         <div className="inline-flex rounded-lg border border-hairline bg-surface p-1 text-[13px]" role="radiogroup" aria-label="Billing period">
           {[
             ["Monthly", false],
@@ -64,7 +66,7 @@ export function Pricing() {
           ))}
         </div>
       </div>
-      <div className="mt-12 grid gap-4 md:grid-cols-3">
+      <div className={cn("grid gap-4 md:grid-cols-3", heading ? "mt-12" : "mt-6")}>
         {PLANS.map((p) => {
           const price = yearly ? p.y : p.m;
           return (

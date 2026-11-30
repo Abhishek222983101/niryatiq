@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowRight, Menu } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -10,14 +11,15 @@ import { ThemeToggle } from "./ThemeToggle";
 
 const LINKS = [
   { href: "/#how", label: "How it works" },
-  { href: "/#features", label: "What you get" },
-  { href: "/#trust", label: "Why trust it" },
-  { href: "/#pricing", label: "Pricing" },
+  { href: "/product", label: "Product" },
+  { href: "/trust", label: "Trust" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/sources", label: "Sources" },
 ];
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
+  const path = usePathname();
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 8);
     on();
@@ -39,7 +41,12 @@ export function SiteHeader() {
         </Link>
         <nav className="hidden items-center gap-8 text-[14px] text-muted-ink md:flex" aria-label="Main">
           {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} className="transition-colors duration-150 hover:text-ink">
+            <Link
+              key={l.href}
+              href={l.href}
+              aria-current={path === l.href ? "page" : undefined}
+              className={cn("transition-colors duration-150 hover:text-ink", path === l.href && "text-ink")}
+            >
               {l.label}
             </Link>
           ))}

@@ -57,7 +57,7 @@ function RuleLog() {
   );
 }
 
-export function TrustBeam() {
+export function TrustBeam({ heading = true }: { heading?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const words = useRef<HTMLDivElement>(null);
   const docs = useRef<HTMLDivElement>(null);
@@ -71,10 +71,14 @@ export function TrustBeam() {
   return (
     <div className="grid gap-14 lg:grid-cols-[0.85fr_1.3fr] lg:items-center">
       <div>
-        <Eyebrow>Why trust it</Eyebrow>
-        <h2 className="font-display text-[36px] leading-[1.05] md:text-[48px]">The AI reads. The rules decide.</h2>
-        <p className="mt-5 max-w-[46ch] text-[16px] leading-7 text-muted-foreground">A wrong rate or a missing certificate costs real money, so the model is never allowed to make one up.</p>
-        <ul className="mt-8 grid gap-5">
+        {heading && (
+          <>
+            <Eyebrow>Why trust it</Eyebrow>
+            <h2 className="font-display text-[36px] leading-[1.05] md:text-[48px]">The AI reads. The rules decide.</h2>
+            <p className="mt-5 max-w-[46ch] text-[16px] leading-7 text-muted-foreground">A wrong rate or a missing certificate costs real money, so the model is never allowed to make one up.</p>
+          </>
+        )}
+        <ul className={heading ? "mt-8 grid gap-5" : "grid gap-5"}>
           {[
             [Scale, "Rules are data", "Documents, flags and rates come from versioned rule files, each pointing to its source."],
             [Cpu, "The AI chooses, it doesn't invent", "It can only pick tariff codes the search found, and must say why."],
