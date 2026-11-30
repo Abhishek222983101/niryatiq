@@ -1,13 +1,10 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, FileCheck2, Landmark, Scale, ShieldCheck } from "lucide-react";
-import { HeroVisual } from "@/components/landing/HeroVisual";
+import { LandingHero } from "@/components/landing/LandingHero";
 import { Faq } from "@/components/landing/Faq";
 import { LandingFooter } from "@/components/landing/LandingFooter";
 import { NumberTicker } from "@/components/ui/number-ticker";
-import { DotPattern } from "@/components/ui/dot-pattern";
-import { hsLines, rules, sources } from "@/lib/data";
-
-const ISSUERS = ["DGFT", "CBIC", "ICEGATE", "GSTN", "Ministry of Textiles", "AEPC", "EEPC India", "Dept. of Commerce", "GOV.UK", "European Commission"];
+import { rules } from "@/lib/data";
 
 const CHANGES = [
   { date: "1 Jan 2026", title: "EU carbon border tax goes live", body: "EU buyers of steel and aluminium now pay for embedded emissions and ask suppliers for the data.", src: "Reg. (EU) 2023/956" },
@@ -19,63 +16,7 @@ const CHANGES = [
 export default function Home() {
   return (
     <>
-      {/* HERO */}
-      <section className="relative overflow-hidden">
-        <DotPattern className="text-hairline-strong [mask-image:radial-gradient(640px_circle_at_70%_40%,white,transparent)]" width={22} height={22} cr={1} />
-        <div className="relative mx-auto grid w-full max-w-[1200px] items-center gap-10 px-5 pb-20 pt-12 md:grid-cols-[1.05fr_1fr] md:px-8 md:pb-28 md:pt-20">
-          <div>
-            <p className="text-[14px] text-muted-ink">
-              For Indian exporters · <span className="text-ink">LogiTHON 3.0, problem statement 2</span>
-            </p>
-            <h1 className="mt-5 text-[40px] font-medium leading-[1.04] tracking-[-0.035em] text-balance md:text-[60px]">
-              Every document, rule and rupee your shipment needs.
-            </h1>
-            <p className="mt-6 max-w-[52ch] text-[17px] leading-7 text-muted-ink">
-              Say what you ship and where. NiryatIQ finds the 8-digit tariff code, then lists the documents, compliance checks and export incentives for that exact shipment, each tied to the official source.
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Link
-                href="/start"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-[10px] bg-brand px-6 text-[16px] font-medium text-brand-ink transition-[background-color,transform] duration-150 hover:bg-brand-hover active:scale-[0.98]"
-              >
-                Check a shipment <ArrowRight className="size-[18px]" strokeWidth={1.75} aria-hidden />
-              </Link>
-              <Link
-                href="/ship/demo-ramesh"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-[10px] px-5 text-[16px] text-ink transition-colors duration-150 hover:bg-surface-2"
-              >
-                See a sample pack
-              </Link>
-            </div>
-            <dl className="mt-12 grid max-w-[460px] grid-cols-3 gap-6 border-t border-hairline pt-6">
-              {[
-                [String(rules.length), "compliance rules"],
-                [String(hsLines.length), "tariff lines covered"],
-                [String(sources.length), "official sources"],
-              ].map(([n, l]) => (
-                <div key={l}>
-                  <dt className="sr-only">{l}</dt>
-                  <dd className="font-mono text-[26px] font-medium tabular">{n}</dd>
-                  <dd className="text-[13px] text-muted-ink">{l}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <HeroVisual />
-        </div>
-      </section>
-
-      {/* SOURCES STRIP */}
-      <section aria-label="Where the rules come from" className="border-y border-hairline bg-surface/40">
-        <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-4 px-5 py-6 md:flex-row md:items-center md:gap-10 md:px-8">
-          <p className="shrink-0 text-[13px] text-muted-ink">Rules are read from</p>
-          <ul className="flex flex-wrap gap-x-8 gap-y-2 text-[15px] font-medium text-ink/80">
-            {ISSUERS.map((i) => (
-              <li key={i}>{i}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <LandingHero />
 
       {/* WHY NOW */}
       <section className="mx-auto w-full max-w-[1200px] px-5 py-24 md:px-8 md:py-32">

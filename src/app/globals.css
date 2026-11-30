@@ -11,24 +11,24 @@
  * Saffron (--brand) is the only accent: the primary action and money.
  */
 :root {
-  --bg: #0a0f1a;
-  --surface: #0f1726;
-  --surface-2: #152033;
-  --ink: #e9edf3;
-  --ink-muted: #9aa6b8;
-  --hairline: rgb(233 237 243 / 0.08);
-  --hairline-strong: rgb(233 237 243 / 0.15);
-  --brand: #f39237;
-  --brand-hover: #f7a65a;
-  --brand-ink: #1b0f03;
-  --brand-soft: rgb(243 146 55 / 0.12);
-  --good: #3cc6a4;
-  --good-soft: rgb(60 198 164 / 0.12);
-  --warn: #e9ad45;
-  --warn-soft: rgb(233 173 69 / 0.14);
-  --risk: #f4766a;
-  --risk-soft: rgb(244 118 106 / 0.12);
-  --stamp: #9bb2f4;
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --ink: #09090b;
+  --ink-muted: #5f6068;
+  --hairline: rgb(9 9 11 / 0.07);
+  --hairline-strong: rgb(9 9 11 / 0.13);
+  --brand: #09090b;
+  --brand-hover: #27272a;
+  --brand-ink: #ffffff;
+  --brand-soft: rgb(9 9 11 / 0.05);
+  --good: #0f7b4b;
+  --good-soft: rgb(15 123 75 / 0.09);
+  --warn: #92560a;
+  --warn-soft: rgb(180 110 20 / 0.1);
+  --risk: #c2261b;
+  --risk-soft: rgb(194 38 27 / 0.07);
+  --stamp: #1f47b8;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* shadcn contract */
@@ -36,7 +36,7 @@
   --foreground: var(--ink);
   --card: var(--surface);
   --card-foreground: var(--ink);
-  --popover: var(--surface-2);
+  --popover: var(--surface);
   --popover-foreground: var(--ink);
   --primary: var(--brand);
   --primary-foreground: var(--brand-ink);
@@ -49,32 +49,16 @@
   --destructive: var(--risk);
   --border: var(--hairline-strong);
   --input: var(--hairline-strong);
-  --ring: var(--brand);
+  --ring: var(--ink);
   --radius: 0.625rem;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
+/* The readiness pack: a crisp document sheet. */
 .paper {
-  --bg: #f4efe4;
-  --surface: #fbf8f1;
-  --surface-2: #efe9dc;
-  --ink: #17202b;
-  --ink-muted: #545f6d;
-  --hairline: rgb(23 32 43 / 0.09);
-  --hairline-strong: rgb(23 32 43 / 0.17);
-  --brand: #a9530f;
-  --brand-hover: #924709;
-  --brand-ink: #ffffff;
-  --brand-soft: rgb(169 83 15 / 0.09);
-  --good: #0d7a64;
-  --good-soft: rgb(13 122 100 / 0.1);
-  --warn: #835308;
-  --warn-soft: rgb(183 121 31 / 0.13);
-  --risk: #b42318;
-  --risk-soft: rgb(180 35 24 / 0.08);
-  --stamp: #2b4c9b;
+  --surface: #ffffff;
+  --surface-2: #f6f6f7;
   color: var(--ink);
-  color-scheme: light;
 }
 
 @theme inline {

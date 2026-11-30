@@ -194,7 +194,7 @@ export function Manifest({ id }: { id: string }) {
       </aside>
 
       <article className="md:order-1 md:col-span-8" aria-busy={!st.done}>
-        <div className="paper overflow-hidden rounded-[14px] border border-hairline-strong bg-surface text-ink shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8)]">
+        <div className="paper overflow-hidden rounded-[14px] border border-hairline-strong bg-surface text-ink shadow-[0_1px_2px_rgb(9_9_11/0.04),0_24px_48px_-30px_rgb(9_9_11/0.18)]">
           <header className="border-b border-hairline-strong px-5 pb-5 pt-6 md:px-8">
             <div className="flex items-start justify-between gap-4">
               <div>
