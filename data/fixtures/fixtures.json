@@ -1,0 +1,669 @@
+{
+ "9d3af68c5d2147eb281dc30737e1f5d007f9c6ac": {
+  "picks": [
+   {
+    "hs8": "61091000",
+    "confidence": 0.98,
+    "reasons": [
+     "Product is a T‑shirt (round‑neck) which is a type of vest",
+     "Material is 100 % cotton",
+     "Heading 6109 covers T‑shirts, singlets and other vests, knitted or crocheted, of cotton"
+    ]
+   },
+   {
+    "hs8": "61099090",
+    "confidence": 0.45,
+    "reasons": [
+     "Also falls under the broader heading 6109 for knitted T‑shirts",
+     "But this subheading is for T‑shirts of other textile materials, not cotton"
+    ]
+   },
+   {
+    "hs8": "61051090",
+    "confidence": 0.3,
+    "reasons": [
+     "Knitted cotton garment, but heading 6105 is for shirts, not T‑shirts",
+     "Product description does not mention 'shirt' style"
+    ]
+   }
+  ]
+ },
+ "2e43c1d4f9075e560d1720dbf2d8ab167666bf18": {
+  "picks": [
+   {
+    "hs8": "61091000",
+    "confidence": 0.97,
+    "reasons": [
+     "Product is a T‑shirt (crew neck) which is a vest‑type garment.",
+     "Material is cotton, matching the heading \"of cotton\".",
+     "Construction is single jersey knit, i.e., knitted, fitting the heading \"knitted or crocheted\"."
+    ]
+   },
+   {
+    "hs8": "61102000",
+    "confidence": 0.68,
+    "reasons": [
+     "Garment is a knit top of cotton, which could fall under \"jerseys, pullovers, cardigans, sweatshirts and similar\".",
+     "However the specific description \"T‑shirt\" is more precisely covered by 61091000."
+    ]
+   }
+  ]
+ },
+ "af1ec090caca63ea40e61d54eefb77e262dbfeee": {
+  "picks": [
+   {
+    "hs8": "61091000",
+    "confidence": 0.96,
+    "reasons": [
+     "Product is a \"banian\" which is a type of vest/T‑shirt.",
+     "Description specifies \"cotton\" material.",
+     "Chapter 61 covers knitted garments; heading 6109 is for T‑shirts, singlets and other vests, knitted or crocheted, of cotton."
+    ]
+   }
+  ]
+ },
+ "24989ca8518fbe48058dd60216b04e3f6ba097a4": {
+  "picks": [
+   {
+    "hs8": "61091000",
+    "confidence": 0.95,
+    "reasons": [
+     "Product is a \"t‑shirt\" which falls under heading 6109 (T‑shirts, singlets and other vests, knitted or crocheted).",
+     "Description mentions \"knitted\" which matches the subheading for knitted garments.",
+     "Typical material for children's t‑shirts is cotton; candidate 61091000 specifically covers cotton t‑shirts."
+    ]
+   },
+   {
+    "hs8": "61099090",
+    "confidence": 0.55,
+    "reasons": [
+     "Product is a knitted t‑shirt, fitting heading 6109.",
+     "Material is not stated; if it is not cotton or wool, the generic \"other textile materials\" subheading applies."
+    ]
+   },
+   {
+    "hs8": "61099010",
+    "confidence": 0.3,
+    "reasons": [
+     "Knitted t‑shirt matches heading 6109.",
+     "Only chosen if the material is wool or fine animal hair, which is not indicated in the description."
+    ]
+   }
+  ]
+ },
+ "9798a69df626064236a0a34daa365a0e7f12dbce": {
+  "picks": [
+   {
+    "hs8": "61099020",
+    "confidence": 0.96,
+    "reasons": [
+     "Product is a T‑shirt (knitted garment) – matches heading 6109 for T‑shirts, singlets and vests, knitted.",
+     "Made of polyester, a man‑made fibre – matches subheading 20 for man‑made fibres.",
+     "Description includes “sports” but does not change material or garment type."
+    ]
+   },
+   {
+    "hs8": "61099090",
+    "confidence": 0.58,
+    "reasons": [
+     "Knitted T‑shirt fits heading 6109.",
+     "If polyester were interpreted as “other textile materials” rather than a man‑made fibre, subheading 90 would apply.",
+     "Less specific than 61099020, hence lower confidence."
+    ]
+   }
+  ]
+ },
+ "28fcad31a7e57c51acc2725ed616430d4b8be9e5": {
+  "picks": [
+   {
+    "hs8": "61099010",
+    "confidence": 0.96,
+    "reasons": [
+     "Product is a knitted t‑shirt (heading 6109 covers T‑shirts, singlets and vests, knitted)",
+     "Material is merino wool, which is a type of wool or fine animal hair (matches description of 61099010)",
+     "Use is a garment, fitting the subheading for wool knitted T‑shirts"
+    ]
+   },
+   {
+    "hs8": "61099090",
+    "confidence": 0.42,
+    "reasons": [
+     "Knitted t‑shirt fits chapter 61 heading 6109",
+     "Material is not wool, so falls under \"other textile materials\" category",
+     "Less specific than 61099010, thus lower confidence"
+    ]
+   }
+  ]
+ },
+ "8b0ccd10532dbc5357dad9075b01fb3040832951": {
+  "picks": [
+   {
+    "hs8": "61051090",
+    "confidence": 0.96,
+    "reasons": [
+     "Product is a men's shirt",
+     "Made of cotton",
+     "Knitted construction"
+    ]
+   },
+   {
+    "hs8": "61091000",
+    "confidence": 0.45,
+    "reasons": [
+     "Knitted cotton garment",
+     "Shirt-like item (polo) similar to T‑shirts/vests"
+    ]
+   },
+   {
+    "hs8": "61052010",
+    "confidence": 0.3,
+    "reasons": [
+     "Knitted shirt category",
+     "If material were mis‑identified as man‑made fibres"
+    ]
+   }
+  ]
+ },
+ "08dd68194040b1dca05faf815098d56ee645ae9c": {
+  "picks": [
+   {
+    "hs8": "61052010",
+    "confidence": 0.96,
+    "reasons": [
+     "product is a men's shirt",
+     "knitted construction",
+     "made of polyester, a man‑made fibre"
+    ]
+   },
+   {
+    "hs8": "61099020",
+    "confidence": 0.38,
+    "reasons": [
+     "knitted garment of man‑made fibres",
+     "description mentions T‑shirts/vests, which is broader than a polo shirt"
+    ]
+   }
+  ]
+ },
+ "d91be4dd5b9072d4de287afc42fe7d1d76bc9b01": {
+  "picks": [
+   {
+    "hs8": "61102000",
+    "confidence": 0.96,
+    "reasons": [
+     "Product is a hoodie/sweatshirt, which is a sweatshirt-type garment.",
+     "Description mentions \"knitted\" and \"of cotton\"; candidate 61102000 covers \"Jerseys, pullovers, cardigans, sweatshirts and similar, knitted, of cotton\".",
+     "Chapter 61 applies to knitted garments, matching the product."
+    ]
+   }
+  ]
+ },
+ "0ea16b85e4eb52ae5b0c7b2fbf8e1e416d5fd006": {
+  "picks": [
+   {
+    "hs8": "61046200",
+    "confidence": 0.96,
+    "reasons": [
+     "Product is \"women's cotton knitted leggings\"",
+     "\"Leggings\" are a type of trousers/shorts",
+     "Heading 6104 covers women's or girls' trousers and shorts, knitted, of cotton"
+    ]
+   }
+  ]
+ },
+ "37c20a8d1d865076c2cc08e123379ec835b67f47": {
+  "picks": [
+   {
+    "hs8": "62052000",
+    "confidence": 0.97,
+    "reasons": [
+     "Product mentions \"men's\" shirts, matching the heading for men's shirts.",
+     "Described as \"cotton\", which aligns with the subheading for cotton shirts.",
+     "Specified as \"woven poplin\", confirming the garment is woven, not knitted."
+    ]
+   }
+  ]
+ },
+ "17355785bb8933e1878f259637389a2b280eaea5": {
+  "picks": [
+   {
+    "hs8": "62053000",
+    "confidence": 0.96,
+    "reasons": [
+     "Product described as \"men's woven polyester shirts\"",
+     "Woven (not knitted) garments belong to Chapter 62",
+     "Polyester is a man‑made fibre, matching the heading \"Men's or boys' shirts (woven) of man‑made fibres\""
+    ]
+   }
+  ]
+ },
+ "eba9b1b1bf0d35d618179d568fcb86247c39f4dc": {
+  "picks": [
+   {
+    "hs8": "62063000",
+    "confidence": 0.97,
+    "reasons": [
+     "Product described as \"ladies cotton woven blouse\"",
+     "Candidate 62063000 is for \"Women's or girls' blouses and shirts, not knitted (woven), of cotton\"",
+     "Matches gender (ladies), material (cotton), garment type (blouse) and construction (woven)"
+    ]
+   }
+  ]
+ },
+ "759a0b8be6a7ca711ec4584c13d01486a00464ba": {
+  "picks": [
+   {
+    "hs8": "73181200",
+    "confidence": 0.98,
+    "reasons": [
+     "Product description mentions \"wood screws\" which matches the subheading \"Other wood screws of iron or steel\".",
+     "Material is steel, covered by \"iron or steel\" in the heading.",
+     "Use for wood is explicit, aligning with the subheading text."
+    ]
+   },
+   {
+    "hs8": "73181500",
+    "confidence": 0.85,
+    "reasons": [
+     "General category \"Other screws and bolts of iron or steel\" includes wood screws.",
+     "Material matches \"iron or steel\".",
+     "Less specific than 73181200, but still applicable."
+    ]
+   },
+   {
+    "hs8": "73181400",
+    "confidence": 0.7,
+    "reasons": [
+     "Wood screws can be self‑tapping; this code covers \"Self‑tapping screws of iron or steel\".",
+     "Material matches \"iron or steel\".",
+     "Specificity is lower because not all wood screws are self‑tapping."
+    ]
+   }
+  ]
+ },
+ "f84b13267f041c11f40d032e0889d780bfb8c72e": {
+  "picks": [
+   {
+    "hs8": "73181500",
+    "confidence": 0.93,
+    "reasons": [
+     "Product is a bolt (screw) of iron (lohe) with a nut, matching \"Other screws and bolts of iron or steel\"",
+     "Includes nuts or washers, covered by the heading description for 73181500"
+    ]
+   },
+   {
+    "hs8": "73181600",
+    "confidence": 0.88,
+    "reasons": [
+     "Mentions \"nut\" specifically, which falls under \"Nuts of iron or steel\"",
+     "If the item is considered a nut separate from the bolt, 73181600 is appropriate"
+    ]
+   },
+   {
+    "hs8": "73181400",
+    "confidence": 0.75,
+    "reasons": [
+     "If the bolt is self‑tapping (common for M10 bolts), it could be classified under \"Self‑tapping screws of iron or steel\"",
+     "The description does not specify, but this is a possible subheading"
+    ]
+   }
+  ]
+ },
+ "ccaa7565b385a4a4420f17ef5218431e4c60e96c": {
+  "picks": [
+   {
+    "hs8": "61091000",
+    "confidence": 0.97,
+    "reasons": [
+     "product mentions \"vests\" which are covered under heading 6109 (T‑shirts, singlets and other vests)",
+     "material is \"cotton\" matching the subheading description \"of cotton\"",
+     "construction is \"knitted\" as required by the heading"
+    ]
+   },
+   {
+    "hs8": "61099090",
+    "confidence": 0.45,
+    "reasons": [
+     "also a knitted vest category, but for \"other textile materials\"; cotton is a specific material, so less specific match"
+    ]
+   },
+   {
+    "hs8": "61051090",
+    "confidence": 0.3,
+    "reasons": [
+     "covers knitted shirts of cotton, but the product is a vest, not a shirt"
+    ]
+   }
+  ]
+ },
+ "0f63e51b02ca4e9b2862f5dac1ea8bb28f728e68": {
+  "picks": [
+   {
+    "hs8": "73182200",
+    "confidence": 0.98,
+    "reasons": [
+     "Product is a washer made of steel",
+     "Candidate description matches \"Washers of iron or steel (other than spring washers)\"",
+     "Heading covers washers of iron or steel"
+    ]
+   }
+  ]
+ },
+ "68045a4c6a33076b3a3ca17cc8b15771f7007a55": {
+  "picks": [
+   {
+    "hs8": "73181500",
+    "confidence": 0.96,
+    "reasons": [
+     "Product is a bolt (hex bolt) made of steel",
+     "Description mentions \"zinc‑plated\" which is a surface treatment, not a separate subheading",
+     "Heading 7318 covers \"Other screws and bolts of iron or steel\" and subheading 73181500 is for bolts other than those specifically listed"
+    ]
+   },
+   {
+    "hs8": "73181400",
+    "confidence": 0.42,
+    "reasons": [
+     "Self‑tapping screws are a separate subheading, but the product is a standard hex bolt, not self‑tapping"
+    ]
+   },
+   {
+    "hs8": "73182200",
+    "confidence": 0.15,
+    "reasons": [
+     "Washers are a different article; included only as a fallback if bolt classification is uncertain"
+    ]
+   }
+  ]
+ },
+ "1ade5b5bf21a8e8a87213e088d1b6e3a2e3a279e": {
+  "picks": [
+   {
+    "hs8": "73181500",
+    "confidence": 0.96,
+    "reasons": [
+     "Product is bolts (screws and bolts) of iron or steel",
+     "Includes nuts, and the subheading covers items \"whether or not with their nuts or washers\"",
+     "Material is steel and description mentions galvanised, matching the iron/steel category"
+    ]
+   },
+   {
+    "hs8": "73181600",
+    "confidence": 0.72,
+    "reasons": [
+     "Specifies nuts of iron or steel",
+     "If classification were needed for the nuts component separately"
+    ]
+   }
+  ]
+ },
+ "5b4f5cb08345d00685644448a310779d03cd0c09": {
+  "picks": [
+   {
+    "hs8": "73181500",
+    "confidence": 0.96,
+    "reasons": [
+     "Product is described as \"steel machine screws\" – indicates screws made of iron or steel.",
+     "Heading 73.18 covers \"Screws, bolts, nuts, rivets, washers and similar articles, of iron or steel\".",
+     "Subheading 73181500 is for \"Other screws and bolts of iron or steel, whether or not with their nuts or washers\", matching generic machine screws not otherwise specified."
+    ]
+   },
+   {
+    "hs8": "73181400",
+    "confidence": 0.42,
+    "reasons": [
+     "If the screws are self‑tapping, they could fall under 73181400.",
+     "Description mentions \"machine screws\" which can be self‑tapping, but not explicit."
+    ]
+   },
+   {
+    "hs8": "73181100",
+    "confidence": 0.3,
+    "reasons": [
+     "Coach screws are a specific type of steel screw; only chosen if the product is identified as such.",
+     "No indication in the description that they are coach screws."
+    ]
+   }
+  ]
+ },
+ "4e12e50d1fcd6c28f050460cbe3a49da91b45898": {
+  "picks": [
+   {
+    "hs8": "73181600",
+    "confidence": 0.96,
+    "reasons": [
+     "Product is a nut (hexagon nuts).",
+     "Material is carbon steel, a type of iron or steel.",
+     "Heading 7318 covers screws, bolts, nuts, etc.; subheading 73181600 specifically lists \"Nuts of iron or steel\"."
+    ]
+   },
+   {
+    "hs8": "73181500",
+    "confidence": 0.68,
+    "reasons": [
+     "Nuts are part of \"other screws and bolts of iron or steel\" category.",
+     "Material matches iron/steel.",
+     "Subheading 73181500 is broader and includes nuts together with bolts."
+    ]
+   }
+  ]
+ },
+ "b800c33933ca4fb1da63132ca6c5ea6615815fb7": {
+  "picks": [
+   {
+    "hs8": "73181400",
+    "confidence": 0.97,
+    "reasons": [
+     "Product is described as \"self tapping screws\".",
+     "Heading \"Screws, bolts, nuts, rivets, washers and similar articles, of iron or steel\" matches the material (stainless steel).",
+     "Subheading 73181400 specifically covers \"Self‑tapping screws of iron or steel\"."
+    ]
+   },
+   {
+    "hs8": "73181500",
+    "confidence": 0.78,
+    "reasons": [
+     "If the self‑tapping feature is not recognized, the item still falls under \"Other screws and bolts of iron or steel\".",
+     "Material is iron/steel (stainless steel) as per heading.",
+     "Subheading 73181500 is the generic category for screws not captured by more specific headings."
+    ]
+   },
+   {
+    "hs8": "73181200",
+    "confidence": 0.45,
+    "reasons": [
+     "The product is a screw, and 73181200 covers \"Other wood screws of iron or steel\".",
+     "While the description does not mention wood, this is a fallback generic screw code when more specific categories are uncertain."
+    ]
+   }
+  ]
+ },
+ "483ec275d448469801dfc7250a3a5841704d5081": {
+  "picks": [
+   {
+    "hs8": "73182300",
+    "confidence": 0.97,
+    "reasons": [
+     "Product is \"steel rivets\" – matches \"Rivets of iron or steel\" description.",
+     "Heading \"Screws, bolts, nuts, rivets, washers and similar articles, of iron or steel\" includes rivets.",
+     "No indication of self‑tapping or other features that would place it in a different subheading."
+    ]
+   }
+  ]
+ },
+ "cf4e3a5a5201cb4e0b0f5e800829242dc0e2e3db": {
+  "picks": [
+   {
+    "hs8": "73181100",
+    "confidence": 0.97,
+    "reasons": [
+     "Product description contains the term \"coach screws\"",
+     "Heading \"Screws, bolts, nuts, rivets, washers and similar articles, of iron or steel\" matches the category",
+     "Candidate description explicitly states \"Coach screws of iron or steel\""
+    ]
+   },
+   {
+    "hs8": "73181500",
+    "confidence": 0.78,
+    "reasons": [
+     "General category \"Other screws and bolts of iron or steel\" includes coach screws",
+     "Heading matches the same heading as the specific coach‑screw heading"
+    ]
+   },
+   {
+    "hs8": "73181400",
+    "confidence": 0.55,
+    "reasons": [
+     "Coach screws may be self‑tapping, which falls under \"Self‑tapping screws of iron or steel\"",
+     "Same heading as the specific coach‑screw heading"
+    ]
+   }
+  ]
+ },
+ "a21afe949d8118cda6e7a7e5bc2ed922fa449d88": {
+  "picks": [
+   {
+    "hs8": "73181500",
+    "confidence": 0.96,
+    "reasons": [
+     "Product is a bolt, which is a type of screw/bolt.",
+     "Description specifies \"hex head bolts\" – a standard bolt, not a nut, washer or rivet.",
+     "Heading 73.18 covers \"Other screws and bolts of iron or steel\" and subheading 73181500 is for \"Other screws and bolts of iron or steel, whether or not with their nuts or washers\"."
+    ]
+   },
+   {
+    "hs8": "73181600",
+    "confidence": 0.42,
+    "reasons": [
+     "If the bolt were considered a nut (unlikely), it would fall under nuts.",
+     "But the product is explicitly a bolt, not a nut."
+    ]
+   },
+   {
+    "hs8": "73182200",
+    "confidence": 0.15,
+    "reasons": [
+     "Only relevant if the item were a washer, which it is not."
+    ]
+   }
+  ]
+ },
+ "2d079a26c2aa353de3d3b5b89c4d609edb8c9b0b": {
+  "picks": [
+   {
+    "hs8": "62052000",
+    "confidence": 0.78,
+    "reasons": [
+     "Description \"shirt\" often refers to a woven garment",
+     "Candidate heading \"Men's or boys' shirts (woven)\" matches a standard shirt",
+     "Material not specified, cotton is common for shirts"
+    ]
+   },
+   {
+    "hs8": "61091000",
+    "confidence": 0.65,
+    "reasons": [
+     "If the shirt is a T‑shirt style, it is knitted",
+     "Candidate heading \"T‑shirts, singlets and other vests, knitted\" matches a casual shirt",
+     "No material given, cotton is typical for T‑shirts"
+    ]
+   },
+   {
+    "hs8": "61052010",
+    "confidence": 0.45,
+    "reasons": [
+     "Knitted shirts of man‑made fibres are possible",
+     "Candidate heading \"Men's or boys' shirts, knitted or crocheted\" fits a shirt description",
+     "Material unspecified, could be synthetic"
+    ]
+   }
+  ]
+ },
+ "dea9b939ad921515e095da4215650bd355bd15c5": {
+  "picks": [
+   {
+    "hs8": "62052000",
+    "confidence": 0.94,
+    "reasons": [
+     "product mentions \"cotton shirt\" without specifying knitting",
+     "heading 62052000 covers \"Men's or boys' shirts, not knitted (woven), of cotton\"",
+     "chapter 62 is for woven garments, which is the default for shirts unless stated otherwise"
+    ]
+   },
+   {
+    "hs8": "61051090",
+    "confidence": 0.78,
+    "reasons": [
+     "shirt could be knitted; candidate 61051090 is \"Men's or boys' shirts, knitted or crocheted, of cotton\"",
+     "description matches \"cotton shirt\" and includes knitted possibility"
+    ]
+   }
+  ]
+ },
+ "c8d4b04dbe7ae3d8fe361f3acb01e9362b346bee": {
+  "picks": [
+   {
+    "hs8": "73181500",
+    "confidence": 0.96,
+    "reasons": [
+     "Product description is simply \"bolts\".",
+     "Heading 73.18 covers screws, bolts, nuts, rivets, washers of iron or steel.",
+     "Subheading 73181500 is for \"Other screws and bolts of iron or steel\" which matches generic bolts."
+    ]
+   }
+  ]
+ },
+ "ca107b76ecabf0375cbe2c2f40466bdb38d0e1ab": {
+  "picks": [
+   {
+    "hs8": "61099090",
+    "confidence": 0.78,
+    "reasons": [
+     "Product is a t‑shirt, which falls under heading 61 (knitted garments).",
+     "No material is specified, so the generic subheading for \"other textile materials\" applies.",
+     "The description of 61099090 matches \"T‑shirts, singlets and vests, knitted, of other textile materials\"."
+    ]
+   },
+   {
+    "hs8": "61091000",
+    "confidence": 0.65,
+    "reasons": [
+     "T‑shirts are knitted garments (chapter 61).",
+     "Cotton is the most common material for t‑shirts; if the material is assumed cotton, this subheading is appropriate.",
+     "61091000 specifically covers \"T‑shirts, singlets and other vests, knitted or crocheted, of cotton\"."
+    ]
+   },
+   {
+    "hs8": "61099010",
+    "confidence": 0.55,
+    "reasons": [
+     "Knitted t‑shirts belong to heading 61.",
+     "If the t‑shirt were made of wool or fine animal hair, 61099010 would be the correct code.",
+     "The subheading description matches \"T‑shirts, singlets and vests, knitted, of wool or fine animal hair\"."
+    ]
+   }
+  ]
+ },
+ "7d5cdb84ea975d486b5f0466709729d83b1651d3": {
+  "picks": [
+   {
+    "hs8": "61051090",
+    "confidence": 0.93,
+    "reasons": [
+     "Polo shirt is a knitted shirt for men/boys",
+     "Description mentions cotton, which matches \"of cotton\"",
+     "Heading \"Men's or boys' shirts, knitted or crocheted\" applies"
+    ]
+   },
+   {
+    "hs8": "61052010",
+    "confidence": 0.78,
+    "reasons": [
+     "Polo shirt is a knitted shirt for men/boys",
+     "If made of man‑made fibres, it fits \"of man‑made fibres\"",
+     "Same heading as above for knitted shirts"
+    ]
+   }
+  ]
+ }
+}

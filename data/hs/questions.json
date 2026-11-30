@@ -1,0 +1,93 @@
+[
+ {
+  "id": "knit-vs-woven",
+  "when_headings": [
+   "6105",
+   "6205",
+   "6206"
+  ],
+  "question": "Is the fabric knitted or woven?",
+  "hint": "Knitted fabric stretches and has tiny loops (like a T-shirt). Woven fabric has a criss-cross weave (like a formal shirt).",
+  "options": [
+   {
+    "label": "Knitted",
+    "add": "knitted"
+   },
+   {
+    "label": "Woven",
+    "add": "woven"
+   }
+  ],
+  "signals": [
+   "knitted",
+   "woven",
+   "tshirt",
+   "hosiery",
+   "jersey",
+   "pique",
+   "poplin",
+   "oxford",
+   "fleece"
+  ]
+ },
+ {
+  "id": "fibre",
+  "when_headings": [
+   "6109",
+   "6105",
+   "6205"
+  ],
+  "question": "What is the main fibre?",
+  "hint": "Use the fibre that is more than half the weight.",
+  "options": [
+   {
+    "label": "Cotton",
+    "add": "cotton"
+   },
+   {
+    "label": "Polyester or other man-made",
+    "add": "polyester man-made"
+   }
+  ],
+  "signals": [
+   "cotton",
+   "polyester",
+   "man-made",
+   "wool",
+   "merino",
+   "linen",
+   "silk",
+   "bamboo",
+   "synthetic"
+  ]
+ },
+ {
+  "id": "fastener-kind",
+  "when_headings": [
+   "7318"
+  ],
+  "question": "Which kind of fastener is it?",
+  "hint": "Bolts and machine screws take a nut; nuts and washers are sold separately.",
+  "options": [
+   {
+    "label": "Bolts or machine screws",
+    "add": "bolt"
+   },
+   {
+    "label": "Nuts",
+    "add": "nut"
+   },
+   {
+    "label": "Washers",
+    "add": "washer"
+   }
+  ],
+  "signals": [
+   "bolt",
+   "nut",
+   "washer",
+   "screw",
+   "rivet"
+  ]
+ }
+]

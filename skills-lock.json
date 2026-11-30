@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "skills": {
+    "charles-design-laws": {
+      "source": "LemonFace0309/charles-skills",
+      "commit": "37692481effc68b1f66597e23d88900a35495970",
+      "sourceType": "github",
+      "skillPath": "skills/drops/charles-design-laws/SKILL.md",
+      "computedHash": "19e3d3cb0b6894defe1f526c689b82f884636a49eafca61ce0cc0b4bfab96c27"
+    },
+    "charles-polish": {
+      "source": "LemonFace0309/charles-skills",
+      "commit": "37692481effc68b1f66597e23d88900a35495970",
+      "sourceType": "github",
+      "skillPath": "skills/design/charles-polish/SKILL.md",
+      "computedHash": "32f6c9556cd0a86de2d26209256b157d43366f11e8b4dd731a8fb442d7f2fc86"
+    },
+    "charles-unslop": {
+      "source": "LemonFace0309/charles-skills",
+      "commit": "37692481effc68b1f66597e23d88900a35495970",
+      "sourceType": "github",
+      "skillPath": "skills/design/charles-unslop/SKILL.md",
+      "computedHash": "14c99266e4a88a7a30a2e927c410461a2413e57430238fca0fb97eacda68a3c2"
+    },
+    "charles-ux-animation": {
+      "source": "LemonFace0309/charles-skills",
+      "commit": "37692481effc68b1f66597e23d88900a35495970",
+      "sourceType": "github",
+      "skillPath": "skills/drops/charles-ux-animation/SKILL.md",
+      "computedHash": "9e5075a8759ba1c232c7b1b1f46199deb6dd1f70fe10ce96bc1d964478ba33ad"
+    },
+    "diagram-design": {
+      "source": "cathrynlavery/diagram-design",
+      "commit": "0eeda75a708f419560d5e032693618bb9954f17b",
+      "sourceType": "github",
+      "skillPath": "skills/diagram-design/SKILL.md",
+      "computedHash": "f5f88973e37f06c0f73afed09341205aa7175c45e41dac1259868428e77bf6bb"
+    },
+    "hallmark": {
+      "source": "Nutlope/hallmark",
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "sourceType": "github",
+      "skillPath": "skills/hallmark/SKILL.md",
+      "computedHash": "e5d4ee5cf0af2dcc81a23ef49b587fbfd71236ff9f9df9da12d3bf347e26e572"
+    }
+  }
+}

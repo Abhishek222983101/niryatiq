@@ -1,0 +1,4 @@
+{
+ "ramesh":{"RoSCTL":72600,"DBK":25200,"total":97800,"excluded":["RoDTEP"],"fta_buyer_saving":144000},
+ "priya":{"RoDTEP":14400,"DBK":27000,"total":41400,"excluded":["RoSCTL"],"fta_buyer_saving":0}
+}

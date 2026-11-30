@@ -1,0 +1,6 @@
+[
+ {"scheme":"RoSCTL","hs8":"61091000","rate_pct":6.05,"verified":false,"note":"Illustrative. Check the RoSCTL schedule for the exact rate and per-piece cap.","source_id":"rosctl"},
+ {"scheme":"DBK","hs8":"61091000","rate_pct":2.1,"verified":false,"note":"Illustrative. Check the All Industry Rate for the matching drawback tariff item.","source_id":"cbic-dbk"},
+ {"scheme":"RoDTEP","hs8":"73181500","rate_pct":1.6,"verified":false,"note":"Illustrative notified rate before the 2026 cap. Check Appendix 4R.","source_id":"dgft-rodtep"},
+ {"scheme":"DBK","hs8":"73181500","rate_pct":1.5,"verified":false,"note":"Illustrative. Check the All Industry Rate for the matching drawback tariff item.","source_id":"cbic-dbk"}
+]

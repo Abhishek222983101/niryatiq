@@ -1,0 +1,4 @@
+{
+ "ramesh":{"id":"demo-ramesh","name":"Ramesh","business":"Sri Murugan Knits","city":"Tiruppur","state":"Tamil Nadu","msme":true,"product":"100% cotton knitted round-neck t-shirts","destination":"GB","mode":"sea","fob_inr":1200000,"qty":5000,"unit":"pcs"},
+ "priya":{"id":"demo-priya","name":"Priya","business":"Deccan Fasteners","city":"Pune","state":"Maharashtra","msme":true,"product":"zinc-plated steel hex bolts M10","destination":"DE","mode":"sea","fob_inr":1800000,"qty":9000,"unit":"kg"}
+}

@@ -1,0 +1,6 @@
+[
+ {"scheme":"RoSCTL","name":"RoSCTL","long":"Rebate of State and Central Taxes and Levies","chapters":[61,62,63],"excludes":["RoDTEP"],"claim":"Tick RoSCTL on the shipping bill; credit arrives as a transferable e-scrip on ICEGATE.","source_id":"rosctl","valid_until":null},
+ {"scheme":"RoDTEP","name":"RoDTEP","long":"Remission of Duties and Taxes on Exported Products","chapters":"not 61,62,63","excludes":["RoSCTL"],"cap_note":"Rates outside HS Ch. 1–24 are capped at 50% of the notified rate since Feb 2026.","claim":"Declare the RoDTEP claim on the shipping bill; credit arrives as an e-scrip on ICEGATE.","source_id":"rodtep-ext-41","valid_until":"2026-12-31"},
+ {"scheme":"DBK","name":"Duty drawback","long":"Duty Drawback, All Industry Rate","chapters":"all","excludes":[],"claim":"Claimed on the shipping bill; paid to the bank account linked by your AD code.","source_id":"cbic-dbk","valid_until":null},
+ {"scheme":"EPM","name":"Export Promotion Mission","long":"Niryat Protsahan (trade finance for MSMEs)","chapters":"all","msme_only":true,"no_amount":true,"excludes":[],"claim":"Interest support and credit guarantees through banks; apply on the DGFT platform once guidelines are live.","source_id":"epm","valid_until":"2031-03-31"}
+]

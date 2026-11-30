@@ -1,0 +1,17 @@
+[
+ {"id":"c1","source_id":"rodtep-ext-41","text":"The RoDTEP Scheme is extended for eligible exports from DTA, AA, SEZ and EOU units up to 31 December 2026. Existing rates and value caps in Appendix 4R and 4RE as on 30 September 2026 continue unchanged."},
+ {"id":"c2","source_id":"rodtep-cap-60","text":"RoDTEP rates on all products in Appendix 4R and 4RE, other than ITC(HS) Chapters 1 to 24, are capped at 50% of the existing rates and value caps (Notification 60/2025-26, 23 February 2026)."},
+ {"id":"c3","source_id":"uk-ceta-force","text":"The India–UK Comprehensive Economic and Trade Agreement entered into force on 15 July 2026. UK tariffs were removed on 99% of Indian goods."},
+ {"id":"c4","source_id":"uk-ceta-apparel","text":"Cotton T-shirts paid 12% UK duty before the India–UK agreement and 0% after it, provided the goods meet the rules of origin."},
+ {"id":"c5","source_id":"eu-cbam-steel","text":"Heading 7318 (screws, bolts, nuts, washers and similar articles of iron or steel) is within the scope of CBAM for the iron and steel sector."},
+ {"id":"c6","source_id":"cbam-definitive","text":"CBAM entered its definitive phase on 1 January 2026. EU importers registered as authorised CBAM declarants must buy certificates for the emissions embedded in covered goods; exporters supply the emissions data."},
+ {"id":"c7","source_id":"epm","text":"The Export Promotion Mission has an outlay of Rs 25,060 crore for FY 2025-26 to FY 2030-31: Niryat Protsahan (Rs 10,401 crore) for MSME trade finance such as interest subvention and credit guarantees, and Niryat Disha (Rs 14,659 crore) for quality, branding, fairs and warehousing. DGFT implements it on one digital platform."},
+ {"id":"c8","source_id":"gst-lut","text":"An exporter can supply goods without paying IGST by filing a Letter of Undertaking in form GST RFD-11 for the financial year; otherwise IGST is paid and refunded later."},
+ {"id":"c9","source_id":"aepc-rcmc","text":"A Registration-cum-Membership Certificate from the relevant Export Promotion Council is required to avail benefits under the Foreign Trade Policy. Apparel exporters register with AEPC."},
+ {"id":"c10","source_id":"rosctl","text":"RoSCTL rebates embedded state and central taxes on exports of apparel (Chapters 61 and 62) and made-ups (Chapter 63). Products covered by RoSCTL are not eligible for RoDTEP."},
+ {"id":"c11","source_id":"cbic-dbk","text":"Duty drawback at All Industry Rates refunds customs duties on inputs used in exported goods and is claimed on the shipping bill."},
+ {"id":"c12","source_id":"uk-textile-label","text":"Textile products made available on the UK market must be labelled or marked with their fibre composition."},
+ {"id":"c13","source_id":"icegate-sb","text":"The shipping bill is the export declaration filed electronically on ICEGATE. Export incentive claims such as RoDTEP, RoSCTL and drawback are declared on the shipping bill."},
+ {"id":"c14","source_id":"dgft-iec","text":"No person shall make an export or import without an Importer-Exporter Code number issued by DGFT, unless specifically exempted."},
+ {"id":"c15","source_id":"uk-ceta","text":"Preferential tariff treatment under the India–UK CETA requires that goods qualify as originating under the agreement's rules of origin and that a valid proof of origin is provided."}
+]
