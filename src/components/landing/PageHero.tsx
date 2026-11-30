@@ -14,7 +14,7 @@ export function PageHero({ eyebrow, title, children, className }: { eyebrow: str
         />
         <div className="relative">
           <Eyebrow>{eyebrow}</Eyebrow>
-          <h1 className="font-display max-w-[20ch] text-[40px] leading-[1.02] text-balance md:text-[64px]">{title}</h1>
+          <h1 className="font-display max-w-[20ch] text-[46px] leading-[0.96] text-balance md:text-[76px]">{title}</h1>
           {children && <p className="mt-5 max-w-[56ch] text-[16px] leading-7 text-muted-foreground md:text-[18px]">{children}</p>}
         </div>
       </div>

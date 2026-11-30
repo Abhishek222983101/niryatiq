@@ -3,6 +3,7 @@ import { Frame } from "@/components/landing/Frame";
 import { PageHero } from "@/components/landing/PageHero";
 import { Pricing } from "@/components/landing/Pricing";
 import { FinalCta } from "@/components/landing/FinalCta";
+import { HowTo } from "@/components/landing/HowTo";
 import { Check, Minus } from "lucide-react";
 
 export const metadata: Metadata = { title: "Pricing — NiryatIQ", description: "Free for first shipments. Pro for monthly exporters. Broker and API plans for customs brokers, forwarders and ERPs." };
@@ -33,9 +34,20 @@ export default function PricingPage() {
       <Frame grid>
         <Pricing heading={false} />
       </Frame>
-      <Frame tone="muted">
+      <Frame inner="py-14 md:py-20" tone="muted">
+        <HowTo
+          eyebrow="How plans work"
+          title="Start free, pay when you ship monthly."
+          steps={[
+            { title: "Start on Starter", do: "Check a shipment. No sign-up, no card.", see: "a full readiness pack for your product and market.", href: "/start", cta: "Check a shipment" },
+            { title: "Hit the free limit", do: "Starter includes 3 packs a month. Most small exporters stay inside it.", see: "a prompt to move to Pro only when you need unlimited packs." },
+            { title: "Brokers and ERPs", do: "Customs brokers and forwarders get seats, client workspaces and the pack API.", see: "the same engine behind your own screens. Talk to us.", href: "/trust", cta: "How the engine works" },
+          ]}
+        />
+      </Frame>
+      <Frame>
         <h2 className="font-display text-[32px] leading-[1.05] md:text-[40px]">Compare plans</h2>
-        <div tabIndex={0} role="region" aria-label="Plan comparison table" className="mt-8 overflow-x-auto rounded-2xl border border-hairline bg-surface">
+        <div tabIndex={0} role="region" aria-label="Plan comparison table" className="mt-8 overflow-x-auto rounded-md border border-hairline bg-surface">
           <table className="w-full min-w-[560px] text-left">
             <thead className="border-b border-hairline text-[13px] text-muted-foreground">
               <tr>

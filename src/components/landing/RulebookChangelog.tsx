@@ -25,11 +25,11 @@ export function RulebookChangelog() {
     <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
       <div>
         <Eyebrow>Why now</Eyebrow>
-        <h2 className="font-display text-[36px] leading-[1.05] text-balance md:text-[48px]">The export rulebook changed four times this year.</h2>
+        <h2 className="font-display text-[42px] leading-[0.98] text-balance md:text-[60px]">The export rulebook changed four times this year.</h2>
         <p className="mt-5 max-w-[46ch] text-[16px] leading-7 text-muted-foreground">
           Half of India&apos;s goods exports come from small firms. Most of them hear about a change from their broker, after the shipment has left.
         </p>
-        <div className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-hairline bg-hairline">
+        <div className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[5px] border border-hairline bg-hairline">
           {[
             { v: 824.9, d: 1, pre: "US$ ", suf: " bn", l: "India's exports, FY 2024-25", s: "Ministry of Commerce" },
             { v: 48.5, d: 1, pre: "", suf: "%", l: "of goods exports are by MSMEs", s: "KNN India, FY25" },
@@ -47,7 +47,7 @@ export function RulebookChangelog() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-hairline bg-surface shadow-[0_1px_2px_rgb(0_0_0/0.04)]">
+      <div className="rounded-md border border-hairline bg-surface shadow-[0_1px_2px_rgb(0_0_0/0.04)]">
         <div className="flex items-center justify-between border-b border-hairline px-5 py-3.5">
           <p className="text-[14px] font-medium">Rulebook changelog</p>
           <p className="font-mono text-[12px] text-muted-foreground">4 changes · 2026</p>

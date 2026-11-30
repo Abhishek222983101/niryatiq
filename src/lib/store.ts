@@ -6,7 +6,8 @@ export type Shipment = ShipmentInput & { id: string; hs8: string; label: string;
 
 const KEY = "niryatiq.v1";
 
-type State = { shipments: Record<string, Shipment>; ticks: Record<string, string[]> };
+export type DocCheck = { issues: number; ids: string[]; at: number };
+type State = { shipments: Record<string, Shipment>; ticks: Record<string, string[]>; docChecks?: Record<string, DocCheck> };
 
 export const DEMO: Record<string, Shipment> = {
   "demo-ramesh": {
@@ -76,4 +77,13 @@ export function newId() {
 
 export function listShipments(): Shipment[] {
   return Object.values(read().shipments).sort((a, b) => b.created - a.created);
+}
+
+export function getDocCheck(id: string): DocCheck | null {
+  return read().docChecks?.[id] ?? null;
+}
+export function setDocCheck(id: string, c: DocCheck) {
+  const st = read();
+  st.docChecks = { ...(st.docChecks ?? {}), [id]: c };
+  write(st);
 }

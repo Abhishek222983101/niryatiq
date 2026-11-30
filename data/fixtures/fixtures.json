@@ -665,5 +665,181 @@
     ]
    }
   ]
+ },
+ "3d52de83a128a99d34a49e52e305a30da916ab32": {
+  "kind": "invoice",
+  "doc_no": "SMK/EXP/2026/0417",
+  "consignee": "Northgate Apparel Ltd, Manchester, United Kingdom",
+  "incoterm": "FOB Chennai",
+  "currency": "INR",
+  "hs8": "61091000",
+  "description": "100% cotton knitted round-neck t-shirts",
+  "qty": 5000,
+  "unit": "pcs",
+  "unit_price": 240,
+  "total_amount": 1200000,
+  "packages": 125,
+  "net_wt_kg": 1250,
+  "gross_wt_kg": 1420
+ },
+ "3eff95ffff35a5d6d917492669bb2c1354b13fb5": {
+  "kind": "packing_list",
+  "doc_no": "SMK/PL/2026/0417",
+  "consignee": "Northgate Apparel Ltd, Manchester, United Kingdom",
+  "incoterm": "FOB Chennai",
+  "currency": null,
+  "hs8": "61091000",
+  "description": "100% cotton knitted round-neck t-shirts",
+  "qty": 5000,
+  "unit": "pcs",
+  "unit_price": null,
+  "total_amount": null,
+  "packages": 125,
+  "net_wt_kg": 1250,
+  "gross_wt_kg": 1420
+ },
+ "bf5915d2977b209e6ca77b9d2830d36b29425100": {
+  "kind": "invoice",
+  "doc_no": "SMK/EXP/2026/0417",
+  "consignee": "Northgate Apparel Ltd, Manchester, United Kingdom",
+  "incoterm": "FOB Chennai",
+  "currency": "INR",
+  "hs8": "61099000",
+  "description": "100% cotton knitted round-neck t-shirts",
+  "qty": 5000,
+  "unit": "pcs",
+  "unit_price": 240,
+  "total_amount": 1200000,
+  "packages": 125,
+  "net_wt_kg": 1250,
+  "gross_wt_kg": 1420
+ },
+ "01373651d607c7f55aa945ecf9bc438dd093b95a": {
+  "kind": "packing_list",
+  "doc_no": "SMK/PL/2026/0417",
+  "consignee": "Northgate Apparel Ltd, Manchester, United Kingdom",
+  "incoterm": "FOB Chennai",
+  "currency": null,
+  "hs8": "61091000",
+  "description": "100% cotton knitted round-neck t-shirts",
+  "qty": 4800,
+  "unit": "pcs",
+  "unit_price": null,
+  "total_amount": null,
+  "packages": 125,
+  "net_wt_kg": 1450,
+  "gross_wt_kg": 1420
+ },
+ "e379db58bef28e5db01744069ae8532c9ffc87d9": {
+  "answer": "RoDTEP cannot be claimed on these t‑shirts because they are eligible for RoSCTL, and the two schemes cannot be combined.",
+  "grounded": true
+ },
+ "5755164103d63568913eaa5e38587f06373fa9bc": {
+  "answer": "RoDTEP and RoSCTL cannot be claimed together because the schemes are mutually exclusive; each rule specifically prohibits combining its claim with the other.",
+  "grounded": true
+ },
+ "8c22aa2825a4c0b0763030e422808953c62ede6c": {
+  "answer": "To get zero UK duty you must meet the India‑UK CETA rules of origin – keep detailed fabric and yarn purchase records and provide proof that the shirts were made in India. Also label each garment with its fibre content and include a buyer’s UK EORI on the export documents. [3][6]",
+  "grounded": true
+ },
+ "e7a23a065e409fdcf44ee4db2420e27dcf553a37": {
+  "answer": "Your EU buyer must report the carbon emissions associated with the goods and purchase CBAM certificates for those emissions. If you cannot provide plant‑level emissions data, the buyer will apply default emission values, which increase the cost of the goods.",
+  "grounded": true
+ },
+ "b40dbfe504895c0fc13e074058c6d78a1af9cf1f": {
+  "answer": "Your RoDTEP claim is lower because, for products outside HS Chapters 1‑24, the scheme caps the credit at 50% of the notified rate (effective from February 2026).",
+  "grounded": true
+ },
+ "5b6a2d04fab8c7b28d9e47f192698ec5684f2494": {
+  "answer": "Your EU buyer must provide their EU EORI number and the embedded emissions data required for the CBAM declaration.",
+  "grounded": true
+ },
+ "ebac97a2eff0013491d49b5cdad4b7637fd068f2": {
+  "answer": "A GST Letter of Undertaking (LUT) is a declaration that lets you export goods without paying IGST in advance; you pay IGST only if you don’t have an LUT and claim a refund later. You need an LUT if you want to avoid the upfront IGST payment.",
+  "grounded": true
+ },
+ "7ddb7ccb69cd0de03ded88bf33f900e1b4f5db11": {
+  "answer": "It provides trade‑finance support for MSMEs, specifically interest subvention and credit‑guarantee facilities through banks, accessed via the DGFT digital platform.",
+  "grounded": true
+ },
+ "bfa6ac2ffaf0e02e920f21f26821f94645413f84": {
+  "answer": "The Duty Drawback scheme documents are claimed on the shipping bill.",
+  "grounded": true
+ },
+ "201baec715068603473235f7b64bc53a5acb20b0": {
+  "answer": "A GST Letter of Undertaking (LUT) is a declaration that lets an exporter ship goods abroad without paying IGST in advance; the tax is payable later as a refund if the LUT isn’t filed. You need an LUT if you want to avoid the upfront IGST payment on exports; otherwise you must pay IGST and claim a refund later. [1][5]",
+  "grounded": true
+ },
+ "81dc7b0bc96db014fc0fd8cf0dcfdf245befa23e": {
+  "answer": "RoDTEP is not claimable for these cotton T‑shirts; the scheme is not applicable to this product.",
+  "citations": [
+   2,
+   6
+  ],
+  "grounded": true
+ },
+ "9ed2ae42963028b1be525ab25312ac3e5c5f9f48": {
+  "answer": "RoDTEP and RoSCTL cannot be claimed together because the rules for each scheme state they are mutually exclusive; a product eligible for RoSCTL is not eligible for RoDTEP.",
+  "citations": [
+   1,
+   4
+  ],
+  "grounded": true
+ },
+ "83923131f7b33dccf79cf343c962fe53212c8f55": {
+  "answer": "Zero UK duty is available if the T‑shirts meet the India‑UK CETA rules of origin. You must keep fabric and yarn purchase records and provide proof of origin (e.g., certificate of origin) when shipping.",
+  "citations": [
+   2,
+   3,
+   6
+  ],
+  "grounded": true
+ },
+ "56899f5653a6c5b98a6cb2db3ac4f608a288f1d2": {
+  "answer": "Your EU buyer must report the carbon emissions associated with the goods and purchase CBAM certificates for those emissions. They will request plant‑level emissions data from you; if you cannot provide it, the goods will be priced using default emission values, which are more expensive.",
+  "citations": [
+   1
+  ],
+  "grounded": true
+ },
+ "338910cf2d4eb778f2230c872b95ee87057c601c": {
+  "answer": "Since February 2026, RoDTEP rates for products outside HS Chapters 1‑24 are capped at 50% of the notified rate, so your claim is lower than the original notified rate.",
+  "citations": [
+   1,
+   3
+  ],
+  "grounded": true
+ },
+ "82ba5925c5bf2b5c410d5bcd5c3332006ac3ee41": {
+  "answer": "Your EU buyer must provide their EU EORI number and the embedded emissions data required for the CBAM declaration.",
+  "citations": [
+   3,
+   4
+  ],
+  "grounded": true
+ },
+ "43ccf4f6c2395f39cca9e85bf198132a1e95dfc6": {
+  "answer": "A GST LUT (Letter of Undertaking) lets you export goods without paying IGST in advance; you file it (form GST RFD‑11) and avoid the IGST refund process. You need one if you want to export without the upfront IGST payment.",
+  "citations": [
+   1,
+   5
+  ],
+  "grounded": true
+ },
+ "e80726777abea1b5859661de1c01552151d4c44b": {
+  "answer": "It provides trade‑finance support for MSMEs, such as interest subvention and credit‑guarantee facilities through banks, accessed via the DGFT digital platform.",
+  "citations": [
+   1,
+   4
+  ],
+  "grounded": true
+ },
+ "356421e80fd665e46475f9ffa8c4320851c4bdf7": {
+  "answer": "Duty drawback and other incentive claims are made on the shipping bill.",
+  "citations": [
+   1,
+   2
+  ],
+  "grounded": true
  }
 }

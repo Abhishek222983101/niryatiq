@@ -128,7 +128,7 @@ test("site pages: product, trust, pricing render with one h1 and no a11y violati
 
 test("how it works advances through all four steps as you scroll", async ({ page }) => {
   await page.goto("/");
-  const label = page.locator("[data-step-label]:visible");
+  const label = page.locator("[data-step-label]");
   await page.locator("#how").scrollIntoViewIfNeeded();
   const seen = new Set<string>();
   const top = await page.evaluate(() => document.querySelector("#how")!.getBoundingClientRect().top + window.scrollY);
@@ -138,7 +138,7 @@ test("how it works advances through all four steps as you scroll", async ({ page
     const t = (await label.first().textContent())?.trim();
     if (t) seen.add(t);
   }
-  expect([...seen].sort()).toEqual(["Step 01 / 04", "Step 02 / 04", "Step 03 / 04", "Step 04 / 04"]);
+  expect([...seen].map((t) => t.slice(0, 9)).sort()).toEqual(["Step 1 of", "Step 2 of", "Step 3 of", "Step 4 of"]);
 });
 
 test("header navigation reaches every site page", async ({ page, isMobile }) => {
@@ -146,4 +146,70 @@ test("header navigation reaches every site page", async ({ page, isMobile }) => 
   if (isMobile) await page.getByRole("button", { name: "Open menu" }).click();
   await page.getByRole("link", { name: "Pricing", exact: true }).last().click();
   await expect(page).toHaveURL(/\/pricing$/);
+});
+
+test("P5 document check: faulty demo set shows exactly the three seeded mistakes", async ({ page }) => {
+  await page.goto("/documents?ship=demo-ramesh");
+  await page.getByTestId("demo-faulty").click();
+  const findings = page.getByTestId("findings");
+  await expect(findings).toBeVisible({ timeout: 20_000 });
+  await expect(findings.locator("[data-finding]")).toHaveCount(3);
+  for (const id of ["hs", "quantity", "weights"]) await expect(findings.locator(`[data-finding="${id}"]`)).toBeVisible();
+  await expect(findings.locator('[data-finding="quantity"]')).toContainText("4,800");
+  await expect(page.getByTestId("extracted")).toContainText("read by AI");
+});
+
+test("P5 document check: correct demo set agrees, and the pack remembers the last check", async ({ page }) => {
+  await page.goto("/documents?ship=demo-ramesh");
+  await page.getByTestId("demo-clean").click();
+  await expect(page.getByTestId("findings")).toContainText("Everything agrees", { timeout: 20_000 });
+  await page.getByRole("link", { name: /Back to this shipment/ }).click();
+  await expect(page.getByTestId("doccheck-status")).toContainText("documents agree", { timeout: 15_000 });
+});
+
+test("P5 document check: a real file upload works and a non-PDF is refused plainly", async ({ page }) => {
+  await page.goto("/documents?ship=demo-ramesh");
+  await page.getByTestId("file-invoice").setInputFiles("public/demo/invoice-faulty.pdf");
+  await page.getByTestId("file-packing").setInputFiles("public/demo/packing-faulty.pdf");
+  await expect(page.getByTestId("findings").locator("[data-finding]")).toHaveCount(3, { timeout: 20_000 });
+  await page.getByTestId("file-invoice").setInputFiles({ name: "notes.txt", mimeType: "text/plain", buffer: Buffer.from("not a pdf") });
+  await expect(page.locator("p[role=alert]")).toContainText("PDF", { timeout: 10_000 });
+});
+
+test("P5 API: extract and crosscheck reject bad input", async ({ request }) => {
+  expect((await request.post("/api/extract", { multipart: { nofile: "x" } })).status()).toBe(400);
+  expect((await request.post("/api/crosscheck", { data: { docs: [] } })).status()).toBe(400);
+});
+
+test("P6 ask the rules: a suggested question returns a cited, grounded answer with its steps", async ({ page }) => {
+  await page.goto("/ask?ship=demo-ramesh");
+  await page.locator("[data-suggest]").nth(2).click();
+  const answer = page.locator("[data-answer]").first();
+  await expect(answer).toBeVisible({ timeout: 20_000 });
+  await expect(answer).toContainText("Every number traced to a source");
+  await expect(answer).toContainText("CETA", { timeout: 5_000 });
+  await expect(answer.getByRole("list", { name: "Sources" }).getByRole("link").first()).toHaveAttribute("href", /^https:\/\//);
+  await expect(page.getByText("Searched the sources")).toBeVisible();
+});
+
+test("P6 ask the rules: a question we have no source for says so instead of guessing", async ({ page }) => {
+  await page.goto("/ask");
+  await page.getByLabel("Answer for").selectOption("none");
+  await page.getByLabel("Your question").fill("What is the weather in Mumbai today?");
+  await page.getByRole("button", { name: "Send question" }).click();
+  const answer = page.locator("[data-answer]").first();
+  await expect(answer).toBeVisible({ timeout: 20_000 });
+  await expect(answer).not.toContainText("Every number traced");
+});
+
+test("P6 API validates input", async ({ request }) => {
+  expect((await request.post("/api/chat", { data: { question: "x" } })).status()).toBe(400);
+});
+
+test("app pages each have a visible how-to-use panel", async ({ page }) => {
+  for (const path of ["/documents", "/ask", "/ship/demo-ramesh"]) {
+    await page.goto(path);
+    await expect(page.locator("[data-howto]").first()).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText("You should see").first()).toBeVisible();
+  }
 });

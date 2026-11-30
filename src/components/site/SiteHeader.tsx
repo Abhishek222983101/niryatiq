@@ -56,13 +56,13 @@ export function SiteHeader() {
           {(
             <Link
               href="/start"
-              className="hidden h-10 items-center gap-1.5 rounded-[10px] bg-brand px-4 text-[14px] font-medium text-brand-ink transition-[background-color,transform] duration-150 hover:bg-brand-hover active:scale-[0.98] sm:inline-flex"
+              className="hidden h-10 items-center gap-1.5 rounded-[3px] bg-brand px-4 text-[14px] font-medium text-brand-ink transition-[background-color,transform] duration-150 hover:bg-brand-hover active:scale-[0.98] sm:inline-flex"
             >
               Check a shipment <ArrowRight className="size-4" strokeWidth={1.75} aria-hidden />
             </Link>
           )}
           <Sheet>
-            <SheetTrigger className="inline-flex size-10 items-center justify-center rounded-[10px] text-ink hover:bg-surface-2 md:hidden" aria-label="Open menu">
+            <SheetTrigger className="inline-flex size-10 items-center justify-center rounded-[3px] text-ink hover:bg-surface-2 md:hidden" aria-label="Open menu">
               <Menu className="size-5" strokeWidth={1.75} />
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px] border-hairline bg-bg">
@@ -77,7 +77,7 @@ export function SiteHeader() {
                     {l.label}
                   </Link>
                 ))}
-                <Link href="/start" className="mt-3 inline-flex h-12 items-center justify-center rounded-[10px] bg-brand font-medium text-brand-ink">
+                <Link href="/start" className="mt-3 inline-flex h-12 items-center justify-center rounded-[3px] bg-brand font-medium text-brand-ink">
                   Check a shipment
                 </Link>
               </nav>

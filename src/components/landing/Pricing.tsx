@@ -45,7 +45,7 @@ export function Pricing({ heading = true }: { heading?: boolean }) {
         {heading && (
           <div>
             <Eyebrow>Pricing</Eyebrow>
-            <h2 className="font-display max-w-[18ch] text-[36px] leading-[1.05] md:text-[48px]">Free for your first shipments.</h2>
+            <h2 className="font-display max-w-[18ch] text-[42px] leading-[0.98] md:text-[60px]">Free for your first shipments.</h2>
             <p className="mt-4 max-w-[48ch] text-[16px] leading-7 text-muted-foreground">Proposed plans for launch. Prices in rupees, before GST.</p>
           </div>
         )}
@@ -73,7 +73,7 @@ export function Pricing({ heading = true }: { heading?: boolean }) {
             <div
               key={p.name}
               className={cn(
-                "relative flex flex-col rounded-2xl border p-6",
+                "relative flex flex-col rounded-md border p-6",
                 p.featured ? "border-foreground/80 bg-surface shadow-[0_24px_48px_-28px_rgb(0_0_0/0.35)]" : "border-hairline bg-surface",
               )}
             >

@@ -7,10 +7,11 @@ import NumberFlow from "@number-flow/react";
 import { toast } from "sonner";
 import { Check, FileText, RotateCcw } from "lucide-react";
 import type { Country, DocItem, FlagItem, FtaItem, HSLine, IncentiveItem, PackEvent } from "@/lib/schema";
-import { getShipment, getTicks, setTicks, type Shipment } from "@/lib/store";
+import { getDocCheck, getShipment, getTicks, setTicks, type DocCheck, type Shipment } from "@/lib/store";
 import { formatHs } from "@/lib/hs-format";
 import { formatINR, formatNum } from "@/lib/format";
 import { SourceChip } from "./SourceChip";
+import { HowTo } from "@/components/landing/HowTo";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -32,10 +33,12 @@ export function Manifest({ id }: { id: string }) {
   const [st, setSt] = useState<State>(INITIAL);
   const [ticks, setTickState] = useState<string[]>([]);
   const started = useRef(false);
+  const [docCheck, setDocCheckState] = useState<DocCheck | null>(null);
 
   useEffect(() => {
     setShipment(getShipment(id));
     setTickState(getTicks(id));
+    setDocCheckState(getDocCheck(id));
   }, [id]);
 
   const run = useCallback(async (s: Shipment) => {
@@ -178,17 +181,42 @@ export function Manifest({ id }: { id: string }) {
             )}
           </div>
           <div className="grid gap-2">
+            <Link
+              href={`/documents?ship=${id}`}
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-[3px] bg-brand px-5 font-medium text-brand-ink transition-[background-color,transform] duration-150 hover:bg-brand-hover active:scale-[0.98]"
+            >
+              <FileText className="size-[18px]" aria-hidden strokeWidth={1.5} /> Check my documents
+            </Link>
+            {docCheck && (
+              <p className="text-center text-[13px]" data-testid="doccheck-status">
+                {docCheck.issues === 0 ? <span className="text-good">Last check: documents agree</span> : <span className="text-risk">Last check: {docCheck.issues} issue{docCheck.issues > 1 ? "s" : ""} found</span>}
+              </p>
+            )}
             <button
               type="button"
               disabled={!st.done}
               onClick={() => download(shipment, st)}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-[10px] bg-brand px-5 font-medium text-brand-ink transition-[background-color,transform] duration-150 hover:bg-brand-hover active:scale-[0.98] disabled:opacity-45"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-[3px] border border-hairline-strong px-5 text-[14px] transition-colors hover:bg-surface-2 disabled:opacity-45"
             >
-              <FileText className="size-[18px]" aria-hidden strokeWidth={1.5} /> Download pack for my forwarder
+              Download pack for my forwarder
             </button>
-            <Link href="/start" className="inline-flex h-11 items-center justify-center text-[14px] text-ink underline decoration-hairline-strong underline-offset-4 hover:decoration-ink">
+            <Link href={`/ask?ship=${id}`} className="inline-flex h-10 items-center justify-center text-[14px] text-ink underline decoration-hairline-strong underline-offset-4 hover:decoration-ink">
+              Ask the rules about this pack
+            </Link>
+            <Link href="/start" className="inline-flex h-10 items-center justify-center text-[14px] text-ink underline decoration-hairline-strong underline-offset-4 hover:decoration-ink">
               Start another shipment
             </Link>
+          </div>
+          <div className="border border-hairline bg-surface p-4">
+            <HowTo
+              compact
+              title="How to use this pack"
+              steps={[
+                { title: "Tick as you collect", do: "Tick each document when you have it.", see: "the score rising; ticks survive a reload." },
+                { title: "Check a source", do: "Click a grey chip on any row, then Open source.", see: "the official page behind that line." },
+                { title: "Check your paperwork", do: "Press Check my documents and add the invoice and packing list.", see: "any mismatch customs would spot." },
+              ]}
+            />
           </div>
         </div>
       </aside>

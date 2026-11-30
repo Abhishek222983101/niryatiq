@@ -18,10 +18,10 @@ const GROUPS: { label?: string; items: Item[] }[] = [
     ],
   },
   {
-    label: "Coming next",
+    label: "Tools",
     items: [
-      { href: "#", label: "Document check", icon: FileScan, soon: true },
-      { href: "#", label: "Ask the rules", icon: MessagesSquare, soon: true },
+      { href: "/documents", label: "Document check", icon: FileScan },
+      { href: "/ask", label: "Ask the rules", icon: MessagesSquare },
     ],
   },
   {
@@ -34,6 +34,8 @@ const TITLES: [RegExp, string][] = [
   [/^\/start/, "New shipment"],
   [/^\/shipments/, "My shipments"],
   [/^\/ship\//, "Readiness pack"],
+  [/^\/documents/, "Document check"],
+  [/^\/ask/, "Ask the rules"],
   [/^\/sources/, "Sources"],
 ];
 

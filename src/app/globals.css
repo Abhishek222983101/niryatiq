@@ -29,6 +29,7 @@
   --risk: #c2261b;
   --risk-soft: rgb(194 38 27 / 0.07);
   --stamp: #1f47b8;
+  --signal: #1d3cff;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* shadcn contract */
@@ -73,6 +74,7 @@
   --risk: #f4766a;
   --risk-soft: rgb(244 118 106 / 0.12);
   --stamp: #9bb2f4;
+  --signal: #7d93ff;
   color-scheme: dark;
 }
 
@@ -144,7 +146,8 @@
   --color-ring: var(--ring);
 
   --font-sans: var(--font-allo), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-display: var(--font-display-face), ui-serif, Georgia, serif;
+  --color-signal: var(--signal);
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
   --ease-out-soft: var(--ease);
 
@@ -208,21 +211,6 @@ h1.display,
 h2.display {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.02em;
-  font-optical-sizing: auto;
+  letter-spacing: -0.012em;
 }
 
-/* react-isokit plate sits directly on the section (ported from the Paradigm landing). */
-.hero-iso {
-  background: transparent !important;
-  border-color: transparent !important;
-  padding: 0 !important;
-  box-shadow: none !important;
-}
-.hero-iso .ik-footer {
-  opacity: 0.75;
-  padding: 0 4px;
-}
-.dark .hero-iso {
-  filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.45));
-}

@@ -9,7 +9,7 @@ import { Eyebrow } from "./Frame";
 const Node = forwardRef<HTMLDivElement, { className?: string; children: React.ReactNode; label: string; sub?: string }>(
   ({ className, children, label, sub }, ref) => (
     <div className="flex flex-col items-center gap-2">
-      <div ref={ref} className={cn("z-10 flex size-14 items-center justify-center rounded-2xl border border-hairline-strong bg-surface shadow-[0_2px_8px_-2px_rgb(0_0_0/0.08)]", className)}>
+      <div ref={ref} className={cn("z-10 flex size-14 items-center justify-center rounded-md border border-hairline-strong bg-surface shadow-[0_2px_8px_-2px_rgb(0_0_0/0.08)]", className)}>
         {children}
       </div>
       <div className="text-center">
@@ -41,7 +41,7 @@ function RuleLog() {
   }, []);
   const rows = [0, 1, 2].map((k) => LOG[(i + k) % LOG.length]);
   return (
-    <div className="mt-3 overflow-hidden rounded-xl border border-hairline bg-surface font-mono text-[11px] sm:text-[12px]">
+    <div className="mt-3 overflow-hidden rounded-[5px] border border-hairline bg-surface font-mono text-[11px] sm:text-[12px]">
       <div className="flex items-center justify-between border-b border-hairline px-3 py-2 text-muted-foreground">
         <span>rules.log</span>
         <span className="inline-flex items-center gap-1.5"><span className="size-1.5 animate-pulse rounded-full bg-[var(--good)] motion-reduce:animate-none" />live</span>
@@ -74,7 +74,7 @@ export function TrustBeam({ heading = true }: { heading?: boolean }) {
         {heading && (
           <>
             <Eyebrow>Why trust it</Eyebrow>
-            <h2 className="font-display text-[36px] leading-[1.05] md:text-[48px]">The AI reads. The rules decide.</h2>
+            <h2 className="font-display text-[42px] leading-[0.98] md:text-[60px]">The AI reads. The rules decide.</h2>
             <p className="mt-5 max-w-[46ch] text-[16px] leading-7 text-muted-foreground">A wrong rate or a missing certificate costs real money, so the model is never allowed to make one up.</p>
           </>
         )}
@@ -101,11 +101,11 @@ export function TrustBeam({ heading = true }: { heading?: boolean }) {
         </ul>
       </div>
 
-      <div className="relative rounded-2xl border border-hairline p-3 [background-image:repeating-linear-gradient(135deg,var(--hairline)_0_1px,transparent_1px_10px)] md:p-5">
+      <div className="relative rounded-md border border-hairline p-3 [background-image:repeating-linear-gradient(135deg,var(--hairline)_0_1px,transparent_1px_10px)] md:p-5">
         {[["left-1.5 top-1.5", "border-l border-t"], ["right-1.5 top-1.5", "border-r border-t"], ["bottom-1.5 left-1.5", "border-b border-l"], ["bottom-1.5 right-1.5", "border-b border-r"]].map(([pos, b]) => (
           <span key={pos} className={`pointer-events-none absolute size-3 border-ink/30 ${pos} ${b}`} aria-hidden />
         ))}
-        <div ref={box} className="relative flex h-[360px] w-full items-center justify-between overflow-hidden rounded-xl border border-hairline bg-surface px-4 sm:px-6 md:h-[400px] md:px-10">
+        <div ref={box} className="relative flex h-[360px] w-full items-center justify-between overflow-hidden rounded-[5px] border border-hairline bg-surface px-4 sm:px-6 md:h-[400px] md:px-10">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(var(--hairline-strong)_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(ellipse_at_center,white,transparent_75%)]" />
         <div className="flex flex-col gap-12 md:gap-16">
           <Node ref={words} label="Your words" sub="product, market">

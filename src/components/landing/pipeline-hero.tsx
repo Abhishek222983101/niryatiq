@@ -1247,14 +1247,14 @@ export function RevopsPipelineHero({
               target={isExternalHref(ctaHref) ? "_blank" : undefined}
               rel={isExternalHref(ctaHref) ? "noopener noreferrer" : undefined}
               onClick={handleDemoAction}
-              className="inline-flex items-center justify-center rounded-lg bg-primary px-5 py-2.5 text-xs font-medium text-primary-foreground shadow-sm sm:h-11 transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:text-sm"
+              className="inline-flex items-center justify-center rounded-[3px] bg-primary px-5 py-2.5 text-xs font-medium text-primary-foreground shadow-sm sm:h-11 transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:text-sm"
             >
               {ctaLabel}
             </a>
             {secondaryCtaLabel && secondaryCtaHref && (
               <a
                 href={secondaryCtaHref}
-                className="ml-2 inline-flex items-center justify-center rounded-lg border border-border bg-card px-5 py-2.5 text-xs font-medium text-foreground shadow-xs transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm"
+                className="ml-2 inline-flex items-center justify-center rounded-[3px] border border-border bg-card px-5 py-2.5 text-xs font-medium text-foreground shadow-xs transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm"
               >
                 {secondaryCtaLabel}
               </a>
