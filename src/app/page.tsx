@@ -29,7 +29,7 @@ export default function Home() {
           <HowItWorks />
         </Frame>
 
-        <Frame id="features" grid>
+        <Frame id="features" inner="px-3 py-16 md:px-6 md:py-20">
           <WhatYouGet />
         </Frame>
 

@@ -211,3 +211,18 @@ h2.display {
   letter-spacing: -0.02em;
   font-optical-sizing: auto;
 }
+
+/* react-isokit plate sits directly on the section (ported from the Paradigm landing). */
+.hero-iso {
+  background: transparent !important;
+  border-color: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+.hero-iso .ik-footer {
+  opacity: 0.75;
+  padding: 0 4px;
+}
+.dark .hero-iso {
+  filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.45));
+}

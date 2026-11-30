@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef, useRef } from "react";
+import { forwardRef, useEffect, useRef, useState } from "react";
 import { BookOpenCheck, Cpu, FileText, Landmark, ScanSearch, Scale, ShieldCheck, Type } from "lucide-react";
 import { AnimatedBeam } from "@/components/ui/animated-beam";
 import { cn } from "@/lib/utils";
@@ -22,6 +22,40 @@ const Node = forwardRef<HTMLDivElement, { className?: string; children: React.Re
 Node.displayName = "Node";
 
 const ic = "size-5 text-foreground";
+
+const LOG = [
+  ["DOC-SB-001", "Shipping bill", "icegate-sb"],
+  ["FTA-UK-POO", "Proof of origin, CETA", "uk-ceta"],
+  ["REG-RCMC-AEPC", "RCMC from AEPC", "aepc-rcmc"],
+  ["DST-UK-LABEL", "Fibre-content labels", "SI 2012/1102"],
+  ["FLAG-CBAM-STEEL", "EU carbon border tax", "Reg. (EU) 2023/956"],
+  ["GST-LUT-001", "GST Letter of Undertaking", "RFD-11"],
+];
+
+function RuleLog() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setI((v) => (v + 1) % LOG.length), 1600);
+    return () => clearInterval(t);
+  }, []);
+  const rows = [0, 1, 2].map((k) => LOG[(i + k) % LOG.length]);
+  return (
+    <div className="mt-3 overflow-hidden rounded-xl border border-hairline bg-surface font-mono text-[11px] sm:text-[12px]">
+      <div className="flex items-center justify-between border-b border-hairline px-3 py-2 text-muted-foreground">
+        <span>rules.log</span>
+        <span className="inline-flex items-center gap-1.5"><span className="size-1.5 animate-pulse rounded-full bg-[var(--good)] motion-reduce:animate-none" />live</span>
+      </div>
+      {rows.map(([id, what, src], k) => (
+        <div key={`${id}-${i}`} className={cn("grid grid-cols-[auto_1fr_auto] items-center gap-3 px-3 py-1.5", k === 0 && "bg-[var(--good-soft)]")}>
+          <span className="text-[var(--good)]">fired</span>
+          <span className="truncate"><span className="text-muted-foreground">{id}</span> → {what}</span>
+          <span className="hidden text-muted-foreground sm:inline">{src}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export function TrustBeam() {
   const box = useRef<HTMLDivElement>(null);
@@ -63,9 +97,13 @@ export function TrustBeam() {
         </ul>
       </div>
 
-      <div ref={box} className="relative flex h-[420px] w-full items-center justify-between overflow-hidden rounded-2xl border border-hairline bg-surface/60 px-6 md:px-10">
+      <div className="relative rounded-2xl border border-hairline p-3 [background-image:repeating-linear-gradient(135deg,var(--hairline)_0_1px,transparent_1px_10px)] md:p-5">
+        {[["left-1.5 top-1.5", "border-l border-t"], ["right-1.5 top-1.5", "border-r border-t"], ["bottom-1.5 left-1.5", "border-b border-l"], ["bottom-1.5 right-1.5", "border-b border-r"]].map(([pos, b]) => (
+          <span key={pos} className={`pointer-events-none absolute size-3 border-ink/30 ${pos} ${b}`} aria-hidden />
+        ))}
+        <div ref={box} className="relative flex h-[360px] w-full items-center justify-between overflow-hidden rounded-xl border border-hairline bg-surface px-4 sm:px-6 md:h-[400px] md:px-10">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(var(--hairline-strong)_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(ellipse_at_center,white,transparent_75%)]" />
-        <div className="flex flex-col gap-16">
+        <div className="flex flex-col gap-12 md:gap-16">
           <Node ref={words} label="Your words" sub="product, market">
             <Type className={ic} strokeWidth={1.6} />
           </Node>
@@ -73,7 +111,7 @@ export function TrustBeam() {
             <FileText className={ic} strokeWidth={1.6} />
           </Node>
         </div>
-        <div className="flex flex-col gap-16">
+        <div className="flex flex-col gap-12 md:gap-16">
           <Node ref={search} label="Tariff search" sub="18 lines">
             <ScanSearch className={ic} strokeWidth={1.6} />
           </Node>
@@ -81,7 +119,7 @@ export function TrustBeam() {
             <BookOpenCheck className={ic} strokeWidth={1.6} />
           </Node>
         </div>
-        <div className="flex flex-col gap-16">
+        <div className="flex flex-col gap-12 md:gap-16">
           <Node ref={ai} label="AI picks a code" sub="only from search" className="border-[var(--good)]/40 bg-[var(--good-soft)]">
             <Cpu className="size-5 text-[var(--good)]" strokeWidth={1.6} />
           </Node>
@@ -99,6 +137,8 @@ export function TrustBeam() {
         <AnimatedBeam {...beam} fromRef={sources} toRef={rules} delay={1.4} />
         <AnimatedBeam {...beam} fromRef={ai} toRef={rules} curvature={-20} delay={1.8} />
         <AnimatedBeam {...beam} fromRef={rules} toRef={pack} delay={2.2} />
+        </div>
+        <RuleLog />
       </div>
     </div>
   );
