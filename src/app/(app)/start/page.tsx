@@ -1,4 +1,3 @@
-import { SiteFooter } from "@/components/site/SiteFooter";
 import { StartFlow } from "@/components/start/StartFlow";
 import { fta } from "@/lib/data";
 
@@ -8,7 +7,6 @@ export default function StartPage() {
   return (
     <>
       <StartFlow countries={fta.countries} />
-      <SiteFooter />
     </>
   );
 }

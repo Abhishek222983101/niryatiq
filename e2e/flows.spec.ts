@@ -107,3 +107,10 @@ test("landing: hero, sections, CTA to the app, no a11y violations", async ({ pag
   await page.getByRole("link", { name: "Check a shipment" }).first().click();
   await expect(page).toHaveURL(/\/start$/);
 });
+
+test("app shell: sidebar navigates between shipments and a pack", async ({ page }) => {
+  await page.goto("/shipments");
+  await expect(page.getByRole("heading", { name: "My shipments" })).toBeVisible();
+  await page.getByRole("link", { name: "zinc-plated steel hex bolts M10", exact: true }).click();
+  await expect(page.locator('[data-flag="CBAM"]')).toBeVisible({ timeout: 15_000 });
+});

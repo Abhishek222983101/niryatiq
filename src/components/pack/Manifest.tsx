@@ -153,7 +153,7 @@ export function Manifest({ id }: { id: string }) {
     <div className="mx-auto grid w-full max-w-[1200px] gap-8 px-5 pb-24 pt-8 md:grid-cols-12 md:px-8 md:pt-12">
       {/* Side rail first on mobile as a compact bar */}
       <aside className="md:order-2 md:col-span-4">
-        <div className="sticky top-4 grid gap-4">
+        <div className="sticky top-[72px] grid gap-4">
           <div className="rounded-[14px] border border-hairline bg-surface p-5">
             <div className="flex items-center gap-5">
               <ScoreDial value={score} ready={st.done} />

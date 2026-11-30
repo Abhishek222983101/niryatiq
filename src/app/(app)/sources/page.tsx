@@ -1,4 +1,3 @@
-import { SiteFooter } from "@/components/site/SiteFooter";
 import { sources } from "@/lib/data";
 
 export const metadata = { title: "Sources — NiryatIQ" };
@@ -38,7 +37,6 @@ export default function SourcesPage() {
         </table>
       </div>
     </div>
-    <SiteFooter />
     </>
   );
 }

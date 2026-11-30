@@ -73,3 +73,7 @@ export function setTicks(id: string, ticks: string[]) {
 export function newId() {
   return Math.random().toString(36).slice(2, 10);
 }
+
+export function listShipments(): Shipment[] {
+  return Object.values(read().shipments).sort((a, b) => b.created - a.created);
+}

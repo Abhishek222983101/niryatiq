@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, FileCheck2, Landmark, Scale, ShieldCheck } from "lucide-react";
 import { LandingHero } from "@/components/landing/LandingHero";
+import { SiteHeader } from "@/components/site/SiteHeader";
 import { Faq } from "@/components/landing/Faq";
 import { LandingFooter } from "@/components/landing/LandingFooter";
 import { NumberTicker } from "@/components/ui/number-ticker";
@@ -16,6 +17,8 @@ const CHANGES = [
 export default function Home() {
   return (
     <>
+      <SiteHeader />
+      <main id="main">
       <LandingHero />
 
       {/* WHY NOW */}
@@ -225,6 +228,7 @@ export default function Home() {
           </Link>
         </div>
       </section>
+      </main>
       <LandingFooter />
     </>
   );
