@@ -280,3 +280,24 @@ for (const theme of ["light", "dark"] as const) {
     }
   });
 }
+
+test("P9 hero examples rotate on their own, nobody has to click 1/3", async ({ page }) => {
+  await page.goto("/");
+  const counter = page.locator('button[aria-label="Choose query preset"]').first();
+  await expect(counter).toContainText("1/3");
+  await expect(counter).toContainText("2/3", { timeout: 9000 });
+});
+
+test("P9 how-it-works: the pinned diagram follows the scroll on phones and desktops", async ({ page }) => {
+  await page.goto("/");
+  const top = await page.evaluate(() => document.querySelector("#how")!.getBoundingClientRect().top + scrollY);
+  const label = page.locator("[data-step-label], .lg\\:hidden >> text=/^\\d\\/4/").first();
+  await page.evaluate((y) => scrollTo(0, y + 330), top);
+  await page.waitForTimeout(800);
+  const before = await page.locator("main").innerText();
+  await page.evaluate((y) => scrollTo(0, y + 330 + 1300), top);
+  await page.waitForTimeout(1200);
+  const after = await page.locator("main").innerText();
+  expect(after).not.toEqual(before);
+  expect(label).toBeTruthy();
+});

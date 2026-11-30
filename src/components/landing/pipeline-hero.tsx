@@ -1062,6 +1062,16 @@ export function RevopsPipelineHero({
     handleSelectPreset(next);
   };
 
+  // Cycle the example queries on its own (nobody should have to click the 1/3 control to see the others).
+  const cycleRef = React.useRef(handleCyclePreset);
+  cycleRef.current = handleCyclePreset;
+  React.useEffect(() => {
+    if (presetMenuOpen || safePresets.length < 2) return;
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => cycleRef.current(), 6000);
+    return () => clearInterval(t);
+  }, [presetMenuOpen, safePresets.length, activePresetId]);
+
   const handleNodeClick = (node: PipelineNode) => {
     const nextId = selectedNodeId === node.id ? null : node.id;
     setSelectedNodeId(nextId);
