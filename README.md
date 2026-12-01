@@ -25,11 +25,40 @@
 [**🧭 How it works**](https://niryatiq-six.vercel.app/#how) &nbsp;·&nbsp;
 [**🛡 Trust page**](https://niryatiq-six.vercel.app/trust) &nbsp;·&nbsp;
 [**📦 Open a sample pack**](https://niryatiq-six.vercel.app/ship/demo-ramesh) &nbsp;·&nbsp;
-[**📚 Sources**](https://niryatiq-six.vercel.app/sources)
+[**📚 Sources**](https://niryatiq-six.vercel.app/sources) &nbsp;·&nbsp;
+[**🎬 Pitch video**](#-pitch-video-and-deck)
 
 <sub>LogiTHON 3.0 · Problem statement 2, <i>AI-powered export documentation and intelligence</i> · Softlink Global · Team <b>Paradigm</b></sub>
 
 </div>
+
+<br>
+
+## 🎬 Pitch video and deck
+
+<div align="center">
+
+<a href="docs/pitch/NiryatIQ_Pitch_Video.mp4"><img src="docs/pitch/pitch-poster.jpg" alt="Watch the NiryatIQ pitch video (2:58)" width="88%"></a>
+
+</div>
+
+<br>
+
+| | What it is | Open |
+|---|---|---|
+| 🎬 **Pitch video** | 2:58 · the problem, our method, a live demo of the prototype, results and future scope | [Watch the MP4](docs/pitch/NiryatIQ_Pitch_Video.mp4) · [Google Drive](https://drive.google.com/drive/folders/14KoE-jebqqSj1hOzOQueRqSFMY1KpmEC) |
+| 📊 **Presentation** | 10 slides · LogiTHON 3.0, Problem Statement #2 | [PDF](docs/pitch/Paradigm_PS2_NiryatIQ.pdf) · [PowerPoint](docs/pitch/Paradigm_PS2_NiryatIQ.pptx) |
+
+**Chapters**
+
+| Time | Chapter | What you see |
+|---|---|---|
+| `0:00` | The problem | Ramesh's first export order, the rules scattered across portals, and the problem statement |
+| `0:41` | Our answer | NiryatIQ and its landing page |
+| `0:54` | How it works | Classify, ask, decide, verify: "AI for language, rules for law", and the tech stack |
+| `1:26` | Live prototype | Hindi input → HS code → readiness pack → ₹ incentives → sources → document check → cite or abstain |
+| `2:30` | Proof | 25/25 HS codes, ₹ within ₹1, 64 browser tests, 0 accessibility violations |
+| `2:40` | What's next | Full tariff, live rule crawlers, more Indian languages, forwarder handoff |
 
 <br>
 
@@ -251,6 +280,7 @@ src/components/      UI (landing, pack, docs, ask, app shell)
 e2e/  tests/         browser tests and unit tests
 tools/               screenshot, recorder and measurement scripts
 docs/                plan, architecture, design system, decisions, open questions
+docs/pitch/          pitch video (MP4), deck (PDF + PowerPoint), video poster
 ```
 
 <br>
