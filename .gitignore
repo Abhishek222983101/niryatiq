@@ -1,5 +1,6 @@
 node_modules/
 .next/
+.next-*/
 out/
 build/
 coverage/
@@ -19,3 +20,24 @@ playwright-report/
 next-env.d.ts
 .DS_Store
 .vercel
+ml/data/raw/
+
+# --- added 14 Dec 2026 (GitHub push): keep heavy and third-party files out of git ---
+ml/data/raw/
+ml/data/processed/
+ml/artifacts/
+ml/wandb/
+ml/.venv/
+tmp-shots/
+media/*/node_modules/
+media/*/public/
+media/*/vo/
+media/*/out/
+media/*/.venv/
+**/__pycache__/
+presentation/*/assets/
+presentation/*/qa/
+presentation/*/*.pptx
+presentation/*/*.pdf
+# Softlink's XportPRO handbook from the finale: third-party document, not ours to publish
+docs/07-FINALE/source/

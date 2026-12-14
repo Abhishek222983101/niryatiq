@@ -1,0 +1,9 @@
+stateDiagram-v2
+  [*] --> dry_run: CALL_DRY_RUN=1
+  [*] --> queued: live
+  queued --> ringing --> in_progress
+  in_progress --> completed: approve / reject / review
+  in_progress --> in_progress: unclear → re-prompt once
+  ringing --> no_answer
+  queued --> failed
+  dry_run --> completed: "Simulate answer"

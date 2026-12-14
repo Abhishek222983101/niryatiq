@@ -1,0 +1,114 @@
+{
+ "key": "449db301535851943de5229e7d1aafbf7b0933f6418c91dfc92765f453a47052",
+ "meta": {
+  "source": "oracle",
+  "note": "answers CTRL-1/05-bkg.pdf from its golden label",
+  "model": "openai/gpt-oss-120b",
+  "schemaName": "extract_bkg",
+  "at": "2026-12-13T06:11:00.915Z"
+ },
+ "response": {
+  "docTypeCheck": "BKG",
+  "fields": {
+   "ref__booking_no": {
+    "raw": "CF/TUT/2026/4802",
+    "tokens": [
+     "t18"
+    ]
+   },
+   "ship__vessel": {
+    "raw": "MV Southern Cross",
+    "tokens": [
+     "t34",
+     "t35",
+     "t36"
+    ]
+   },
+   "ship__voyage": {
+    "raw": "311W",
+    "tokens": [
+     "t37",
+     "t38"
+    ]
+   },
+   "ship__etd": {
+    "raw": "18 Jan 2027",
+    "tokens": [
+     "t51",
+     "t52",
+     "t53"
+    ]
+   },
+   "ship__si_cutoff": {
+    "raw": "12 Jan 2027 10:00 IST",
+    "tokens": [
+     "t56",
+     "t57",
+     "t58",
+     "t59",
+     "t60"
+    ]
+   },
+   "ship__mode": {
+    "raw": "SEA (ocean freight)",
+    "tokens": [
+     "t21",
+     "t22",
+     "t23"
+    ]
+   },
+   "ship__load": {
+    "raw": "FCL 1 x 40ft HC",
+    "tokens": [
+     "t24",
+     "t25",
+     "t26",
+     "t27",
+     "t28"
+    ]
+   },
+   "ship__port_loading": {
+    "raw": "V.O. Chidambaranar Port, Tuticorin",
+    "tokens": [
+     "t42",
+     "t43",
+     "t44",
+     "t45"
+    ]
+   },
+   "ship__port_discharge": {
+    "raw": "Southampton",
+    "tokens": [
+     "t49"
+    ]
+   },
+   "totals__packages": {
+    "raw": "60",
+    "tokens": [
+     "t62"
+    ]
+   },
+   "totals__package_type": {
+    "raw": "Cartons",
+    "tokens": [
+     "t63"
+    ]
+   },
+   "totals__gross_kg": {
+    "raw": "1,020.000 KGS",
+    "tokens": [
+     "t65",
+     "t66"
+    ]
+   },
+   "totals__cbm": {
+    "raw": "6.200 CBM",
+    "tokens": [
+     "t67",
+     "t68"
+    ]
+   }
+  },
+  "lines": []
+ }
+}

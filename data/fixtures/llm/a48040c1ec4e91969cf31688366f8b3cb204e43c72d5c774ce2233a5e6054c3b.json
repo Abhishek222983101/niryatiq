@@ -1,0 +1,103 @@
+{
+ "key": "a48040c1ec4e91969cf31688366f8b3cb204e43c72d5c774ce2233a5e6054c3b",
+ "meta": {
+  "source": "oracle",
+  "note": "answers SHP-120/04-awb.pdf from its golden label",
+  "model": "openai/gpt-oss-120b",
+  "schemaName": "extract_bkg",
+  "at": "2026-12-13T06:11:00.802Z"
+ },
+ "response": {
+  "docTypeCheck": "BKG",
+  "fields": {
+   "ref__booking_no": {
+    "raw": "AWB-176-55012340",
+    "tokens": [
+     "t18"
+    ]
+   },
+   "ship__vessel": {
+    "raw": null,
+    "tokens": []
+   },
+   "ship__voyage": {
+    "raw": "AI 306",
+    "tokens": [
+     "t25",
+     "t26"
+    ]
+   },
+   "ship__etd": {
+    "raw": "24 Dec 2026",
+    "tokens": [
+     "t39",
+     "t40",
+     "t41"
+    ]
+   },
+   "ship__si_cutoff": {
+    "raw": "23 Dec 2026 14:00 IST",
+    "tokens": [
+     "t45",
+     "t46",
+     "t47",
+     "t48",
+     "t49"
+    ]
+   },
+   "ship__mode": {
+    "raw": "AIR (air freight)",
+    "tokens": [
+     "t19",
+     "t20",
+     "t21"
+    ]
+   },
+   "ship__load": {
+    "raw": null,
+    "tokens": []
+   },
+   "ship__port_loading": {
+    "raw": "Chennai",
+    "tokens": [
+     "t30"
+    ]
+   },
+   "ship__port_discharge": {
+    "raw": "Narita Airport, Tokyo",
+    "tokens": [
+     "t34",
+     "t35",
+     "t36"
+    ]
+   },
+   "totals__packages": {
+    "raw": "24",
+    "tokens": [
+     "t39"
+    ]
+   },
+   "totals__package_type": {
+    "raw": "Cartons",
+    "tokens": [
+     "t52"
+    ]
+   },
+   "totals__gross_kg": {
+    "raw": "1,200.000 KGS",
+    "tokens": [
+     "t55",
+     "t56"
+    ]
+   },
+   "totals__cbm": {
+    "raw": "2.400 CBM",
+    "tokens": [
+     "t58",
+     "t59"
+    ]
+   }
+  },
+  "lines": []
+ }
+}

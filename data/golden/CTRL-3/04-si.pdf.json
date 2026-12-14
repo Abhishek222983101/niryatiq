@@ -1,0 +1,77 @@
+{
+ "file": "04-si.pdf",
+ "shipment": "CTRL-3",
+ "docType": "SI",
+ "sha256": "d54f8b305e08af63509cc58e5ce0ca128680f3728785cfbe264486ebdb6a15e0",
+ "planted": [],
+ "facts": {
+  "consignee.address": {
+   "raw": "55 Water Street, New York NY 10041, United States",
+   "value": "55 Water Street, New York NY 10041, United States"
+  },
+  "consignee.name": {
+   "raw": "HUDSON FASTENERS INC",
+   "value": "HUDSON FASTENERS INC"
+  },
+  "exporter.name": {
+   "raw": "Ramesh Exports",
+   "value": "Ramesh Exports"
+  },
+  "lines[0].description": {
+   "raw": "Stainless steel hex bolts M10x50, A2-70",
+   "value": "Stainless steel hex bolts M10x50, A2-70"
+  },
+  "lines[0].hs_code": {
+   "raw": "7318.15.00",
+   "value": "73181500"
+  },
+  "ref.booking_no": {
+   "raw": "AWB-098-33102210",
+   "value": "AWB-098-33102210"
+  },
+  "ref.invoice_no": {
+   "raw": "EXP/103",
+   "value": "EXP/103"
+  },
+  "ship.etd": {
+   "raw": "08 Jan 2027",
+   "value": "2027-01-08"
+  },
+  "ship.mode": {
+   "raw": "Sea freight",
+   "value": "SEA"
+  },
+  "ship.port_discharge": {
+   "raw": "New York",
+   "value": "USNYC"
+  },
+  "ship.port_loading": {
+   "raw": "Chennai",
+   "value": "INMAA"
+  },
+  "ship.si_cutoff": {
+   "raw": "07 Jan 2027 14:00 IST",
+   "value": "2027-01-07T14:00:00+05:30"
+  },
+  "ship.voyage": {
+   "raw": "AI 144",
+   "value": "AI 144"
+  },
+  "totals.cbm": {
+   "raw": "1.900 CBM",
+   "value": "1.9"
+  },
+  "totals.gross_kg": {
+   "raw": "980.000 KGS",
+   "value": "980"
+  },
+  "totals.package_type": {
+   "raw": "Cartons",
+   "value": "Cartons"
+  },
+  "totals.packages": {
+   "raw": "12",
+   "value": 12
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "asOf": "2026-12-12",
+ "note": "Customs exchange rate used for FOB in INR. Placeholder until refreshed from the CBIC notification (Q-F03).",
+ "rates": {
+  "USD": {
+   "inr": 88.0,
+   "verified": false,
+   "source": "placeholder, not a CBIC notified rate"
+  },
+  "EUR": {
+   "inr": 96.0,
+   "verified": false,
+   "source": "placeholder, not a CBIC notified rate"
+  },
+  "GBP": {
+   "inr": 111.0,
+   "verified": false,
+   "source": "placeholder, not a CBIC notified rate"
+  },
+  "JPY": {
+   "inr": 0.58,
+   "verified": false,
+   "source": "placeholder, not a CBIC notified rate"
+  },
+  "INR": {
+   "inr": 1.0,
+   "verified": true,
+   "source": "identity"
+  }
+ }
+}

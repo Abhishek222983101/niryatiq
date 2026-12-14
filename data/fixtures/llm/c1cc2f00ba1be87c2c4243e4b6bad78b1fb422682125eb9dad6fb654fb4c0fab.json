@@ -1,0 +1,167 @@
+{
+ "key": "c1cc2f00ba1be87c2c4243e4b6bad78b1fb422682125eb9dad6fb654fb4c0fab",
+ "meta": {
+  "source": "oracle",
+  "note": "answers SHP-119/04-si.pdf from its golden label",
+  "model": "openai/gpt-oss-120b",
+  "schemaName": "extract_si",
+  "at": "2026-12-13T06:11:00.648Z"
+ },
+ "response": {
+  "docTypeCheck": "SI",
+  "fields": {
+   "exporter__name": {
+    "raw": "Ramesh Exports",
+    "tokens": [
+     "t16",
+     "t17"
+    ]
+   },
+   "consignee__name": {
+    "raw": "RHEINWERK SYSTEME GMBH",
+    "tokens": [
+     "t37",
+     "t38",
+     "t39"
+    ]
+   },
+   "consignee__address": {
+    "raw": "Speicherstadt 12, 20457 Hamburg, Germany",
+    "tokens": [
+     "t43",
+     "t44",
+     "t45",
+     "t46",
+     "t47"
+    ]
+   },
+   "notify__name": {
+    "raw": null,
+    "tokens": []
+   },
+   "ref__booking_no": {
+    "raw": "CF/MAA/2026/6120",
+    "tokens": [
+     "t20"
+    ]
+   },
+   "ref__invoice_no": {
+    "raw": "EXP/119",
+    "tokens": [
+     "t31"
+    ]
+   },
+   "totals__packages": {
+    "raw": "20",
+    "tokens": [
+     "t108"
+    ]
+   },
+   "totals__package_type": {
+    "raw": "Cartons",
+    "tokens": [
+     "t109"
+    ]
+   },
+   "totals__gross_kg": {
+    "raw": "280.000 KGS",
+    "tokens": [
+     "t110",
+     "t111"
+    ]
+   },
+   "totals__cbm": {
+    "raw": "1.800 CBM",
+    "tokens": [
+     "t112",
+     "t113"
+    ]
+   },
+   "ship__port_loading": {
+    "raw": "Chennai",
+    "tokens": [
+     "t60"
+    ]
+   },
+   "ship__port_discharge": {
+    "raw": "Hamburg",
+    "tokens": [
+     "t46"
+    ]
+   },
+   "ship__vessel": {
+    "raw": "MV Hanseatic Star",
+    "tokens": [
+     "t54",
+     "t55",
+     "t56"
+    ]
+   },
+   "ship__voyage": {
+    "raw": "012E",
+    "tokens": [
+     "t57",
+     "t58"
+    ]
+   },
+   "ship__etd": {
+    "raw": "06 Jan 2027",
+    "tokens": [
+     "t62",
+     "t63",
+     "t64"
+    ]
+   },
+   "ship__si_cutoff": {
+    "raw": "30 Dec 2026 12:00 IST",
+    "tokens": [
+     "t81",
+     "t82",
+     "t83",
+     "t84",
+     "t85"
+    ]
+   },
+   "ship__mode": {
+    "raw": "Sea freight",
+    "tokens": [
+     "t73",
+     "t74"
+    ]
+   },
+   "ship__load": {
+    "raw": "LCL (less than container load)",
+    "tokens": [
+     "t76",
+     "t77",
+     "t78",
+     "t79",
+     "t80"
+    ]
+   }
+  },
+  "lines": [
+   {
+    "description": {
+     "raw": "Industrial fanless mini PC, Intel N100, 8 GB",
+     "tokens": [
+      "t92",
+      "t93",
+      "t94",
+      "t95",
+      "t96",
+      "t97",
+      "t98",
+      "t99"
+     ]
+    },
+    "hs_code": {
+     "raw": "8471.41.10",
+     "tokens": [
+      "t100"
+     ]
+    }
+   }
+  ]
+ }
+}

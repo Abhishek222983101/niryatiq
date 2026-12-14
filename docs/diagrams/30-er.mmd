@@ -1,0 +1,27 @@
+erDiagram
+  orgs ||--o{ parties : has
+  orgs ||--o{ products : has
+  orgs ||--o{ shipments : has
+  shipments ||--o{ documents : files
+  documents ||--|| document_blobs : bytes
+  documents ||--o| doc_texts : parsed
+  documents ||--o{ observations : yields
+  shipments ||--o{ facts : "truth record"
+  facts ||--o{ fact_versions : history
+  shipments ||--o{ verdicts : matrix
+  shipments ||--o{ line_groups : aligns
+  shipments ||--o{ findings : raises
+  findings ||--o{ suggestions : proposes
+  shipments ||--o{ actions : needs
+  actions ||--o{ approvals : decided_by
+  actions ||--o| calls : via
+  calls ||--o{ call_events : captions
+  shipments ||--o{ messages : thread
+  shipments ||--o{ generated_documents : pack
+  shipments ||--o{ exchange_packages : handoff
+  shipments ||--o{ deadlines : radar
+  shipments ||--o{ audit_events : timeline
+  shipments ||--o{ chunks : indexed
+  orgs ||--o{ api_keys : issues
+  orgs ||--o{ webhook_endpoints : notifies
+  webhook_endpoints ||--o{ webhook_deliveries : attempts

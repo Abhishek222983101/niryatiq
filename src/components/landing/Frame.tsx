@@ -18,7 +18,7 @@ export function Frame({
   tone?: "plain" | "muted";
 }) {
   return (
-    <section id={id} className={cn("relative scroll-mt-20 border-t border-hairline", tone === "muted" && "bg-surface-2/40", className)}>
+    <section id={id} data-live suppressHydrationWarning data-testid={id ? `section-${id}` : undefined} className={cn("relative scroll-mt-20 border-t border-hairline", tone === "muted" && "bg-surface-2/40", className)}>
       <div className={cn("relative mx-auto w-full max-w-[1200px] border-x border-hairline px-5 py-20 md:px-10 md:py-28", inner)}>
         {grid && (
           <GridPattern

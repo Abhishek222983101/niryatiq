@@ -1,0 +1,168 @@
+{
+ "key": "daadeba53cc700a069dd677011fc7e105f5e0121eb7281bba85f03f00809ff56",
+ "meta": {
+  "source": "oracle",
+  "note": "answers CTRL-2/04-si.pdf from its golden label",
+  "model": "openai/gpt-oss-120b",
+  "schemaName": "extract_si",
+  "at": "2026-12-13T06:11:00.981Z"
+ },
+ "response": {
+  "docTypeCheck": "SI",
+  "fields": {
+   "exporter__name": {
+    "raw": "Ramesh Exports",
+    "tokens": [
+     "t16",
+     "t17"
+    ]
+   },
+   "consignee__name": {
+    "raw": "GULF SOUQ TRADING LLC",
+    "tokens": [
+     "t37",
+     "t38",
+     "t39",
+     "t40"
+    ]
+   },
+   "consignee__address": {
+    "raw": "Deira, Dubai, United Arab Emirates",
+    "tokens": [
+     "t45",
+     "t46",
+     "t47",
+     "t48",
+     "t49"
+    ]
+   },
+   "notify__name": {
+    "raw": null,
+    "tokens": []
+   },
+   "ref__booking_no": {
+    "raw": "CF/TUT/2026/4911",
+    "tokens": [
+     "t20"
+    ]
+   },
+   "ref__invoice_no": {
+    "raw": "EXP/102",
+    "tokens": [
+     "t31"
+    ]
+   },
+   "totals__packages": {
+    "raw": "100",
+    "tokens": [
+     "t110"
+    ]
+   },
+   "totals__package_type": {
+    "raw": "Cartons",
+    "tokens": [
+     "t111"
+    ]
+   },
+   "totals__gross_kg": {
+    "raw": "1,230.000 KGS",
+    "tokens": [
+     "t112",
+     "t113"
+    ]
+   },
+   "totals__cbm": {
+    "raw": "7.800 CBM",
+    "tokens": [
+     "t114",
+     "t115"
+    ]
+   },
+   "ship__port_loading": {
+    "raw": "Tuticorin",
+    "tokens": [
+     "t6"
+    ]
+   },
+   "ship__port_discharge": {
+    "raw": "Jebel Ali",
+    "tokens": [
+     "t68",
+     "t69"
+    ]
+   },
+   "ship__vessel": {
+    "raw": "MV Gulf Pearl",
+    "tokens": [
+     "t56",
+     "t57",
+     "t58"
+    ]
+   },
+   "ship__voyage": {
+    "raw": "208E",
+    "tokens": [
+     "t59",
+     "t60"
+    ]
+   },
+   "ship__etd": {
+    "raw": "10 Jan 2027",
+    "tokens": [
+     "t64",
+     "t65",
+     "t66"
+    ]
+   },
+   "ship__si_cutoff": {
+    "raw": "05 Jan 2027 10:00 IST",
+    "tokens": [
+     "t83",
+     "t84",
+     "t85",
+     "t86",
+     "t87"
+    ]
+   },
+   "ship__mode": {
+    "raw": "Sea freight",
+    "tokens": [
+     "t76",
+     "t77"
+    ]
+   },
+   "ship__load": {
+    "raw": "FCL (full container load)",
+    "tokens": [
+     "t79",
+     "t80",
+     "t81",
+     "t82"
+    ]
+   }
+  },
+  "lines": [
+   {
+    "description": {
+     "raw": "Men's cotton woven casual shirt, white, 120 GSM",
+     "tokens": [
+      "t94",
+      "t95",
+      "t96",
+      "t97",
+      "t98",
+      "t99",
+      "t100",
+      "t101"
+     ]
+    },
+    "hs_code": {
+     "raw": "6205.20.00",
+     "tokens": [
+      "t102"
+     ]
+    }
+   }
+  ]
+ }
+}

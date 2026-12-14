@@ -1,0 +1,13 @@
+stateDiagram-v2
+  [*] --> draft
+  draft --> intake: first document
+  intake --> checking: jobs pending
+  checking --> no_go: open blocker
+  checking --> go: no blocker
+  no_go --> checking: decision / new document
+  go --> pack_ready: pack generated
+  pack_ready --> handed_off: handoff approved
+  handed_off --> cha_back: CHK read
+  cha_back --> no_go: CHA-001 / SCH-001
+  cha_back --> cleared: checklist matches
+  cleared --> shipped --> realising --> closed

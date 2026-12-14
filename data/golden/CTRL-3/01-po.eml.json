@@ -1,0 +1,73 @@
+{
+ "file": "01-po.eml",
+ "shipment": "CTRL-3",
+ "docType": "PO",
+ "sha256": "3d8bb910d20bb48a52cfa2f46ca4f364b4a5694161ef4ec1aea2352f523d2c14",
+ "planted": [],
+ "facts": {
+  "buyer.address": {
+   "raw": "55 Water Street, New York NY 10041, United States",
+   "value": "55 Water Street, New York NY 10041, United States"
+  },
+  "buyer.country": {
+   "raw": "United States",
+   "value": "US"
+  },
+  "buyer.name": {
+   "raw": "Hudson Fasteners Inc",
+   "value": "Hudson Fasteners Inc"
+  },
+  "lines[0].description": {
+   "raw": "Stainless steel hex bolts M10x50, A2-70",
+   "value": "Stainless steel hex bolts M10x50, A2-70"
+  },
+  "lines[0].qty": {
+   "raw": "12,000",
+   "value": "12000"
+  },
+  "lines[0].style_no": {
+   "raw": "BOLT-M10X50-A2",
+   "value": "BOLT-M10X50-A2"
+  },
+  "lines[0].unit_price": {
+   "raw": "USD 0.14",
+   "value": "0.14"
+  },
+  "lines[0].uqc": {
+   "raw": "pcs",
+   "value": "PCS"
+  },
+  "ref.po_date": {
+   "raw": "05-Nov-26",
+   "value": "2026-11-05"
+  },
+  "ref.po_no": {
+   "raw": "HF-9902",
+   "value": "HF-9902"
+  },
+  "ship.port_discharge": {
+   "raw": "New York",
+   "value": "USNYC"
+  },
+  "ship.port_loading": {
+   "raw": "Chennai",
+   "value": "INMAA"
+  },
+  "terms.incoterm": {
+   "raw": "FCA Chennai Air",
+   "value": "FCA"
+  },
+  "terms.incoterm_place": {
+   "raw": "Chennai Air",
+   "value": "Chennai Air"
+  },
+  "terms.payment": {
+   "raw": "T/T in advance",
+   "value": "TT_ADVANCE"
+  },
+  "totals.currency": {
+   "raw": "USD",
+   "value": "USD"
+  }
+ }
+}

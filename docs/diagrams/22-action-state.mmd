@@ -1,0 +1,14 @@
+stateDiagram-v2
+  [*] --> pending
+  pending --> approved: app / email link / voice / api
+  pending --> rejected
+  pending --> expired: expires_at passed
+  approved --> executed
+  approved --> failed: executor error (retry from screen)
+  state pending {
+    [*] --> in_app
+    in_app --> email: +2 min (demo) no presence
+    email --> voice: +2 min, calls enabled, caps ok
+    voice --> stopped: answered / no answer
+    in_app --> stopped: owner active
+  }

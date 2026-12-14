@@ -1,0 +1,73 @@
+{
+ "file": "01-po.eml",
+ "shipment": "CTRL-2",
+ "docType": "PO",
+ "sha256": "f680631c0f1ca22062864b911e3a5eb4fd2755cfa723ce6b9cf8db5c36afc428",
+ "planted": [],
+ "facts": {
+  "buyer.address": {
+   "raw": "Deira, Dubai, United Arab Emirates",
+   "value": "Deira, Dubai, United Arab Emirates"
+  },
+  "buyer.country": {
+   "raw": "United Arab Emirates",
+   "value": "AE"
+  },
+  "buyer.name": {
+   "raw": "Gulf Souq Trading LLC",
+   "value": "Gulf Souq Trading LLC"
+  },
+  "lines[0].description": {
+   "raw": "Men's cotton woven casual shirt, white, 120 GSM",
+   "value": "Men's cotton woven casual shirt, white, 120 GSM"
+  },
+  "lines[0].qty": {
+   "raw": "3,000",
+   "value": "3000"
+  },
+  "lines[0].style_no": {
+   "raw": "SH-120-WHT",
+   "value": "SH-120-WHT"
+  },
+  "lines[0].unit_price": {
+   "raw": "USD 5.25",
+   "value": "5.25"
+  },
+  "lines[0].uqc": {
+   "raw": "pcs",
+   "value": "PCS"
+  },
+  "ref.po_date": {
+   "raw": "28-Oct-26",
+   "value": "2026-10-28"
+  },
+  "ref.po_no": {
+   "raw": "GST-2026-310",
+   "value": "GST-2026-310"
+  },
+  "ship.port_discharge": {
+   "raw": "Jebel Ali",
+   "value": "AEJEA"
+  },
+  "ship.port_loading": {
+   "raw": "Tuticorin",
+   "value": "INTUT"
+  },
+  "terms.incoterm": {
+   "raw": "CIF Jebel Ali",
+   "value": "CIF"
+  },
+  "terms.incoterm_place": {
+   "raw": "Jebel Ali",
+   "value": "Jebel Ali"
+  },
+  "terms.payment": {
+   "raw": "Letter of credit",
+   "value": "LC"
+  },
+  "totals.currency": {
+   "raw": "USD",
+   "value": "USD"
+  }
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "key": "07428b9b1dd4407835a05a3f40f2831c684d5fe78411372e2bbb8a531749368f",
+ "meta": {
+  "source": "oracle",
+  "note": "answers SHP-118/07-bkg.pdf from its golden label",
+  "model": "openai/gpt-oss-120b",
+  "schemaName": "extract_bkg",
+  "at": "2026-12-13T06:10:59.129Z"
+ },
+ "response": {
+  "docTypeCheck": "BKG",
+  "fields": {
+   "ref__booking_no": {
+    "raw": "CF/TUT/2026/5531",
+    "tokens": [
+     "t18"
+    ]
+   },
+   "ship__vessel": {
+    "raw": "MV Kaveri Star",
+    "tokens": [
+     "t34",
+     "t35",
+     "t36"
+    ]
+   },
+   "ship__voyage": {
+    "raw": "650W",
+    "tokens": [
+     "t37",
+     "t38"
+    ]
+   },
+   "ship__etd": {
+    "raw": "20 Dec 2026",
+    "tokens": [
+     "t53",
+     "t54",
+     "t55"
+    ]
+   },
+   "ship__si_cutoff": {
+    "raw": "13 Dec 2026 10:00 IST",
+    "tokens": [
+     "t58",
+     "t59",
+     "t60",
+     "t61",
+     "t62"
+    ]
+   },
+   "ship__mode": {
+    "raw": "SEA (ocean freight)",
+    "tokens": [
+     "t21",
+     "t22",
+     "t23"
+    ]
+   },
+   "ship__load": {
+    "raw": "FCL 1 x 40ft HC",
+    "tokens": [
+     "t24",
+     "t25",
+     "t26",
+     "t27",
+     "t28"
+    ]
+   },
+   "ship__port_loading": {
+    "raw": "V.O. Chidambaranar Port, Tuticorin",
+    "tokens": [
+     "t42",
+     "t43",
+     "t44",
+     "t45"
+    ]
+   },
+   "ship__port_discharge": {
+    "raw": "Port of Felixstowe",
+    "tokens": [
+     "t49",
+     "t50",
+     "t51"
+    ]
+   },
+   "totals__packages": {
+    "raw": "100",
+    "tokens": [
+     "t64"
+    ]
+   },
+   "totals__package_type": {
+    "raw": "Cartons",
+    "tokens": [
+     "t65"
+    ]
+   },
+   "totals__gross_kg": {
+    "raw": "1,840.000 KGS",
+    "tokens": [
+     "t67",
+     "t68"
+    ]
+   },
+   "totals__cbm": {
+    "raw": "9.600 CBM",
+    "tokens": [
+     "t69",
+     "t70"
+    ]
+   }
+  },
+  "lines": []
+ }
+}

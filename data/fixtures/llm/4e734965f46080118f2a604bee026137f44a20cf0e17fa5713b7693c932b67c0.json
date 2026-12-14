@@ -1,0 +1,199 @@
+{
+ "key": "4e734965f46080118f2a604bee026137f44a20cf0e17fa5713b7693c932b67c0",
+ "meta": {
+  "source": "oracle",
+  "note": "answers SHP-118/06-lc.pdf from its golden label",
+  "model": "openai/gpt-oss-120b",
+  "schemaName": "extract_lc",
+  "at": "2026-12-13T06:10:59.111Z"
+ },
+ "response": {
+  "docTypeCheck": "LC",
+  "fields": {
+   "ref__lc_no": {
+    "raw": "ALB/LC/26/0912",
+    "tokens": [
+     "t27"
+    ]
+   },
+   "ref__lc_expiry": {
+    "raw": "270115",
+    "tokens": [
+     "t29"
+    ]
+   },
+   "ref__lc_latest_shipment": {
+    "raw": "261231",
+    "tokens": [
+     "t67"
+    ]
+   },
+   "ref__lc_partial_allowed": {
+    "raw": "NOT ALLOWED",
+    "tokens": [
+     "t58",
+     "t59"
+    ]
+   },
+   "ref__lc_tolerance_pct": {
+    "raw": "0",
+    "tokens": [
+     "t10"
+    ]
+   },
+   "buyer__name": {
+    "raw": "THAMES STREET APPAREL LTD",
+    "tokens": [
+     "t30",
+     "t31",
+     "t32",
+     "t33"
+    ]
+   },
+   "buyer__address": {
+    "raw": "22 COMMERCIAL ROAD, LONDON E1 1LN, UNITED KINGDOM",
+    "tokens": [
+     "t34",
+     "t35",
+     "t36",
+     "t37",
+     "t38",
+     "t39",
+     "t40",
+     "t41"
+    ]
+   },
+   "exporter__name": {
+    "raw": "RAMESH EXPORTS",
+    "tokens": [
+     "t42",
+     "t43"
+    ]
+   },
+   "exporter__address": {
+    "raw": "14 KUMARAN ROAD, TIRUPPUR 641601, TAMIL NADU, INDIA",
+    "tokens": [
+     "t44",
+     "t45",
+     "t46",
+     "t47",
+     "t48",
+     "t49",
+     "t50",
+     "t51"
+    ]
+   },
+   "totals__amount": {
+    "raw": "USD17000,00",
+    "tokens": [
+     "t52"
+    ]
+   },
+   "totals__currency": {
+    "raw": "USD",
+    "tokens": [
+     "t91"
+    ]
+   },
+   "terms__incoterm": {
+    "raw": "FOB TUTICORIN",
+    "tokens": [
+     "t74",
+     "t75"
+    ]
+   },
+   "terms__incoterm_place": {
+    "raw": "TUTICORIN",
+    "tokens": [
+     "t62"
+    ]
+   },
+   "terms__payment": {
+    "raw": "DOCUMENTARY CREDIT AT SIGHT",
+    "tokens": [
+     "t163",
+     "t164",
+     "t165",
+     "t166"
+    ]
+   },
+   "ship__port_loading": {
+    "raw": "TUTICORIN, INDIA",
+    "tokens": [
+     "t62",
+     "t63"
+    ]
+   },
+   "ship__port_discharge": {
+    "raw": "FELIXSTOWE, UNITED KINGDOM",
+    "tokens": [
+     "t64",
+     "t65",
+     "t66"
+    ]
+   }
+  },
+  "lines": [
+   {
+    "description": {
+     "raw": "MEN'S 100% COTTON KNITTED CREW-NECK T-SHIRT, WHITE, 180 GSM",
+     "tokens": [
+      "t78",
+      "t79",
+      "t80",
+      "t81",
+      "t82",
+      "t83",
+      "t84",
+      "t85",
+      "t86"
+     ]
+    },
+    "qty": {
+     "raw": "3,000 PCS",
+     "tokens": [
+      "t88",
+      "t89"
+     ]
+    },
+    "unit_price": {
+     "raw": "USD 3.40",
+     "tokens": [
+      "t91",
+      "t92"
+     ]
+    }
+   },
+   {
+    "description": {
+     "raw": "MEN'S 100% COTTON KNITTED CREW-NECK T-SHIRT, NAVY, 180 GSM",
+     "tokens": [
+      "t97",
+      "t98",
+      "t99",
+      "t100",
+      "t101",
+      "t102",
+      "t103",
+      "t104",
+      "t105"
+     ]
+    },
+    "qty": {
+     "raw": "2,000 PCS",
+     "tokens": [
+      "t107",
+      "t108"
+     ]
+    },
+    "unit_price": {
+     "raw": "USD 3.40",
+     "tokens": [
+      "t91",
+      "t92"
+     ]
+    }
+   }
+  ]
+ }
+}

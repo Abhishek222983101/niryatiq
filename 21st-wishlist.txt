@@ -1,0 +1,16 @@
+45484 # Diff Viewer -> git-style conflict resolver (doc A vs doc B)
+45627 # Document Viewer -> source document with evidence box
+39009 # Alignment Matrix -> truth matrix (facts x documents)
+29318 # Agent Activity -> live desk (Mailroom/Reader/Examiner... events)
+48093 # Verification Steps -> Go/No-Go pre-handoff checklist
+49008 # Run check -> "Check shipment" run with per-rule results
+47826 # Upload Queue -> drop zone ingest with per-file status
+48048 # Support Inbox -> Mailroom inbox (emails + WhatsApp)
+6474 # iPhone Mockup -> mirrored phone during the approval call
+35029 # Scroll animated timeline -> landing: the 7 XportPRO stages
+44650 # Scroll Stacking Cards -> landing: the 12 documents stacking into one record
+34961 # Animated Beam Integration -> XportPRO <-> NiryatIQ <-> Logi-Sys Exchange diagram
+46359
+28340
+1567
+1268

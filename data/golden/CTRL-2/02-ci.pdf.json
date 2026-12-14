@@ -1,0 +1,141 @@
+{
+ "file": "02-ci.pdf",
+ "shipment": "CTRL-2",
+ "docType": "CI",
+ "sha256": "85ed6767cf22d91328b00f7b73b0562a7baaccbfddab15a10fd422c9f8db0d09",
+ "planted": [],
+ "facts": {
+  "buyer.address": {
+   "raw": "Deira, Dubai, United Arab Emirates",
+   "value": "Deira, Dubai, United Arab Emirates"
+  },
+  "buyer.country": {
+   "raw": "United Arab Emirates",
+   "value": "AE"
+  },
+  "buyer.name": {
+   "raw": "Gulf Souq Trading LLC",
+   "value": "Gulf Souq Trading LLC"
+  },
+  "comp.igst_mode": {
+   "raw": "Supply meant for export on payment of IGST",
+   "value": "IGST_PAID"
+  },
+  "comp.origin_country": {
+   "raw": "India",
+   "value": "IN"
+  },
+  "consignee.address": {
+   "raw": "Deira, Dubai, United Arab Emirates",
+   "value": "Deira, Dubai, United Arab Emirates"
+  },
+  "consignee.name": {
+   "raw": "Gulf Souq Trading LLC",
+   "value": "Gulf Souq Trading LLC"
+  },
+  "exporter.address": {
+   "raw": "14 Kumaran Road, Tiruppur 641601, Tamil Nadu, India",
+   "value": "14 Kumaran Road, Tiruppur 641601, Tamil Nadu, India"
+  },
+  "exporter.gstin": {
+   "raw": "33AABCR1234M1Z5",
+   "value": "33AABCR1234M1Z5"
+  },
+  "exporter.iec": {
+   "raw": "AABCR1234M",
+   "value": "AABCR1234M"
+  },
+  "exporter.name": {
+   "raw": "Ramesh Exports",
+   "value": "Ramesh Exports"
+  },
+  "lines[0].amount": {
+   "raw": "15,750.00",
+   "value": 1575000
+  },
+  "lines[0].description": {
+   "raw": "Men's cotton woven casual shirt, white, 120 GSM",
+   "value": "Men's cotton woven casual shirt, white, 120 GSM"
+  },
+  "lines[0].hs_code": {
+   "raw": "6205.20.00",
+   "value": "62052000"
+  },
+  "lines[0].qty": {
+   "raw": "3,000",
+   "value": "3000"
+  },
+  "lines[0].style_no": {
+   "raw": "SH-120-WHT",
+   "value": "SH-120-WHT"
+  },
+  "lines[0].unit_price": {
+   "raw": "5.25",
+   "value": "5.25"
+  },
+  "lines[0].uqc": {
+   "raw": "PCS",
+   "value": "PCS"
+  },
+  "ref.invoice_date": {
+   "raw": "20 Nov 2026",
+   "value": "2026-11-20"
+  },
+  "ref.invoice_no": {
+   "raw": "EXP/102",
+   "value": "EXP/102"
+  },
+  "ref.po_date": {
+   "raw": "28 Oct 2026",
+   "value": "2026-10-28"
+  },
+  "ref.po_no": {
+   "raw": "GST-2026-310",
+   "value": "GST-2026-310"
+  },
+  "ship.country_destination": {
+   "raw": "United Arab Emirates",
+   "value": "AE"
+  },
+  "ship.port_discharge": {
+   "raw": "Jebel Ali, United Arab Emirates",
+   "value": "AEJEA"
+  },
+  "ship.port_loading": {
+   "raw": "Tuticorin",
+   "value": "INTUT"
+  },
+  "terms.incoterm": {
+   "raw": "CIF Jebel Ali",
+   "value": "CIF"
+  },
+  "terms.incoterm_place": {
+   "raw": "Jebel Ali",
+   "value": "Jebel Ali"
+  },
+  "terms.payment": {
+   "raw": "By irrevocable Letter of Credit at sight",
+   "value": "LC"
+  },
+  "totals.amount": {
+   "raw": "15,750.00",
+   "value": 1575000
+  },
+  "totals.currency": {
+   "raw": "USD",
+   "value": "USD"
+  },
+  "totals.gross_kg": {
+   "raw": "1,230.000 KGS",
+   "value": "1230"
+  },
+  "totals.packages": {
+   "raw": "100 cartons",
+   "value": 100
+  },
+  "totals.qty": {
+   "raw": "3,000",
+   "value": "3000"
+  }
+ }
+}

@@ -1,0 +1,7 @@
+.venv/
+data/raw/
+data/processed/
+artifacts/
+wandb/
+__pycache__/
+*.pyc

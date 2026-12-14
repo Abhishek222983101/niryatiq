@@ -1,0 +1,53 @@
+{
+ "file": "05-awb.pdf",
+ "shipment": "CTRL-3",
+ "docType": "BKG",
+ "sha256": "f1b5c7d57b7808765aaad7b8a29c77e4d6c01348daac3a0bc33e8f66dc9317df",
+ "planted": [],
+ "facts": {
+  "ref.booking_no": {
+   "raw": "AWB-098-33102210",
+   "value": "AWB-098-33102210"
+  },
+  "ship.etd": {
+   "raw": "08 Jan 2027",
+   "value": "2027-01-08"
+  },
+  "ship.mode": {
+   "raw": "AIR (air freight)",
+   "value": "AIR"
+  },
+  "ship.port_discharge": {
+   "raw": "New York",
+   "value": "USNYC"
+  },
+  "ship.port_loading": {
+   "raw": "Chennai",
+   "value": "INMAA"
+  },
+  "ship.si_cutoff": {
+   "raw": "07 Jan 2027 14:00 IST",
+   "value": "2027-01-07T14:00:00+05:30"
+  },
+  "ship.voyage": {
+   "raw": "AI 144",
+   "value": "AI 144"
+  },
+  "totals.cbm": {
+   "raw": "1.900 CBM",
+   "value": "1.9"
+  },
+  "totals.gross_kg": {
+   "raw": "980.000 KGS",
+   "value": "980"
+  },
+  "totals.package_type": {
+   "raw": "Cartons",
+   "value": "Cartons"
+  },
+  "totals.packages": {
+   "raw": "12",
+   "value": 12
+  }
+ }
+}

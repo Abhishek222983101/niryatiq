@@ -1,0 +1,142 @@
+{
+ "key": "ab7c2897896737ad77efed771de5656824e7a62127784dd8be07433402e02c22",
+ "meta": {
+  "source": "oracle",
+  "note": "answers CTRL-2/01-po.eml from its golden label",
+  "model": "openai/gpt-oss-120b",
+  "schemaName": "extract_po",
+  "at": "2026-12-13T06:11:00.921Z"
+ },
+ "response": {
+  "docTypeCheck": "PO",
+  "fields": {
+   "buyer__name": {
+    "raw": "Gulf Souq Trading LLC",
+    "tokens": [
+     "t20",
+     "t21",
+     "t22",
+     "t23"
+    ]
+   },
+   "buyer__address": {
+    "raw": "Deira, Dubai, United Arab Emirates",
+    "tokens": [
+     "t24",
+     "t25",
+     "t26",
+     "t27",
+     "t28"
+    ]
+   },
+   "buyer__country": {
+    "raw": "United Arab Emirates",
+    "tokens": [
+     "t26",
+     "t27",
+     "t28"
+    ]
+   },
+   "ref__po_no": {
+    "raw": "GST-2026-310",
+    "tokens": [
+     "t15"
+    ]
+   },
+   "ref__po_date": {
+    "raw": "28-Oct-26",
+    "tokens": [
+     "t18"
+    ]
+   },
+   "totals__currency": {
+    "raw": "USD",
+    "tokens": [
+     "t48",
+     "t49"
+    ]
+   },
+   "terms__incoterm": {
+    "raw": "CIF Jebel Ali",
+    "tokens": [
+     "t53",
+     "t54",
+     "t55"
+    ]
+   },
+   "terms__incoterm_place": {
+    "raw": "Jebel Ali",
+    "tokens": [
+     "t54",
+     "t55"
+    ]
+   },
+   "terms__payment": {
+    "raw": "Letter of credit",
+    "tokens": [
+     "t57",
+     "t58",
+     "t59"
+    ]
+   },
+   "ship__port_loading": {
+    "raw": "Tuticorin",
+    "tokens": [
+     "t63"
+    ]
+   },
+   "ship__port_discharge": {
+    "raw": "Jebel Ali",
+    "tokens": [
+     "t54",
+     "t55"
+    ]
+   }
+  },
+  "lines": [
+   {
+    "style_no": {
+     "raw": "SH-120-WHT",
+     "tokens": [
+      "t35"
+     ]
+    },
+    "description": {
+     "raw": "Men's cotton woven casual shirt, white, 120 GSM",
+     "tokens": [
+      "t36",
+      "t37",
+      "t38",
+      "t39",
+      "t40",
+      "t41",
+      "t42",
+      "t43",
+      "t44"
+     ]
+    },
+    "qty": {
+     "raw": "3,000",
+     "tokens": [
+      "t45",
+      "t46"
+     ]
+    },
+    "uqc": {
+     "raw": "pcs",
+     "tokens": [
+      "t47"
+     ]
+    },
+    "unit_price": {
+     "raw": "USD 5.25",
+     "tokens": [
+      "t48",
+      "t49",
+      "t50"
+     ]
+    }
+   }
+  ]
+ }
+}

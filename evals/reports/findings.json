@@ -1,0 +1,186 @@
+{
+  "status": "final",
+  "mode": "offline",
+  "note": "Computed from the shipped fixtures through the real Reader in fixture mode. Reader answers are oracle answers (not model accuracy); the Examiner itself is deterministic, so these numbers are real.",
+  "generatedAt": "2026-12-13T00:28:50.011Z",
+  "gitSha": "ref: refs/heads/main",
+  "command": "pnpm eval:findings",
+  "ruleIds": [
+    "QTY-001",
+    "QTY-002",
+    "QTY-003",
+    "QTY-004",
+    "WGT-001",
+    "WGT-002",
+    "WGT-003",
+    "PRC-001",
+    "PRC-002",
+    "PRC-003",
+    "HSC-001",
+    "HSC-002",
+    "PTY-001",
+    "PTY-002",
+    "PTY-003",
+    "SHP-001",
+    "SHP-002",
+    "SHP-003",
+    "DOC-001",
+    "DOC-002",
+    "DOC-003",
+    "SUP-001"
+  ],
+  "planted": {
+    "total": 7,
+    "caught": 7,
+    "recall": 1,
+    "examiner": {
+      "hit": 7,
+      "of": 7
+    },
+    "otherProducers": 3,
+    "rows": [
+      {
+        "ref": "SHP-118",
+        "id": "A1",
+        "rule": "QTY-001",
+        "hit": true,
+        "by": "examiner"
+      },
+      {
+        "ref": "SHP-118",
+        "id": "A2",
+        "rule": "WGT-002",
+        "hit": true,
+        "by": "examiner"
+      },
+      {
+        "ref": "SHP-118",
+        "id": "A3",
+        "rule": "HSC-001",
+        "hit": true,
+        "by": "examiner"
+      },
+      {
+        "ref": "SHP-118",
+        "id": "A4",
+        "rule": "PRC-001",
+        "hit": true,
+        "by": "examiner"
+      },
+      {
+        "ref": "SHP-118",
+        "id": "A5",
+        "rule": "DOC-002",
+        "hit": true,
+        "by": "examiner"
+      },
+      {
+        "ref": "SHP-118",
+        "id": "A6",
+        "rule": "CHA-001",
+        "hit": true,
+        "by": "other producer (T3)"
+      },
+      {
+        "ref": "SHP-118",
+        "id": "A7",
+        "rule": "SCH-001",
+        "hit": true,
+        "by": "other producer (T3)"
+      },
+      {
+        "ref": "SHP-119",
+        "id": "B1",
+        "rule": "DOC-003",
+        "hit": true,
+        "by": "examiner"
+      },
+      {
+        "ref": "SHP-119",
+        "id": "B2",
+        "rule": "SCH-003",
+        "hit": true,
+        "by": "other producer (T3)"
+      },
+      {
+        "ref": "SHP-120",
+        "id": "C1",
+        "rule": "WGT-001",
+        "hit": true,
+        "by": "examiner"
+      }
+    ]
+  },
+  "controls": {
+    "shipments": 3,
+    "warnings": 0,
+    "falsePositives": 0,
+    "blockers": 0,
+    "maxWarningsPerControl": 0,
+    "perControl": [
+      {
+        "ref": "CTRL-1",
+        "blockers": 0,
+        "warnings": 0,
+        "findings": []
+      },
+      {
+        "ref": "CTRL-2",
+        "blockers": 0,
+        "warnings": 0,
+        "findings": []
+      },
+      {
+        "ref": "CTRL-3",
+        "blockers": 0,
+        "warnings": 0,
+        "findings": []
+      }
+    ]
+  },
+  "byRule": [
+    {
+      "ruleId": "QTY-001",
+      "planted": 1,
+      "caught": 1,
+      "falsePositives": 0
+    },
+    {
+      "ruleId": "WGT-002",
+      "planted": 1,
+      "caught": 1,
+      "falsePositives": 0
+    },
+    {
+      "ruleId": "HSC-001",
+      "planted": 1,
+      "caught": 1,
+      "falsePositives": 0
+    },
+    {
+      "ruleId": "PRC-001",
+      "planted": 1,
+      "caught": 1,
+      "falsePositives": 0
+    },
+    {
+      "ruleId": "DOC-002",
+      "planted": 1,
+      "caught": 1,
+      "falsePositives": 0
+    },
+    {
+      "ruleId": "DOC-003",
+      "planted": 1,
+      "caught": 1,
+      "falsePositives": 0
+    },
+    {
+      "ruleId": "WGT-001",
+      "planted": 1,
+      "caught": 1,
+      "falsePositives": 0
+    }
+  ],
+  "heroBlockers": 5
+}

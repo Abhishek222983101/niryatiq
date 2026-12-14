@@ -1,0 +1,22 @@
+{
+  "status": "final",
+  "pass": true,
+  "budgetMs": 500,
+  "n": 30,
+  "runs": [
+    {
+      "mode": "fixture",
+      "n": 30,
+      "p50Ms": 19,
+      "p95Ms": 24
+    }
+  ],
+  "engine": "pglite (in-memory)",
+  "scope": "examiner re-check, SHP-118 canned state, no network",
+  "p50": 19,
+  "p95": 24,
+  "max": 92,
+  "generatedAt": "2026-12-13T00:28:53.156Z",
+  "gitSha": "ref: refs/heads/main",
+  "command": "pnpm eval:latency"
+}

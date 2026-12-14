@@ -1,0 +1,265 @@
+{
+ "key": "2dffae301c60f6812c44caf32b01e907a297e35cf4ff70d53fb7458ba56b89c1",
+ "meta": {
+  "source": "oracle",
+  "note": "answers SHP-119/02-ci.pdf from its golden label",
+  "model": "openai/gpt-oss-120b",
+  "schemaName": "extract_ci",
+  "at": "2026-12-13T06:11:00.578Z"
+ },
+ "response": {
+  "docTypeCheck": "CI",
+  "fields": {
+   "exporter__name": {
+    "raw": "Ramesh Exports",
+    "tokens": [
+     "t6",
+     "t7"
+    ]
+   },
+   "exporter__address": {
+    "raw": "14 Kumaran Road, Tiruppur 641601, Tamil Nadu, India",
+    "tokens": [
+     "t11",
+     "t12",
+     "t13",
+     "t14",
+     "t15",
+     "t16",
+     "t17",
+     "t18"
+    ]
+   },
+   "exporter__iec": {
+    "raw": "AABCR1234M",
+    "tokens": [
+     "t24"
+    ]
+   },
+   "exporter__gstin": {
+    "raw": "33AABCR1234M1Z5",
+    "tokens": [
+     "t26"
+    ]
+   },
+   "buyer__name": {
+    "raw": "Rheinwerk Systeme GmbH",
+    "tokens": [
+     "t40",
+     "t41",
+     "t42"
+    ]
+   },
+   "buyer__address": {
+    "raw": "Speicherstadt 12, 20457 Hamburg, Germany",
+    "tokens": [
+     "t46",
+     "t47",
+     "t48",
+     "t49",
+     "t50"
+    ]
+   },
+   "buyer__country": {
+    "raw": "Germany",
+    "tokens": [
+     "t50"
+    ]
+   },
+   "consignee__name": {
+    "raw": "Rheinwerk Systeme GmbH",
+    "tokens": [
+     "t40",
+     "t41",
+     "t42"
+    ]
+   },
+   "consignee__address": {
+    "raw": "Speicherstadt 12, 20457 Hamburg, Germany",
+    "tokens": [
+     "t46",
+     "t47",
+     "t48",
+     "t49",
+     "t50"
+    ]
+   },
+   "notify__name": {
+    "raw": null,
+    "tokens": []
+   },
+   "ref__invoice_no": {
+    "raw": "EXP/119",
+    "tokens": [
+     "t10"
+    ]
+   },
+   "ref__invoice_date": {
+    "raw": "22 Dec 2026",
+    "tokens": [
+     "t20",
+     "t21",
+     "t22"
+    ]
+   },
+   "ref__po_no": {
+    "raw": "RS-PO-4410",
+    "tokens": [
+     "t29"
+    ]
+   },
+   "ref__po_date": {
+    "raw": "01 Dec 2026",
+    "tokens": [
+     "t31",
+     "t32",
+     "t33"
+    ]
+   },
+   "ref__lc_no": {
+    "raw": null,
+    "tokens": []
+   },
+   "totals__qty": {
+    "raw": "200",
+    "tokens": [
+     "t111"
+    ]
+   },
+   "totals__amount": {
+    "raw": "62,000.00",
+    "tokens": [
+     "t114"
+    ]
+   },
+   "totals__currency": {
+    "raw": "USD",
+    "tokens": [
+     "t85"
+    ]
+   },
+   "totals__packages": {
+    "raw": "20 cartons",
+    "tokens": [
+     "t123",
+     "t124"
+    ]
+   },
+   "totals__gross_kg": {
+    "raw": "280.000 KGS",
+    "tokens": [
+     "t131",
+     "t132"
+    ]
+   },
+   "terms__incoterm": {
+    "raw": "CIF Hamburg",
+    "tokens": [
+     "t66",
+     "t67"
+    ]
+   },
+   "terms__incoterm_place": {
+    "raw": "Hamburg",
+    "tokens": [
+     "t49"
+    ]
+   },
+   "terms__payment": {
+    "raw": "100% T/T in advance",
+    "tokens": [
+     "t74",
+     "t75",
+     "t76",
+     "t77"
+    ]
+   },
+   "ship__port_loading": {
+    "raw": "Chennai",
+    "tokens": [
+     "t63"
+    ]
+   },
+   "ship__port_discharge": {
+    "raw": "Hamburg, Germany",
+    "tokens": [
+     "t49",
+     "t50"
+    ]
+   },
+   "ship__country_destination": {
+    "raw": "Germany",
+    "tokens": [
+     "t50"
+    ]
+   },
+   "comp__origin_country": {
+    "raw": "India",
+    "tokens": [
+     "t18"
+    ]
+   },
+   "comp__igst_mode": {
+    "raw": null,
+    "tokens": []
+   },
+   "comp__lut_ref": {
+    "raw": null,
+    "tokens": []
+   }
+  },
+  "lines": [
+   {
+    "style_no": {
+     "raw": "MPC-N100-8G",
+     "tokens": [
+      "t101"
+     ]
+    },
+    "description": {
+     "raw": "Industrial fanless mini PC, Intel N100, 8 GB",
+     "tokens": [
+      "t102",
+      "t103",
+      "t104",
+      "t105",
+      "t106",
+      "t107",
+      "t108",
+      "t109"
+     ]
+    },
+    "hs_code": {
+     "raw": "8471.41.10",
+     "tokens": [
+      "t110"
+     ]
+    },
+    "qty": {
+     "raw": "200",
+     "tokens": [
+      "t111"
+     ]
+    },
+    "uqc": {
+     "raw": "NOS",
+     "tokens": [
+      "t112"
+     ]
+    },
+    "unit_price": {
+     "raw": "310.00",
+     "tokens": [
+      "t113"
+     ]
+    },
+    "amount": {
+     "raw": "62,000.00",
+     "tokens": [
+      "t114"
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,68 @@
+{
+  "generatedAt": "2026-12-12T18:52:37Z",
+  "amcross": {
+    "status": "ok",
+    "bytes_read": 988715094,
+    "records_seen": 222685,
+    "kept": 25407,
+    "seconds": 19
+  },
+  "files": {
+    "amcross/ny_filtered.jsonl": {
+      "sha256": "0766158899293053ee516371d07c67a4ff476fe79deb6047d2b20410d6a7260e",
+      "bytes": 4558893,
+      "rows": 25407,
+      "licence": "ruling text is US Government work (17 USC 105); service licence 'Protoware'",
+      "url": "https://amcross.us/api/v1/bulk/rulings.jsonl",
+      "use": "optional; subject + tariff no. only, body not stored"
+    },
+    "atlas/test.jsonl": {
+      "sha256": "58e2d0716bc12a39fe9827e809dda974fb8ac3a5473a9f374b645774e28c5c18",
+      "bytes": 257477,
+      "rows": 200
+    },
+    "atlas/train.jsonl": {
+      "sha256": "0d2af9dca04c3d49c6ee3646b5daa47ff6639dd2d0b1e441f5b4a1bd75de4877",
+      "bytes": 23745218,
+      "rows": 18254,
+      "licence": "Apache-2.0",
+      "attribution": "Flexify.AI (ATLAS)",
+      "url": "https://huggingface.co/datasets/Dayanand314Krishna/cross_rulings_hts_dataset_for_tariffs"
+    },
+    "atlas/validation.jsonl": {
+      "sha256": "36900c8bbd1758b4404ba3f6c7f233314e9ac2bf5895794e0cc815d0ae2ab5d1",
+      "bytes": 260489,
+      "rows": 200
+    },
+    "hscodecomp/test_data.jsonl": {
+      "sha256": "8f5cf65150c04df10bbcd44985031bd2267a5658578f374102c95244706a9f3c",
+      "bytes": 1840855,
+      "rows": 632,
+      "licence": "Apache-2.0",
+      "url": "https://huggingface.co/datasets/chenjianhui0428/HSCodeComp",
+      "use": "out-of-distribution test only"
+    },
+    "india/itchs_2022_all.csv": {
+      "sha256": "06c3a616f851319608aec7d462935ef232dcc432ea5c3e1965b6a8c5c9e5819a",
+      "bytes": 3336417,
+      "rows": 15943,
+      "licence": "CC BY 4.0",
+      "url": "https://github.com/yashodhank/india-import-compliance-data",
+      "attribution": "yashodhank/india-import-compliance-data (ITC-HS 2022)"
+    },
+    "kaggle/cbp_cross_rulings_2020_2025.csv": {
+      "sha256": "7f7568fad8d9cd2f8d34d9172849d35e0f11a27b0be24870891f47ebc82162de",
+      "bytes": 61439695,
+      "rows": 36186,
+      "licence": "CC0-1.0",
+      "url": "https://www.kaggle.com/datasets/abdurrahmanhakanacar/us-customs-rulings-and-hts-codes-2020-2025"
+    },
+    "nomen/harmonized-system.csv": {
+      "sha256": "e77ee9e1cfd15a42d1fadeb2c0618d10f6b9ed9aec0e5d66826dc7ef9d3126a5",
+      "bytes": 850576,
+      "rows": 6940,
+      "licence": "PDDL",
+      "url": "https://github.com/datasets/harmonized-system"
+    }
+  }
+}

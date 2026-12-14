@@ -1,0 +1,137 @@
+{
+ "file": "03-pl.xlsx",
+ "shipment": "CTRL-2",
+ "docType": "PL",
+ "sha256": "9407917ba96137759d7d474a53d18a3f214e18477f205c29a1b0128b7c18ccec",
+ "planted": [],
+ "facts": {
+  "buyer.name": {
+   "raw": "Gulf Souq Trading LLC",
+   "value": "Gulf Souq Trading LLC",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "B4"
+   }
+  },
+  "exporter.name": {
+   "raw": "Ramesh Exports",
+   "value": "Ramesh Exports",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "B3"
+   }
+  },
+  "lines[0].description": {
+   "raw": "Men's cotton woven casual shirt, white, 120 GSM",
+   "value": "Men's cotton woven casual shirt, white, 120 GSM",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "C11"
+   }
+  },
+  "lines[0].hs_code": {
+   "raw": "6205.20.00",
+   "value": "62052000",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "D11"
+   }
+  },
+  "lines[0].qty": {
+   "raw": "3,000 PCS",
+   "value": "3000",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "F11"
+   }
+  },
+  "lines[0].style_no": {
+   "raw": "SH-120-WHT",
+   "value": "SH-120-WHT",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "B11"
+   }
+  },
+  "lines[0].uqc": {
+   "raw": "PCS",
+   "value": "PCS",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "F11"
+   }
+  },
+  "ref.invoice_date": {
+   "raw": "20/11/2026",
+   "value": "2026-11-20",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "F4"
+   }
+  },
+  "ref.invoice_no": {
+   "raw": "EXP/102",
+   "value": "EXP/102",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "F3"
+   }
+  },
+  "totals.cbm": {
+   "raw": "7.800",
+   "value": "7.8",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "C19"
+   }
+  },
+  "totals.gross_kg": {
+   "raw": "1,230.000",
+   "value": "1230",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "H14"
+   }
+  },
+  "totals.net_kg": {
+   "raw": "990.000",
+   "value": "990",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "G14"
+   }
+  },
+  "totals.package_type": {
+   "raw": "Cartons",
+   "value": "Cartons",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "C17"
+   }
+  },
+  "totals.packages": {
+   "raw": "100 cartons",
+   "value": 100,
+   "where": {
+    "sheet": "Packing List",
+    "ref": "C16"
+   }
+  },
+  "totals.pcs_per_package": {
+   "raw": "30",
+   "value": "30",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "C18"
+   }
+  },
+  "totals.qty": {
+   "raw": "3,000",
+   "value": "3000",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "F14"
+   }
+  }
+ }
+}

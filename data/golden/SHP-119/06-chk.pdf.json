@@ -1,0 +1,102 @@
+{
+ "file": "06-chk.pdf",
+ "shipment": "SHP-119",
+ "docType": "CHK",
+ "sha256": "e62f68fe6d7c17f4485b0672e340a07c03d09b84cfed6bd4aea135637b7c4f88",
+ "planted": [
+  "B3",
+  "B4"
+ ],
+ "facts": {
+  "comp.schemes": {
+   "raw": "Drawback (DBK)",
+   "value": [
+    "DRAWBACK (DBK)"
+   ]
+  },
+  "exporter.ad_code": {
+   "raw": "05100041234567",
+   "value": "05100041234567"
+  },
+  "exporter.gstin": {
+   "raw": "33AABCR1234M1Z5",
+   "value": "33AABCR1234M1Z5"
+  },
+  "exporter.iec": {
+   "raw": "AABCR1234M",
+   "value": "AABCR1234M"
+  },
+  "exporter.name": {
+   "raw": "Ramesh Exports",
+   "value": "Ramesh Exports"
+  },
+  "lines[0].amount": {
+   "raw": "62,000.00",
+   "value": 6200000
+  },
+  "lines[0].description": {
+   "raw": "Industrial fanless mini PC, Intel N100, 8 GB",
+   "value": "Industrial fanless mini PC, Intel N100, 8 GB"
+  },
+  "lines[0].hs_code": {
+   "raw": "84714110",
+   "value": "84714110"
+  },
+  "lines[0].qty": {
+   "raw": "200",
+   "value": "200"
+  },
+  "lines[0].unit_price": {
+   "raw": "310.00",
+   "value": "310"
+  },
+  "lines[0].uqc": {
+   "raw": "KGS",
+   "value": "KGS"
+  },
+  "ref.invoice_date": {
+   "raw": "22/12/2026",
+   "value": "2026-12-22"
+  },
+  "ref.invoice_no": {
+   "raw": "EXP/119",
+   "value": "EXP/119"
+  },
+  "ship.country_destination": {
+   "raw": "Germany",
+   "value": "DE"
+  },
+  "ship.port_discharge": {
+   "raw": "DEHAM - Hamburg",
+   "value": "DEHAM"
+  },
+  "ship.port_loading": {
+   "raw": "INMAA - Chennai",
+   "value": "INMAA"
+  },
+  "totals.cbm": {
+   "raw": "1.800 CBM",
+   "value": "1.8"
+  },
+  "totals.currency": {
+   "raw": "USD",
+   "value": "USD"
+  },
+  "totals.gross_kg": {
+   "raw": "280.000 KGS",
+   "value": "280"
+  },
+  "totals.net_kg": {
+   "raw": "240.000 KGS",
+   "value": "240"
+  },
+  "totals.package_type": {
+   "raw": "Cartons",
+   "value": "Cartons"
+  },
+  "totals.packages": {
+   "raw": "20",
+   "value": 20
+  }
+ }
+}

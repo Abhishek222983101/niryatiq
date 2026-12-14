@@ -3,10 +3,10 @@
 # Claude Code specifics
 
 ## Token budget rules (company account — be frugal)
-- **Models:** build with Sonnet (`/model sonnet`). Opus only for: engine design review (BUILD-PLAN P2.6), final code review, hard debugging after two failed Sonnet attempts. Searches → `Explore` subagent (it returns conclusions, not file dumps).
+- **Models:** build with Sonnet (`claude --model sonnet`, effort medium; high for P3/P4). Opus only for: P3.2 contract review, P4 design + diff review, P12 final review, and hard debugging after two failed Sonnet attempts. Opus → Sonnet handoff = `phase-brief` skill writes `docs/04-DELIVERY/briefs/P<n>.md`, then a fresh Sonnet session pastes `docs/04-DELIVERY/BUILD-PROMPT.md`. Searches → `scout` agent; screenshots → `shooter`; sub-phase review → `reviewer`.
 - **Find, then read slices.** New session on code: `graft map` (token-budgeted orientation). Then `graft ask "<q>"`, `graft skeleton <file>`, `graft callers <symbol>`, `rg -n` → then Read with offset/limit. Never Read a whole file over ~300 lines without reason. Run `graft build .` after each phase.
 - **Don't re-read** a file you just wrote or edited. Don't cat big JSON in `data/`; use `jq` for the slice you need.
-- **Library docs:** Context7 MCP first. Web search (Exa skill) only in P1, max 8 queries.
+- **Library docs:** Context7 MCP first, IDs pinned in `.claude/rules/context7.md` (skip resolve). Exa only for domain-source checks, max 8 queries per phase.
 - **One phase per session.** At phase end: tick BUILD-PLAN, update CURRENT-STATE + SESSION-LOG + state.json, then `/compact`.
 - **Batch independent tool calls** in one message. Prefer one `Bash` with `&&` over many small calls.
 - **Test output:** run `pnpm vitest run --reporter=dot` (short); show full output only for failures.
@@ -15,6 +15,7 @@
 - Impeccable runs on demand (`npx impeccable detect <url>`), not as an every-edit hook.
 
 ## Skills in `.claude/skills/` (use when the task matches)
+Build: `phase-brief` (write a phase contract for Sonnet).
 Notebook: `start-here`, `context-interview`, `deep-dive`, `doc-sync`, `arch-keeper`, `handoff`, `status`.
 Design: `frontend-design` (direction first), `charles-design-laws`, `charles-unslop` (audit tells), `charles-ux-animation` (motion + UX laws), `charles-polish`, `impeccable`, `hallmark` (second opinion only), `diagram-design` (architecture diagrams for docs/deck).
 User-level: `claude-api` (load before writing `src/lib/llm/*`), `exa` (research), `dataviz` (any chart).

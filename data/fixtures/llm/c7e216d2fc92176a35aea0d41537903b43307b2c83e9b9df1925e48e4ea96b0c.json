@@ -1,0 +1,115 @@
+{
+ "key": "c7e216d2fc92176a35aea0d41537903b43307b2c83e9b9df1925e48e4ea96b0c",
+ "meta": {
+  "source": "oracle",
+  "note": "answers SHP-120/03-pl.xlsx from its golden label",
+  "model": "openai/gpt-oss-120b",
+  "schemaName": "extract_pl",
+  "at": "2026-12-13T06:11:00.792Z"
+ },
+ "response": {
+  "docTypeCheck": "PL",
+  "fields": {
+   "exporter__name": {
+    "raw": "Ramesh Exports",
+    "tokens": [
+     "c:Packing List!B3"
+    ]
+   },
+   "buyer__name": {
+    "raw": "Hanami Trading KK",
+    "tokens": [
+     "c:Packing List!B4"
+    ]
+   },
+   "ref__invoice_no": {
+    "raw": "EXP/120",
+    "tokens": [
+     "c:Packing List!F3"
+    ]
+   },
+   "ref__invoice_date": {
+    "raw": "18/12/2026",
+    "tokens": [
+     "c:Packing List!F4"
+    ]
+   },
+   "totals__qty": {
+    "raw": "24,000",
+    "tokens": [
+     "c:Packing List!F14"
+    ]
+   },
+   "totals__packages": {
+    "raw": "24 cartons",
+    "tokens": [
+     "c:Packing List!C16"
+    ]
+   },
+   "totals__package_type": {
+    "raw": "Cartons",
+    "tokens": [
+     "c:Packing List!C17"
+    ]
+   },
+   "totals__pcs_per_package": {
+    "raw": "1000",
+    "tokens": [
+     "c:Packing List!E11"
+    ]
+   },
+   "totals__gross_kg": {
+    "raw": "1,200.000",
+    "tokens": [
+     "c:Packing List!H11"
+    ]
+   },
+   "totals__net_kg": {
+    "raw": "1,210.000",
+    "tokens": [
+     "c:Packing List!G11"
+    ]
+   },
+   "totals__cbm": {
+    "raw": "2.400",
+    "tokens": [
+     "c:Packing List!C19"
+    ]
+   }
+  },
+  "lines": [
+   {
+    "style_no": {
+     "raw": "BOLT-M8X40-A2",
+     "tokens": [
+      "c:Packing List!B11"
+     ]
+    },
+    "description": {
+     "raw": "Stainless steel hex bolts M8x40, A2-70",
+     "tokens": [
+      "c:Packing List!C11"
+     ]
+    },
+    "hs_code": {
+     "raw": "7318.15.00",
+     "tokens": [
+      "c:Packing List!D11"
+     ]
+    },
+    "qty": {
+     "raw": "24,000 PCS",
+     "tokens": [
+      "c:Packing List!F11"
+     ]
+    },
+    "uqc": {
+     "raw": "PCS",
+     "tokens": [
+      "c:Packing List!E10"
+     ]
+    }
+   }
+  ]
+ }
+}

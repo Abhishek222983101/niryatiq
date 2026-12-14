@@ -1,0 +1,180 @@
+{
+ "file": "02-ci.pdf",
+ "shipment": "SHP-118",
+ "docType": "CI",
+ "sha256": "466e6a6b9632327de6f4259a3149c45b2581044be7bf1ad84cb5fd31aa00c2f4",
+ "planted": [
+  "A2",
+  "A4"
+ ],
+ "facts": {
+  "buyer.address": {
+   "raw": "22 Commercial Road, London E1 1LN, United Kingdom",
+   "value": "22 Commercial Road, London E1 1LN, United Kingdom"
+  },
+  "buyer.country": {
+   "raw": "United Kingdom",
+   "value": "GB"
+  },
+  "buyer.name": {
+   "raw": "Thames Street Apparel Ltd",
+   "value": "Thames Street Apparel Ltd"
+  },
+  "comp.igst_mode": {
+   "raw": "Supply meant for export on payment of IGST",
+   "value": "IGST_PAID"
+  },
+  "comp.origin_country": {
+   "raw": "India",
+   "value": "IN"
+  },
+  "consignee.address": {
+   "raw": "22 Commercial Road, London E1 1LN, United Kingdom",
+   "value": "22 Commercial Road, London E1 1LN, United Kingdom"
+  },
+  "consignee.name": {
+   "raw": "Thames Street Apparel Ltd",
+   "value": "Thames Street Apparel Ltd"
+  },
+  "exporter.address": {
+   "raw": "14 Kumaran Road, Tiruppur 641601, Tamil Nadu, India",
+   "value": "14 Kumaran Road, Tiruppur 641601, Tamil Nadu, India"
+  },
+  "exporter.gstin": {
+   "raw": "33AABCR1234M1Z5",
+   "value": "33AABCR1234M1Z5"
+  },
+  "exporter.iec": {
+   "raw": "AABCR1234M",
+   "value": "AABCR1234M"
+  },
+  "exporter.name": {
+   "raw": "Ramesh Exports",
+   "value": "Ramesh Exports"
+  },
+  "lines[0].amount": {
+   "raw": "10,200.00",
+   "value": 1020000
+  },
+  "lines[0].description": {
+   "raw": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+   "value": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM"
+  },
+  "lines[0].hs_code": {
+   "raw": "6109.10.00",
+   "value": "61091000"
+  },
+  "lines[0].qty": {
+   "raw": "3,000",
+   "value": "3000"
+  },
+  "lines[0].style_no": {
+   "raw": "TS-180-WHT",
+   "value": "TS-180-WHT"
+  },
+  "lines[0].unit_price": {
+   "raw": "3.40",
+   "value": "3.4"
+  },
+  "lines[0].uqc": {
+   "raw": "PCS",
+   "value": "PCS"
+  },
+  "lines[1].amount": {
+   "raw": "6,400.00",
+   "value": 640000
+  },
+  "lines[1].description": {
+   "raw": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM",
+   "value": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM"
+  },
+  "lines[1].hs_code": {
+   "raw": "6109.10.00",
+   "value": "61091000"
+  },
+  "lines[1].qty": {
+   "raw": "2,000",
+   "value": "2000"
+  },
+  "lines[1].style_no": {
+   "raw": "TS-180-NVY",
+   "value": "TS-180-NVY"
+  },
+  "lines[1].unit_price": {
+   "raw": "3.20",
+   "value": "3.2"
+  },
+  "lines[1].uqc": {
+   "raw": "PCS",
+   "value": "PCS"
+  },
+  "notify.name": {
+   "raw": "Thames Logistics UK Ltd",
+   "value": "Thames Logistics UK Ltd"
+  },
+  "ref.invoice_date": {
+   "raw": "10 Dec 2026",
+   "value": "2026-12-10"
+  },
+  "ref.invoice_no": {
+   "raw": "EXP/118",
+   "value": "EXP/118"
+  },
+  "ref.lc_no": {
+   "raw": "ALB/LC/26/0912",
+   "value": "ALB/LC/26/0912"
+  },
+  "ref.po_date": {
+   "raw": "18 Nov 2026",
+   "value": "2026-11-18"
+  },
+  "ref.po_no": {
+   "raw": "TSA-PO-7781",
+   "value": "TSA-PO-7781"
+  },
+  "ship.country_destination": {
+   "raw": "United Kingdom",
+   "value": "GB"
+  },
+  "ship.port_discharge": {
+   "raw": "Felixstowe, United Kingdom",
+   "value": "GBFXT"
+  },
+  "ship.port_loading": {
+   "raw": "Tuticorin",
+   "value": "INTUT"
+  },
+  "terms.incoterm": {
+   "raw": "FOB Tuticorin",
+   "value": "FOB"
+  },
+  "terms.incoterm_place": {
+   "raw": "Tuticorin",
+   "value": "Tuticorin"
+  },
+  "terms.payment": {
+   "raw": "By irrevocable Letter of Credit at sight",
+   "value": "LC"
+  },
+  "totals.amount": {
+   "raw": "16,600.00",
+   "value": 1660000
+  },
+  "totals.currency": {
+   "raw": "USD",
+   "value": "USD"
+  },
+  "totals.gross_kg": {
+   "raw": "1,480.000 KGS",
+   "value": "1480"
+  },
+  "totals.packages": {
+   "raw": "100 cartons",
+   "value": 100
+  },
+  "totals.qty": {
+   "raw": "5,000",
+   "value": "5000"
+  }
+ }
+}

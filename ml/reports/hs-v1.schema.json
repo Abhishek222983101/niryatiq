@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://niryatiqai.vercel.app/schemas/hs-v1.schema.json",
+  "title": "niryat-hs-v1 evaluation report",
+  "description": "ML-PIPELINE.md section 5 plus the report envelope of SPEC.md section 12.1. A pending placeholder is {status: 'pending'}.",
+  "oneOf": [
+    { "type": "object", "required": ["status"], "properties": { "status": { "const": "pending" } }, "additionalProperties": false },
+    {
+      "type": "object",
+      "required": ["status", "generatedAt", "command", "gitSha", "wandbUrl", "model", "version", "trainedAt", "data", "results", "baselines", "confusions", "timing"],
+      "properties": {
+        "status": { "const": "final" },
+        "generatedAt": { "type": "string" },
+        "command": { "type": "string" },
+        "gitSha": { "type": "string" },
+        "wandbUrl": { "type": "string" },
+        "model": { "const": "niryat-hs-v1" },
+        "version": { "type": "string" },
+        "trainedAt": { "type": ["string", "null"] },
+        "data": {
+          "type": "object",
+          "required": ["sources", "nTrain", "nVal", "nTest", "nClassesHs6", "hs6Coverage"],
+          "properties": {
+            "sources": { "type": "array", "items": { "type": "object", "required": ["file", "sha256"] } },
+            "nTrain": { "type": "integer" }, "nVal": { "type": "integer" }, "nTest": { "type": "integer" },
+            "nClassesHs6": { "type": "integer" }, "hs6Coverage": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "results": {
+          "type": "object",
+          "required": ["timeSplit", "hscodecomp", "selective"],
+          "properties": {
+            "timeSplit": { "$ref": "#/$defs/evalSet" },
+            "timeSplitVal": { "$ref": "#/$defs/evalSet" },
+            "hscodecomp": { "$ref": "#/$defs/evalSet" },
+            "indiaHandset": { "$ref": "#/$defs/evalSet" },
+            "selective": { "type": "object", "required": ["tau", "coverage", "precision"] }
+          }
+        },
+        "baselines": {
+          "type": "object",
+          "required": ["b0", "b1", "b2", "b3"],
+          "additionalProperties": { "type": "object", "required": ["status"] }
+        },
+        "confusions": { "type": "array", "maxItems": 10, "items": { "type": "object", "required": ["true", "pred", "n"] } },
+        "timing": { "type": "object", "required": ["trainSeconds", "gpu", "inferMsP50"] }
+      }
+    }
+  ],
+  "$defs": {
+    "level": {
+      "type": "object",
+      "required": ["top1", "top3", "top5", "ci95", "n"],
+      "properties": {
+        "top1": { "type": "number", "minimum": 0, "maximum": 1 },
+        "top3": { "type": "number", "minimum": 0, "maximum": 1 },
+        "top5": { "type": "number", "minimum": 0, "maximum": 1 },
+        "n": { "type": "integer", "minimum": 1 },
+        "ci95": {
+          "type": "object", "required": ["top1", "top3", "top5"],
+          "additionalProperties": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+        }
+      }
+    },
+    "evalSet": {
+      "type": "object",
+      "required": ["hs2", "hs4", "hs6", "macroF1Hs6"],
+      "properties": { "hs2": { "$ref": "#/$defs/level" }, "hs4": { "$ref": "#/$defs/level" }, "hs6": { "$ref": "#/$defs/level" }, "macroF1Hs6": { "type": "number" } }
+    }
+  }
+}

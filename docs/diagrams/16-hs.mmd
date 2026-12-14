@@ -1,0 +1,13 @@
+sequenceDiagram
+  autonumber
+  participant C as Customs desk
+  participant S as Sidecar (tunnel)
+  participant F as Fallback (round-1 rules + LLM)
+  C->>S: POST /v1/classify (2.5 s timeout)
+  alt sidecar up
+    S-->>C: hs6 top-3, hs4, abstain, neighbours, india8
+  else down / off
+    C->>F: classify
+    F-->>C: suggestion labelled "fallback"
+  end
+  C->>C: compare with printed HS → HSC-003 if not in top-3

@@ -1,0 +1,92 @@
+{
+ "ref": "SHP-118",
+ "control": false,
+ "planted": [
+  {
+   "id": "A1",
+   "rule": "QTY-001",
+   "severity": "blocker",
+   "docs": [
+    "03-pl.xlsx"
+   ],
+   "factKeys": [
+    "totals.qty"
+   ],
+   "note": "packing list total 4,800; its own carton rows add up to 5,000"
+  },
+  {
+   "id": "A2",
+   "rule": "WGT-002",
+   "severity": "blocker",
+   "docs": [
+    "02-ci.pdf"
+   ],
+   "factKeys": [
+    "totals.gross_kg"
+   ],
+   "note": "invoice gross 1,480 vs 1,840 everywhere else (digits swapped)"
+  },
+  {
+   "id": "A3",
+   "rule": "HSC-001",
+   "severity": "blocker",
+   "docs": [
+    "03-pl.xlsx"
+   ],
+   "factKeys": [
+    "lines[0].hs_code",
+    "lines[1].hs_code"
+   ],
+   "note": "packing list HS 6109.90 vs 6109.10"
+  },
+  {
+   "id": "A4",
+   "rule": "PRC-001",
+   "severity": "blocker",
+   "docs": [
+    "02-ci.pdf"
+   ],
+   "factKeys": [
+    "lines[1].unit_price"
+   ],
+   "note": "invoice USD 3.20 vs PO and LC USD 3.40"
+  },
+  {
+   "id": "A5",
+   "rule": "DOC-002",
+   "severity": "blocker",
+   "docs": [
+    "05-gstinv.pdf"
+   ],
+   "factKeys": [
+    "ref.gst_invoice_no"
+   ],
+   "note": "GST invoice number 118 vs commercial invoice EXP/118 (SB005)"
+  },
+  {
+   "id": "A6",
+   "rule": "CHA-001",
+   "severity": "blocker",
+   "docs": [
+    "09-chk.pdf"
+   ],
+   "factKeys": [
+    "lines[0].uqc",
+    "lines[1].uqc"
+   ],
+   "note": "CHA checklist UQC KGS instead of PCS"
+  },
+  {
+   "id": "A7",
+   "rule": "SCH-001",
+   "severity": "blocker",
+   "docs": [
+    "09-chk.pdf"
+   ],
+   "factKeys": [
+    "comp.schemes"
+   ],
+   "note": "RoSCTL claim line missing on the CHA checklist"
+  }
+ ]
+}

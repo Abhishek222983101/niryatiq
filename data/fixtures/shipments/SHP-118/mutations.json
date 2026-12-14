@@ -1,0 +1,70 @@
+[
+ {
+  "doc": "03-pl.xlsx",
+  "key": "totals.qty",
+  "value": "4800",
+  "planted": "A1"
+ },
+ {
+  "doc": "02-ci.pdf",
+  "key": "totals.gross_kg",
+  "value": "1480",
+  "planted": "A2"
+ },
+ {
+  "doc": "03-pl.xlsx",
+  "key": "lines[0].hs_code",
+  "value": "61099000",
+  "planted": "A3"
+ },
+ {
+  "doc": "03-pl.xlsx",
+  "key": "lines[1].hs_code",
+  "value": "61099000",
+  "planted": "A3"
+ },
+ {
+  "doc": "02-ci.pdf",
+  "key": "lines[1].unit_price",
+  "value": "3.2",
+  "planted": "A4"
+ },
+ {
+  "doc": "02-ci.pdf",
+  "key": "lines[1].amount",
+  "value": 640000,
+  "planted": "A4"
+ },
+ {
+  "doc": "02-ci.pdf",
+  "key": "totals.amount",
+  "value": 1660000,
+  "planted": "A4"
+ },
+ {
+  "doc": "05-gstinv.pdf",
+  "key": "ref.gst_invoice_no",
+  "value": "118",
+  "planted": "A5"
+ },
+ {
+  "doc": "09-chk.pdf",
+  "key": "lines[0].uqc",
+  "value": "KGS",
+  "planted": "A6"
+ },
+ {
+  "doc": "09-chk.pdf",
+  "key": "lines[1].uqc",
+  "value": "KGS",
+  "planted": "A6"
+ },
+ {
+  "doc": "09-chk.pdf",
+  "key": "comp.schemes",
+  "value": [
+   "DBK"
+  ],
+  "planted": "A7"
+ }
+]

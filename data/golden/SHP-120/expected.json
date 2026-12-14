@@ -1,0 +1,19 @@
+{
+ "ref": "SHP-120",
+ "control": false,
+ "planted": [
+  {
+   "id": "C1",
+   "rule": "WGT-001",
+   "severity": "blocker",
+   "docs": [
+    "03-pl.xlsx"
+   ],
+   "factKeys": [
+    "totals.net_kg",
+    "totals.gross_kg"
+   ],
+   "note": "packing list net 1,210 kg is more than gross 1,200 kg"
+  }
+ ]
+}

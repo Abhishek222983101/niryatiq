@@ -1,0 +1,97 @@
+{
+ "file": "06-lc.pdf",
+ "shipment": "SHP-118",
+ "docType": "LC",
+ "sha256": "40cf27e630534cef10c146355b14af1c5b175aefd3b4fa155c6dffdd3d63a37d",
+ "planted": [],
+ "facts": {
+  "buyer.address": {
+   "raw": "22 COMMERCIAL ROAD, LONDON E1 1LN, UNITED KINGDOM",
+   "value": "22 COMMERCIAL ROAD, LONDON E1 1LN, UNITED KINGDOM"
+  },
+  "buyer.name": {
+   "raw": "THAMES STREET APPAREL LTD",
+   "value": "THAMES STREET APPAREL LTD"
+  },
+  "exporter.address": {
+   "raw": "14 KUMARAN ROAD, TIRUPPUR 641601, TAMIL NADU, INDIA",
+   "value": "14 KUMARAN ROAD, TIRUPPUR 641601, TAMIL NADU, INDIA"
+  },
+  "exporter.name": {
+   "raw": "RAMESH EXPORTS",
+   "value": "RAMESH EXPORTS"
+  },
+  "lines[0].description": {
+   "raw": "MEN'S 100% COTTON KNITTED CREW-NECK T-SHIRT, WHITE, 180 GSM",
+   "value": "MEN'S 100% COTTON KNITTED CREW-NECK T-SHIRT, WHITE, 180 GSM"
+  },
+  "lines[0].qty": {
+   "raw": "3,000 PCS",
+   "value": "3000"
+  },
+  "lines[0].unit_price": {
+   "raw": "USD 3.40",
+   "value": "3.4"
+  },
+  "lines[1].description": {
+   "raw": "MEN'S 100% COTTON KNITTED CREW-NECK T-SHIRT, NAVY, 180 GSM",
+   "value": "MEN'S 100% COTTON KNITTED CREW-NECK T-SHIRT, NAVY, 180 GSM"
+  },
+  "lines[1].qty": {
+   "raw": "2,000 PCS",
+   "value": "2000"
+  },
+  "lines[1].unit_price": {
+   "raw": "USD 3.40",
+   "value": "3.4"
+  },
+  "ref.lc_expiry": {
+   "raw": "270115",
+   "value": "2027-01-15"
+  },
+  "ref.lc_latest_shipment": {
+   "raw": "261231",
+   "value": "2026-12-31"
+  },
+  "ref.lc_no": {
+   "raw": "ALB/LC/26/0912",
+   "value": "ALB/LC/26/0912"
+  },
+  "ref.lc_partial_allowed": {
+   "raw": "NOT ALLOWED",
+   "value": false
+  },
+  "ref.lc_tolerance_pct": {
+   "raw": "0",
+   "value": "0"
+  },
+  "ship.port_discharge": {
+   "raw": "FELIXSTOWE, UNITED KINGDOM",
+   "value": "GBFXT"
+  },
+  "ship.port_loading": {
+   "raw": "TUTICORIN, INDIA",
+   "value": "INTUT"
+  },
+  "terms.incoterm": {
+   "raw": "FOB TUTICORIN",
+   "value": "FOB"
+  },
+  "terms.incoterm_place": {
+   "raw": "TUTICORIN",
+   "value": "TUTICORIN"
+  },
+  "terms.payment": {
+   "raw": "DOCUMENTARY CREDIT AT SIGHT",
+   "value": "LC"
+  },
+  "totals.amount": {
+   "raw": "USD17000,00",
+   "value": 1700000
+  },
+  "totals.currency": {
+   "raw": "USD",
+   "value": "USD"
+  }
+ }
+}

@@ -1,0 +1,291 @@
+{
+ "key": "79607ee921bd90573441e5f3ae26fb06adef10bb006af3adba6f99ea1f469a04",
+ "meta": {
+  "source": "oracle",
+  "note": "answers CTRL-3/02-ci.pdf from its golden label",
+  "model": "openai/gpt-oss-120b",
+  "schemaName": "extract_ci",
+  "at": "2026-12-13T06:11:01.031Z"
+ },
+ "response": {
+  "docTypeCheck": "CI",
+  "fields": {
+   "exporter__name": {
+    "raw": "Ramesh Exports",
+    "tokens": [
+     "t6",
+     "t7"
+    ]
+   },
+   "exporter__address": {
+    "raw": "14 Kumaran Road, Tiruppur 641601, Tamil Nadu, India",
+    "tokens": [
+     "t11",
+     "t12",
+     "t13",
+     "t14",
+     "t15",
+     "t16",
+     "t17",
+     "t18"
+    ]
+   },
+   "exporter__iec": {
+    "raw": "AABCR1234M",
+    "tokens": [
+     "t24"
+    ]
+   },
+   "exporter__gstin": {
+    "raw": "33AABCR1234M1Z5",
+    "tokens": [
+     "t26"
+    ]
+   },
+   "buyer__name": {
+    "raw": "Hudson Fasteners Inc",
+    "tokens": [
+     "t40",
+     "t41",
+     "t42"
+    ]
+   },
+   "buyer__address": {
+    "raw": "55 Water Street, New York NY 10041, United States",
+    "tokens": [
+     "t46",
+     "t47",
+     "t48",
+     "t49",
+     "t50",
+     "t51",
+     "t52",
+     "t53",
+     "t54"
+    ]
+   },
+   "buyer__country": {
+    "raw": "United States",
+    "tokens": [
+     "t53",
+     "t54"
+    ]
+   },
+   "consignee__name": {
+    "raw": "Hudson Fasteners Inc",
+    "tokens": [
+     "t40",
+     "t41",
+     "t42"
+    ]
+   },
+   "consignee__address": {
+    "raw": "55 Water Street, New York NY 10041, United States",
+    "tokens": [
+     "t46",
+     "t47",
+     "t48",
+     "t49",
+     "t50",
+     "t51",
+     "t52",
+     "t53",
+     "t54"
+    ]
+   },
+   "notify__name": {
+    "raw": null,
+    "tokens": []
+   },
+   "ref__invoice_no": {
+    "raw": "EXP/103",
+    "tokens": [
+     "t10"
+    ]
+   },
+   "ref__invoice_date": {
+    "raw": "01 Dec 2026",
+    "tokens": [
+     "t20",
+     "t21",
+     "t22"
+    ]
+   },
+   "ref__po_no": {
+    "raw": "HF-9902",
+    "tokens": [
+     "t29"
+    ]
+   },
+   "ref__po_date": {
+    "raw": "05 Nov 2026",
+    "tokens": [
+     "t31",
+     "t32",
+     "t33"
+    ]
+   },
+   "ref__lc_no": {
+    "raw": null,
+    "tokens": []
+   },
+   "totals__qty": {
+    "raw": "12,000",
+    "tokens": [
+     "t122"
+    ]
+   },
+   "totals__amount": {
+    "raw": "1,680.00",
+    "tokens": [
+     "t125"
+    ]
+   },
+   "totals__currency": {
+    "raw": "USD",
+    "tokens": [
+     "t98"
+    ]
+   },
+   "totals__packages": {
+    "raw": "12 cartons",
+    "tokens": [
+     "t135",
+     "t136"
+    ]
+   },
+   "totals__gross_kg": {
+    "raw": "980.000 KGS",
+    "tokens": [
+     "t149",
+     "t150"
+    ]
+   },
+   "terms__incoterm": {
+    "raw": "FCA Chennai Air",
+    "tokens": [
+     "t75",
+     "t76",
+     "t77"
+    ]
+   },
+   "terms__incoterm_place": {
+    "raw": "Chennai Air",
+    "tokens": [
+     "t76",
+     "t77"
+    ]
+   },
+   "terms__payment": {
+    "raw": "100% T/T in advance",
+    "tokens": [
+     "t86",
+     "t87",
+     "t88",
+     "t89"
+    ]
+   },
+   "ship__port_loading": {
+    "raw": "Chennai",
+    "tokens": [
+     "t72"
+    ]
+   },
+   "ship__port_discharge": {
+    "raw": "New York, United States",
+    "tokens": [
+     "t81",
+     "t82",
+     "t83",
+     "t84"
+    ]
+   },
+   "ship__country_destination": {
+    "raw": "United States",
+    "tokens": [
+     "t53",
+     "t54"
+    ]
+   },
+   "comp__origin_country": {
+    "raw": "India",
+    "tokens": [
+     "t18"
+    ]
+   },
+   "comp__igst_mode": {
+    "raw": "Supply meant for export under LUT without payment of IGST",
+    "tokens": [
+     "t137",
+     "t138",
+     "t139",
+     "t140",
+     "t141",
+     "t142",
+     "t143",
+     "t144",
+     "t145",
+     "t146"
+    ]
+   },
+   "comp__lut_ref": {
+    "raw": "AD3311260001234",
+    "tokens": [
+     "t153"
+    ]
+   }
+  },
+  "lines": [
+   {
+    "style_no": {
+     "raw": "BOLT-M10X50-A2",
+     "tokens": [
+      "t114",
+      "t126"
+     ]
+    },
+    "description": {
+     "raw": "Stainless steel hex bolts M10x50, A2-70",
+     "tokens": [
+      "t115",
+      "t116",
+      "t117",
+      "t118",
+      "t119",
+      "t120"
+     ]
+    },
+    "hs_code": {
+     "raw": "7318.15.00",
+     "tokens": [
+      "t121"
+     ]
+    },
+    "qty": {
+     "raw": "12,000",
+     "tokens": [
+      "t122"
+     ]
+    },
+    "uqc": {
+     "raw": "PCS",
+     "tokens": [
+      "t123"
+     ]
+    },
+    "unit_price": {
+     "raw": "0.14",
+     "tokens": [
+      "t124"
+     ]
+    },
+    "amount": {
+     "raw": "1,680.00",
+     "tokens": [
+      "t125"
+     ]
+    }
+   }
+  ]
+ }
+}

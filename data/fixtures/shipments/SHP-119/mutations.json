@@ -1,0 +1,28 @@
+[
+ {
+  "doc": "02-ci.pdf",
+  "key": "comp.igst_mode",
+  "value": null,
+  "planted": "B1"
+ },
+ {
+  "doc": "02-ci.pdf",
+  "key": "comp.lut_ref",
+  "value": null,
+  "planted": "B1"
+ },
+ {
+  "doc": "06-chk.pdf",
+  "key": "lines[0].uqc",
+  "value": "KGS",
+  "planted": "B3"
+ },
+ {
+  "doc": "06-chk.pdf",
+  "key": "comp.schemes",
+  "value": [
+   "DBK"
+  ],
+  "planted": "B4"
+ }
+]

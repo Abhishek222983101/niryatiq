@@ -1,0 +1,192 @@
+{
+ "d-drop": {
+  "src": "d-drop",
+  "inn": 0.6,
+  "out": 7.6,
+  "url": "niryatiqai.vercel.app/app/s/SHP-118"
+ },
+ "d-desk": {
+  "src": "d-desk",
+  "inn": 0,
+  "out": 53,
+  "segs": [
+   [
+    0,
+    11
+   ],
+   [
+    42,
+    52.6
+   ]
+  ],
+  "url": "niryatiqai.vercel.app/app/s/SHP-118"
+ },
+ "d-nogo": {
+  "src": "d-desk",
+  "inn": 52.6,
+  "out": 59.3,
+  "url": "niryatiqai.vercel.app/app/s/SHP-118"
+ },
+ "d-matrix": {
+  "src": "d-matrix",
+  "inn": 0.4,
+  "out": 9.0,
+  "url": "niryatiqai.vercel.app/app/s/SHP-118?tab=matrix"
+ },
+ "d-source": {
+  "src": "d-source",
+  "inn": 0,
+  "out": 9.6,
+  "url": "niryatiqai.vercel.app/app/s/SHP-118?tab=matrix"
+ },
+ "d-findings": {
+  "src": "d-findings",
+  "inn": 2.6,
+  "out": 17,
+  "url": "niryatiqai.vercel.app/app/s/SHP-118?tab=findings"
+ },
+ "d-accept": {
+  "src": "d-accept",
+  "inn": 1,
+  "out": 107,
+  "segs": [
+   [
+    0.8200000000000003,
+    6.52
+   ],
+   [
+    21.529999999999998,
+    27.229999999999997
+   ],
+   [
+    41.940000000000005,
+    47.64
+   ],
+   [
+    62.3,
+    68.0
+   ],
+   [
+    83.26,
+    88.96000000000001
+   ],
+   [
+    101.6,
+    107.6
+   ]
+  ],
+  "url": "niryatiqai.vercel.app/app/s/SHP-118?tab=findings"
+ },
+ "d-pack": {
+  "src": "d-pack",
+  "inn": 0.8,
+  "out": 46.2,
+  "segs": [
+   [
+    0.8,
+    8.0
+   ],
+   [
+    39.6,
+    46.2
+   ]
+  ],
+  "url": "niryatiqai.vercel.app/app/s/SHP-118/pack"
+ },
+ "d-handoff": {
+  "src": "d-handoff",
+  "inn": 0,
+  "out": 35.7,
+  "segs": [
+   [
+    0,
+    14
+   ],
+   [
+    30.6,
+    35.7
+   ]
+  ],
+  "url": "niryatiqai.vercel.app/app/s/SHP-118/pack"
+ },
+ "d-cha": {
+  "src": "d-cha",
+  "inn": 0,
+  "out": 11.3,
+  "url": "niryatiqai.vercel.app/app/s/SHP-118?tab=findings"
+ },
+ "d-call": {
+  "src": "d-call",
+  "inn": 0,
+  "out": 22.4,
+  "url": "niryatiqai.vercel.app/app/s/SHP-118?tab=findings"
+ },
+ "d-ask": {
+  "src": "d-ask",
+  "inn": 0.4,
+  "out": 13.6,
+  "url": "niryatiqai.vercel.app/app/ask"
+ },
+ "x-register": {
+  "src": "x-register",
+  "inn": 0.4,
+  "out": 9.8,
+  "url": "niryatiqai.vercel.app/app"
+ },
+ "x-inbox": {
+  "src": "x-inbox",
+  "inn": 0.4,
+  "out": 9.9,
+  "url": "niryatiqai.vercel.app/app/inbox"
+ },
+ "x-docs": {
+  "src": "x-docs",
+  "inn": 0.4,
+  "out": 23.5,
+  "url": "niryatiqai.vercel.app/app/s/SHP-118?tab=documents",
+  "segs": [
+   [
+    0.4,
+    9
+   ],
+   [
+    16.8,
+    23.5
+   ]
+  ]
+ },
+ "x-timeline": {
+  "src": "x-timeline",
+  "inn": 5.2,
+  "out": 14.8,
+  "url": "niryatiqai.vercel.app/app/s/SHP-118?tab=timeline"
+ },
+ "x-radar": {
+  "src": "x-radar",
+  "inn": 0.4,
+  "out": 9.4,
+  "url": "niryatiqai.vercel.app/app/radar"
+ },
+ "x-masters": {
+  "src": "x-masters",
+  "inn": 0.4,
+  "out": 11,
+  "url": "niryatiqai.vercel.app/app/masters"
+ },
+ "x-shp119": {
+  "src": "x-shp119",
+  "inn": 0,
+  "out": 70,
+  "segs": [
+   [
+    0,
+    9
+   ],
+   [
+    55.6,
+    70
+   ]
+  ],
+  "url": "niryatiqai.vercel.app/app/s/SHP-119"
+ }
+}

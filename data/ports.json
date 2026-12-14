@@ -1,0 +1,558 @@
+[
+ {
+  "code": "INTUT",
+  "name": "Tuticorin",
+  "country": "IN",
+  "mode": "sea",
+  "aliases": [
+   "Thoothukudi",
+   "V.O. Chidambaranar Port",
+   "V O Chidambaranar Port Tuticorin",
+   "VOC Port",
+   "Tuticorin Port",
+   "Tuticorin Sea Port"
+  ]
+ },
+ {
+  "code": "INMAA",
+  "name": "Chennai",
+  "country": "IN",
+  "mode": "both",
+  "aliases": [
+   "Madras",
+   "Chennai Port",
+   "Chennai Air",
+   "Chennai Airport",
+   "Chennai Air Cargo",
+   "Chennai Sea Port"
+  ]
+ },
+ {
+  "code": "INENR",
+  "name": "Ennore",
+  "country": "IN",
+  "mode": "sea",
+  "aliases": [
+   "Kamarajar Port",
+   "Ennore Port"
+  ]
+ },
+ {
+  "code": "INNSA",
+  "name": "Jawaharlal Nehru (Nhava Sheva)",
+  "country": "IN",
+  "mode": "sea",
+  "aliases": [
+   "Nhava Sheva",
+   "JNPT",
+   "JNPA",
+   "Jawaharlal Nehru Port",
+   "Nhava Sheva Port"
+  ]
+ },
+ {
+  "code": "INBOM",
+  "name": "Mumbai",
+  "country": "IN",
+  "mode": "both",
+  "aliases": [
+   "Bombay",
+   "Mumbai Port",
+   "Mumbai Airport",
+   "Mumbai Air Cargo",
+   "CSMIA"
+  ]
+ },
+ {
+  "code": "INMUN",
+  "name": "Mundra",
+  "country": "IN",
+  "mode": "sea",
+  "aliases": [
+   "Mundra Port"
+  ]
+ },
+ {
+  "code": "INPAV",
+  "name": "Pipavav",
+  "country": "IN",
+  "mode": "sea",
+  "aliases": [
+   "Pipavav Port",
+   "Gujarat Pipavav"
+  ]
+ },
+ {
+  "code": "INCOK",
+  "name": "Cochin",
+  "country": "IN",
+  "mode": "sea",
+  "aliases": [
+   "Kochi",
+   "Cochin Port",
+   "Kochi Port"
+  ]
+ },
+ {
+  "code": "INMAG",
+  "name": "Mangalore",
+  "country": "IN",
+  "mode": "sea",
+  "aliases": [
+   "New Mangalore",
+   "Mangaluru",
+   "New Mangalore Port"
+  ]
+ },
+ {
+  "code": "INVTZ",
+  "name": "Visakhapatnam",
+  "country": "IN",
+  "mode": "sea",
+  "aliases": [
+   "Vizag",
+   "Visakhapatnam Port"
+  ]
+ },
+ {
+  "code": "INCCU",
+  "name": "Kolkata",
+  "country": "IN",
+  "mode": "both",
+  "aliases": [
+   "Calcutta",
+   "Kolkata Port",
+   "Kolkata Airport"
+  ]
+ },
+ {
+  "code": "INHAL",
+  "name": "Haldia",
+  "country": "IN",
+  "mode": "sea",
+  "aliases": [
+   "Haldia Port"
+  ]
+ },
+ {
+  "code": "INIXY",
+  "name": "Kandla",
+  "country": "IN",
+  "mode": "sea",
+  "aliases": [
+   "Deendayal Port",
+   "Kandla Port"
+  ]
+ },
+ {
+  "code": "INMRM",
+  "name": "Mormugao",
+  "country": "IN",
+  "mode": "sea",
+  "aliases": [
+   "Goa",
+   "Mormugao Port"
+  ]
+ },
+ {
+  "code": "INDEL",
+  "name": "Delhi",
+  "country": "IN",
+  "mode": "air",
+  "aliases": [
+   "New Delhi",
+   "Delhi Airport",
+   "Delhi Air Cargo",
+   "IGI Airport",
+   "Indira Gandhi International Airport"
+  ]
+ },
+ {
+  "code": "INBLR",
+  "name": "Bengaluru",
+  "country": "IN",
+  "mode": "air",
+  "aliases": [
+   "Bangalore",
+   "Bangalore Airport",
+   "Bengaluru Air Cargo",
+   "Kempegowda International Airport"
+  ]
+ },
+ {
+  "code": "INHYD",
+  "name": "Hyderabad",
+  "country": "IN",
+  "mode": "air",
+  "aliases": [
+   "Hyderabad Airport",
+   "Hyderabad Air Cargo",
+   "Shamshabad"
+  ]
+ },
+ {
+  "code": "INAMD",
+  "name": "Ahmedabad",
+  "country": "IN",
+  "mode": "both",
+  "aliases": [
+   "Ahmedabad Airport",
+   "Ahmedabad ICD"
+  ]
+ },
+ {
+  "code": "INTKD",
+  "name": "Tughlakabad",
+  "country": "IN",
+  "mode": "sea",
+  "aliases": [
+   "ICD Tughlakabad",
+   "Tughlakabad ICD",
+   "ICD Delhi"
+  ]
+ },
+ {
+  "code": "GBFXT",
+  "name": "Felixstowe",
+  "country": "GB",
+  "mode": "sea",
+  "aliases": [
+   "Port of Felixstowe",
+   "Felixstowe Port"
+  ]
+ },
+ {
+  "code": "GBLGP",
+  "name": "London Gateway",
+  "country": "GB",
+  "mode": "sea",
+  "aliases": [
+   "London Gateway Port"
+  ]
+ },
+ {
+  "code": "GBSOU",
+  "name": "Southampton",
+  "country": "GB",
+  "mode": "sea",
+  "aliases": [
+   "Port of Southampton"
+  ]
+ },
+ {
+  "code": "GBLON",
+  "name": "London",
+  "country": "GB",
+  "mode": "both",
+  "aliases": [
+   "London Port",
+   "Port of London"
+  ]
+ },
+ {
+  "code": "GBLHR",
+  "name": "London Heathrow",
+  "country": "GB",
+  "mode": "air",
+  "aliases": [
+   "Heathrow",
+   "Heathrow Airport",
+   "LHR"
+  ]
+ },
+ {
+  "code": "DEHAM",
+  "name": "Hamburg",
+  "country": "DE",
+  "mode": "sea",
+  "aliases": [
+   "Port of Hamburg",
+   "Hamburg Port"
+  ]
+ },
+ {
+  "code": "DEBRV",
+  "name": "Bremerhaven",
+  "country": "DE",
+  "mode": "sea",
+  "aliases": [
+   "Bremerhaven Port"
+  ]
+ },
+ {
+  "code": "DEFRA",
+  "name": "Frankfurt",
+  "country": "DE",
+  "mode": "air",
+  "aliases": [
+   "Frankfurt Airport",
+   "Frankfurt am Main",
+   "FRA"
+  ]
+ },
+ {
+  "code": "NLRTM",
+  "name": "Rotterdam",
+  "country": "NL",
+  "mode": "sea",
+  "aliases": [
+   "Port of Rotterdam"
+  ]
+ },
+ {
+  "code": "BEANR",
+  "name": "Antwerp",
+  "country": "BE",
+  "mode": "sea",
+  "aliases": [
+   "Port of Antwerp",
+   "Antwerpen"
+  ]
+ },
+ {
+  "code": "FRLEH",
+  "name": "Le Havre",
+  "country": "FR",
+  "mode": "sea",
+  "aliases": [
+   "Port of Le Havre",
+   "Havre"
+  ]
+ },
+ {
+  "code": "ITGOA",
+  "name": "Genoa",
+  "country": "IT",
+  "mode": "sea",
+  "aliases": [
+   "Genova",
+   "Port of Genoa"
+  ]
+ },
+ {
+  "code": "ESVLC",
+  "name": "Valencia",
+  "country": "ES",
+  "mode": "sea",
+  "aliases": [
+   "Port of Valencia"
+  ]
+ },
+ {
+  "code": "SEGOT",
+  "name": "Gothenburg",
+  "country": "SE",
+  "mode": "sea",
+  "aliases": [
+   "Goteborg",
+   "Port of Gothenburg"
+  ]
+ },
+ {
+  "code": "USNYC",
+  "name": "New York",
+  "country": "US",
+  "mode": "sea",
+  "aliases": [
+   "NYC",
+   "Port of New York",
+   "New York New Jersey"
+  ]
+ },
+ {
+  "code": "USLAX",
+  "name": "Los Angeles",
+  "country": "US",
+  "mode": "sea",
+  "aliases": [
+   "LA",
+   "Port of Los Angeles"
+  ]
+ },
+ {
+  "code": "USSAV",
+  "name": "Savannah",
+  "country": "US",
+  "mode": "sea",
+  "aliases": [
+   "Port of Savannah"
+  ]
+ },
+ {
+  "code": "USHOU",
+  "name": "Houston",
+  "country": "US",
+  "mode": "sea",
+  "aliases": [
+   "Port of Houston"
+  ]
+ },
+ {
+  "code": "CAVAN",
+  "name": "Vancouver",
+  "country": "CA",
+  "mode": "sea",
+  "aliases": [
+   "Port of Vancouver"
+  ]
+ },
+ {
+  "code": "CAMTR",
+  "name": "Montreal",
+  "country": "CA",
+  "mode": "sea",
+  "aliases": [
+   "Port of Montreal"
+  ]
+ },
+ {
+  "code": "AEJEA",
+  "name": "Jebel Ali",
+  "country": "AE",
+  "mode": "sea",
+  "aliases": [
+   "Jebel Ali Port",
+   "Port of Jebel Ali",
+   "Dubai Jebel Ali"
+  ]
+ },
+ {
+  "code": "AEDXB",
+  "name": "Dubai",
+  "country": "AE",
+  "mode": "air",
+  "aliases": [
+   "Dubai Airport",
+   "Dubai Air Cargo",
+   "DXB"
+  ]
+ },
+ {
+  "code": "SGSIN",
+  "name": "Singapore",
+  "country": "SG",
+  "mode": "both",
+  "aliases": [
+   "Port of Singapore",
+   "Singapore Port",
+   "Singapore Changi"
+  ]
+ },
+ {
+  "code": "JPTYO",
+  "name": "Tokyo",
+  "country": "JP",
+  "mode": "both",
+  "aliases": [
+   "Tokyo Port",
+   "Tokyo Haneda"
+  ]
+ },
+ {
+  "code": "JPNRT",
+  "name": "Narita",
+  "country": "JP",
+  "mode": "air",
+  "aliases": [
+   "Tokyo Narita",
+   "Narita Airport",
+   "Narita Air Cargo",
+   "NRT"
+  ]
+ },
+ {
+  "code": "JPYOK",
+  "name": "Yokohama",
+  "country": "JP",
+  "mode": "sea",
+  "aliases": [
+   "Yokohama Port"
+  ]
+ },
+ {
+  "code": "JPUKB",
+  "name": "Kobe",
+  "country": "JP",
+  "mode": "sea",
+  "aliases": [
+   "Kobe Port"
+  ]
+ },
+ {
+  "code": "CNSHA",
+  "name": "Shanghai",
+  "country": "CN",
+  "mode": "both",
+  "aliases": [
+   "Shanghai Port",
+   "Shanghai Pudong"
+  ]
+ },
+ {
+  "code": "CNNGB",
+  "name": "Ningbo",
+  "country": "CN",
+  "mode": "sea",
+  "aliases": [
+   "Ningbo Port"
+  ]
+ },
+ {
+  "code": "HKHKG",
+  "name": "Hong Kong",
+  "country": "HK",
+  "mode": "both",
+  "aliases": [
+   "Hongkong",
+   "Hong Kong Port"
+  ]
+ },
+ {
+  "code": "KRPUS",
+  "name": "Busan",
+  "country": "KR",
+  "mode": "sea",
+  "aliases": [
+   "Pusan",
+   "Busan Port"
+  ]
+ },
+ {
+  "code": "LKCMB",
+  "name": "Colombo",
+  "country": "LK",
+  "mode": "sea",
+  "aliases": [
+   "Colombo Port"
+  ]
+ },
+ {
+  "code": "BDCGP",
+  "name": "Chittagong",
+  "country": "BD",
+  "mode": "sea",
+  "aliases": [
+   "Chattogram",
+   "Chittagong Port"
+  ]
+ },
+ {
+  "code": "AUSYD",
+  "name": "Sydney",
+  "country": "AU",
+  "mode": "sea",
+  "aliases": [
+   "Port Botany",
+   "Sydney Port"
+  ]
+ },
+ {
+  "code": "ZADUR",
+  "name": "Durban",
+  "country": "ZA",
+  "mode": "sea",
+  "aliases": [
+   "Durban Port"
+  ]
+ }
+]

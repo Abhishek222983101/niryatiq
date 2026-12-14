@@ -1,0 +1,26 @@
+/** UI credits (LANDING-SPEC L-12, Q-F09 default: used with author credit; drop any whose page says no reuse). Links go to each source page. */
+export type Credit = { name: string; by: string; href: string; used: string };
+export const CREDITS: Credit[] = [
+  { name: "RevOps Pipeline Hero", by: "wrapcoders", href: "https://21st.dev/@wrapcoders/components/revops-pipeline-hero", used: "Landing hero, restyled to our tokens" },
+  { name: "Halftone Wordmark Footer", by: "21st.dev community", href: "https://21st.dev/", used: "Footer wordmark" },
+  { name: "Agent Activity", by: "starc007", href: "https://21st.dev/@starc007/components/agent-activity", used: "Pattern for the live desk" },
+  { name: "Document Viewer", by: "aadixc0de", href: "https://21st.dev/@aadixc0de/components/document-viewer", used: "Pattern for the evidence drawer" },
+  { name: "Diff Viewer", by: "aadixc0de", href: "https://21st.dev/@aadixc0de/components/diff-viewer", used: "Pattern for the resolver" },
+  { name: "Run check", by: "aadixc0de", href: "https://21st.dev/@aadixc0de/components/run-check", used: "Pattern for the status mark" },
+  { name: "iPhone Mockup", by: "lovesickfromthe6ix", href: "https://21st.dev/@lovesickfromthe6ix/components/iphone-mockup", used: "Pattern for the phone mirror" },
+  { name: "Upload Queue", by: "infiniterraetincelle", href: "https://21st.dev/@infiniterraetincelle/components/upload-queue", used: "Pattern for the upload queue" },
+  { name: "Support Inbox", by: "infiniterraetincelle", href: "https://21st.dev/@infiniterraetincelle/components/support-inbox", used: "Pattern for the inbox" },
+  { name: "Records Table", by: "theshanelevine", href: "https://21st.dev/@theshanelevine/components/records-table", used: "Pattern for the register" },
+  { name: "Audit Log", by: "corr", href: "https://21st.dev/@corr/components/audit-log", used: "Pattern for the timeline" },
+  { name: "Interval Timeline Chart", by: "paceui", href: "https://21st.dev/@paceui/components/tanstack-charts-interval-timeline", used: "Pattern for the deadline radar" },
+  { name: "Verification Steps", by: "emiralbayrak038", href: "https://21st.dev/@emiralbayrak038/components/verification-steps", used: "Pattern for the pack list" },
+  { name: "Alignment Matrix", by: "blackbambu", href: "https://21st.dev/@blackbambu/components/alignment-matrix", used: "Studied; the truth matrix is an accessible table instead" },
+  { name: "Tilt Stack Scroll", by: "kedhareswer", href: "https://21st.dev/@kedhareswer/components/tilt-stack-scroll", used: "Pattern for the stacking paper cards" },
+  { name: "Animated Beam Integration", by: "abushaidislam7", href: "https://21st.dev/@abushaidislam7/components/animated-beam-integration", used: "Pattern for the beam section (Magic UI AnimatedBeam)" },
+  { name: "Scroll Timeline", by: "ibrandify", href: "https://21st.dev/@ibrandify/components/scroll-timeline", used: "Pattern for the stages timeline" },
+  { name: "Magic UI", by: "Magic UI", href: "https://magicui.design/", used: "Marquee, number ticker, animated beam, grid pattern" },
+  { name: "Geist and Geist Mono", by: "Vercel (SIL OFL 1.1)", href: "https://vercel.com/font", used: "Sans and mono typefaces" },
+  { name: "Instrument Serif and IBM Plex Mono", by: "Google Fonts (SIL OFL)", href: "https://fonts.google.com/", used: "Display and data typefaces" },
+  { name: "Lucide, Base UI, Motion", by: "open source", href: "https://lucide.dev/", used: "Icons, dialogs and menus, animation" },
+  { name: "Feature Carousel", by: "0xUrvish", href: "https://21st.dev/@0xUrvish/components/feature-carousel", used: "Pattern for the judge path carousel" },
+];

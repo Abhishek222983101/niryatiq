@@ -1,0 +1,145 @@
+{
+ "file": "02-ci.pdf",
+ "shipment": "SHP-120",
+ "docType": "CI",
+ "sha256": "e98fb5671b6c8bad986b620f9b12b284183a8842c70609770bb201e9458295d1",
+ "planted": [],
+ "facts": {
+  "buyer.address": {
+   "raw": "3-1 Marunouchi, Chiyoda-ku, Tokyo, Japan",
+   "value": "3-1 Marunouchi, Chiyoda-ku, Tokyo, Japan"
+  },
+  "buyer.country": {
+   "raw": "Japan",
+   "value": "JP"
+  },
+  "buyer.name": {
+   "raw": "Hanami Trading KK",
+   "value": "Hanami Trading KK"
+  },
+  "comp.igst_mode": {
+   "raw": "Supply meant for export under LUT without payment of IGST",
+   "value": "LUT"
+  },
+  "comp.lut_ref": {
+   "raw": "AD3311260001234",
+   "value": "AD3311260001234"
+  },
+  "comp.origin_country": {
+   "raw": "India",
+   "value": "IN"
+  },
+  "consignee.address": {
+   "raw": "3-1 Marunouchi, Chiyoda-ku, Tokyo, Japan",
+   "value": "3-1 Marunouchi, Chiyoda-ku, Tokyo, Japan"
+  },
+  "consignee.name": {
+   "raw": "Hanami Trading KK",
+   "value": "Hanami Trading KK"
+  },
+  "exporter.address": {
+   "raw": "14 Kumaran Road, Tiruppur 641601, Tamil Nadu, India",
+   "value": "14 Kumaran Road, Tiruppur 641601, Tamil Nadu, India"
+  },
+  "exporter.gstin": {
+   "raw": "33AABCR1234M1Z5",
+   "value": "33AABCR1234M1Z5"
+  },
+  "exporter.iec": {
+   "raw": "AABCR1234M",
+   "value": "AABCR1234M"
+  },
+  "exporter.name": {
+   "raw": "Ramesh Exports",
+   "value": "Ramesh Exports"
+  },
+  "lines[0].amount": {
+   "raw": "2,040.00",
+   "value": 204000
+  },
+  "lines[0].description": {
+   "raw": "Stainless steel hex bolts M8x40, A2-70",
+   "value": "Stainless steel hex bolts M8x40, A2-70"
+  },
+  "lines[0].hs_code": {
+   "raw": "7318.15.00",
+   "value": "73181500"
+  },
+  "lines[0].qty": {
+   "raw": "24,000",
+   "value": "24000"
+  },
+  "lines[0].style_no": {
+   "raw": "BOLT-M8X40-A2",
+   "value": "BOLT-M8X40-A2"
+  },
+  "lines[0].unit_price": {
+   "raw": "0.085",
+   "value": "0.085"
+  },
+  "lines[0].uqc": {
+   "raw": "PCS",
+   "value": "PCS"
+  },
+  "ref.invoice_date": {
+   "raw": "18 Dec 2026",
+   "value": "2026-12-18"
+  },
+  "ref.invoice_no": {
+   "raw": "EXP/120",
+   "value": "EXP/120"
+  },
+  "ref.po_date": {
+   "raw": "03 Dec 2026",
+   "value": "2026-12-03"
+  },
+  "ref.po_no": {
+   "raw": "HT-2026-088",
+   "value": "HT-2026-088"
+  },
+  "ship.country_destination": {
+   "raw": "Japan",
+   "value": "JP"
+  },
+  "ship.port_discharge": {
+   "raw": "Narita, Japan",
+   "value": "JPNRT"
+  },
+  "ship.port_loading": {
+   "raw": "Chennai",
+   "value": "INMAA"
+  },
+  "terms.incoterm": {
+   "raw": "FCA Chennai Air",
+   "value": "FCA"
+  },
+  "terms.incoterm_place": {
+   "raw": "Chennai Air",
+   "value": "Chennai Air"
+  },
+  "terms.payment": {
+   "raw": "T/T 30 days after B/L date",
+   "value": "TT_AFTER"
+  },
+  "totals.amount": {
+   "raw": "2,040.00",
+   "value": 204000
+  },
+  "totals.currency": {
+   "raw": "USD",
+   "value": "USD"
+  },
+  "totals.gross_kg": {
+   "raw": "1,200.000 KGS",
+   "value": "1200"
+  },
+  "totals.packages": {
+   "raw": "24 cartons",
+   "value": 24
+  },
+  "totals.qty": {
+   "raw": "24,000",
+   "value": "24000"
+  }
+ }
+}

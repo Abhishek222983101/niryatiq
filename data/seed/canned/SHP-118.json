@@ -1,0 +1,7677 @@
+{
+ "version": 1,
+ "shipment": "SHP-118",
+ "generatedFrom": "tools/fixtures/canned.ts",
+ "messages": [
+  {
+   "key": "m-po",
+   "channel": "email",
+   "direction": "in",
+   "mailboxRole": "buyer",
+   "from": "Thames Street Apparel <procurement@thames-street-apparel-ltd.example>",
+   "to": [
+    "desk+niryatiq@example.test"
+   ],
+   "subject": "Purchase order TSA-PO-7781",
+   "messageId": "<SHP-118.po@fixtures.example>",
+   "at": "2026-12-12T09:05:00.000Z",
+   "docs": [
+    "01-po.eml"
+   ]
+  },
+  {
+   "key": "m-docs",
+   "channel": "email",
+   "direction": "in",
+   "mailboxRole": "exporter",
+   "from": "Priya <priya@ramesh-exports.example>",
+   "to": [
+    "desk+niryatiq@example.test"
+   ],
+   "subject": "Documents for SHP-118",
+   "messageId": "<SHP-118.docs@fixtures.example>",
+   "at": "2026-12-12T09:06:35.000Z",
+   "docs": [
+    "02-ci.pdf",
+    "03-pl.xlsx",
+    "04-si.pdf",
+    "05-gstinv.pdf",
+    "06-lc.pdf",
+    "07-bkg.pdf"
+   ]
+  },
+  {
+   "key": "m-wa",
+   "channel": "whatsapp",
+   "direction": "in",
+   "mailboxRole": null,
+   "from": "WhatsApp: Priya",
+   "to": [
+    "WhatsApp sandbox"
+   ],
+   "subject": null,
+   "messageId": "SM-fixture-0001",
+   "at": "2026-12-12T09:08:30.000Z",
+   "docs": [
+    "08-supinv.jpg"
+   ]
+  }
+ ],
+ "documents": [
+  {
+   "key": "01-po.eml",
+   "docType": "PO",
+   "fileName": "01-po.eml",
+   "mime": "message/rfc822",
+   "bytes": 1080,
+   "sha256": "d7b3440ceb75ba4fb287d5d2a89e9d0d8b653ba6918139777b9179a646903d06",
+   "pages": null,
+   "channel": "email",
+   "confidence": 0.97,
+   "signals": [
+    "email from buyer",
+    "PURCHASE ORDER number in body"
+   ],
+   "message": "m-po",
+   "filingKey": "ref.po_no = TSA-PO-7781",
+   "createdAt": "2026-12-12T09:05:00.000Z"
+  },
+  {
+   "key": "02-ci.pdf",
+   "docType": "CI",
+   "fileName": "02-ci.pdf",
+   "mime": "application/pdf",
+   "bytes": 11139,
+   "sha256": "466e6a6b9632327de6f4259a3149c45b2581044be7bf1ad84cb5fd31aa00c2f4",
+   "pages": 1,
+   "channel": "email",
+   "confidence": 0.97,
+   "signals": [
+    "title: COMMERCIAL INVOICE",
+    "Exporter + IEC block"
+   ],
+   "message": "m-docs",
+   "filingKey": "ref.po_no = TSA-PO-7781",
+   "createdAt": "2026-12-12T09:06:36.000Z"
+  },
+  {
+   "key": "03-pl.xlsx",
+   "docType": "PL",
+   "fileName": "03-pl.xlsx",
+   "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "bytes": 6989,
+   "sha256": "882f0a0fac4464a9d606fd79d5fd2f37272d3082ed0f1b3bc81ffa51b2f08916",
+   "pages": null,
+   "channel": "email",
+   "confidence": 0.97,
+   "signals": [
+    "title: PACKING LIST",
+    "carton ranges"
+   ],
+   "message": "m-docs",
+   "filingKey": "ref.po_no = TSA-PO-7781",
+   "createdAt": "2026-12-12T09:06:37.000Z"
+  },
+  {
+   "key": "04-si.pdf",
+   "docType": "SI",
+   "fileName": "04-si.pdf",
+   "mime": "application/pdf",
+   "bytes": 6708,
+   "sha256": "b3e1e97054e1831914c587aef6ea367367398d9b91da0982291de168a99f94d5",
+   "pages": 1,
+   "channel": "email",
+   "confidence": 0.97,
+   "signals": [
+    "title: SHIPPING INSTRUCTIONS",
+    "SI cut-off"
+   ],
+   "message": "m-docs",
+   "filingKey": "ref.po_no = TSA-PO-7781",
+   "createdAt": "2026-12-12T09:06:38.000Z"
+  },
+  {
+   "key": "05-gstinv.pdf",
+   "docType": "GSTINV",
+   "fileName": "05-gstinv.pdf",
+   "mime": "application/pdf",
+   "bytes": 6445,
+   "sha256": "cde160de8e12a6b9df5fcb1181a4bee1053dfccd74d292654d429607c2ed312d",
+   "pages": 1,
+   "channel": "email",
+   "confidence": 0.97,
+   "signals": [
+    "title: TAX INVOICE",
+    "GSTIN + IGST"
+   ],
+   "message": "m-docs",
+   "filingKey": "ref.po_no = TSA-PO-7781",
+   "createdAt": "2026-12-12T09:06:39.000Z"
+  },
+  {
+   "key": "06-lc.pdf",
+   "docType": "LC",
+   "fileName": "06-lc.pdf",
+   "mime": "application/pdf",
+   "bytes": 3165,
+   "sha256": "40cf27e630534cef10c146355b14af1c5b175aefd3b4fa155c6dffdd3d63a37d",
+   "pages": 1,
+   "channel": "email",
+   "confidence": 0.97,
+   "signals": [
+    "MT700 tags :20: :31D: :45A:"
+   ],
+   "message": "m-docs",
+   "filingKey": "ref.po_no = TSA-PO-7781",
+   "createdAt": "2026-12-12T09:06:40.000Z"
+  },
+  {
+   "key": "07-bkg.pdf",
+   "docType": "BKG",
+   "fileName": "07-bkg.pdf",
+   "mime": "application/pdf",
+   "bytes": 5080,
+   "sha256": "3707ddb502640fea76c7d8467b8e06ce15aca08950a6a52977ae6b37c546573b",
+   "pages": 1,
+   "channel": "email",
+   "confidence": 0.97,
+   "signals": [
+    "title: BOOKING CONFIRMATION"
+   ],
+   "message": "m-docs",
+   "filingKey": "ref.po_no = TSA-PO-7781",
+   "createdAt": "2026-12-12T09:06:41.000Z"
+  },
+  {
+   "key": "08-supinv.jpg",
+   "docType": "SUPINV",
+   "fileName": "08-supinv.jpg",
+   "mime": "image/jpeg",
+   "bytes": 75696,
+   "sha256": "55e649dd25c2e0fef565e4c62b78da6bb716720a1b757c5301655c84711d53a5",
+   "pages": 1,
+   "channel": "whatsapp",
+   "confidence": 0.88,
+   "signals": [
+    "title: TAX INVOICE",
+    "supplier GSTIN differs from exporter"
+   ],
+   "message": "m-wa",
+   "filingKey": "ref.po_no = TSA-PO-7781",
+   "createdAt": "2026-12-12T09:08:37.000Z"
+  }
+ ],
+ "docTexts": [
+  {
+   "doc": "03-pl.xlsx",
+   "text": {
+    "format": "xlsx",
+    "pages": 1,
+    "pageSizes": [],
+    "tokens": [],
+    "cells": [
+     {
+      "id": "c:Packing List!A1",
+      "sheet": "Packing List",
+      "ref": "A1",
+      "value": "PACKING LIST",
+      "merged": "A1:H2"
+     },
+     {
+      "id": "c:Packing List!B1",
+      "sheet": "Packing List",
+      "ref": "B1",
+      "value": "PACKING LIST"
+     },
+     {
+      "id": "c:Packing List!C1",
+      "sheet": "Packing List",
+      "ref": "C1",
+      "value": "PACKING LIST"
+     },
+     {
+      "id": "c:Packing List!D1",
+      "sheet": "Packing List",
+      "ref": "D1",
+      "value": "PACKING LIST"
+     },
+     {
+      "id": "c:Packing List!E1",
+      "sheet": "Packing List",
+      "ref": "E1",
+      "value": "PACKING LIST"
+     },
+     {
+      "id": "c:Packing List!F1",
+      "sheet": "Packing List",
+      "ref": "F1",
+      "value": "PACKING LIST"
+     },
+     {
+      "id": "c:Packing List!G1",
+      "sheet": "Packing List",
+      "ref": "G1",
+      "value": "PACKING LIST"
+     },
+     {
+      "id": "c:Packing List!H1",
+      "sheet": "Packing List",
+      "ref": "H1",
+      "value": "PACKING LIST"
+     },
+     {
+      "id": "c:Packing List!A2",
+      "sheet": "Packing List",
+      "ref": "A2",
+      "value": "PACKING LIST"
+     },
+     {
+      "id": "c:Packing List!B2",
+      "sheet": "Packing List",
+      "ref": "B2",
+      "value": "PACKING LIST"
+     },
+     {
+      "id": "c:Packing List!C2",
+      "sheet": "Packing List",
+      "ref": "C2",
+      "value": "PACKING LIST"
+     },
+     {
+      "id": "c:Packing List!D2",
+      "sheet": "Packing List",
+      "ref": "D2",
+      "value": "PACKING LIST"
+     },
+     {
+      "id": "c:Packing List!E2",
+      "sheet": "Packing List",
+      "ref": "E2",
+      "value": "PACKING LIST"
+     },
+     {
+      "id": "c:Packing List!F2",
+      "sheet": "Packing List",
+      "ref": "F2",
+      "value": "PACKING LIST"
+     },
+     {
+      "id": "c:Packing List!G2",
+      "sheet": "Packing List",
+      "ref": "G2",
+      "value": "PACKING LIST"
+     },
+     {
+      "id": "c:Packing List!H2",
+      "sheet": "Packing List",
+      "ref": "H2",
+      "value": "PACKING LIST"
+     },
+     {
+      "id": "c:Packing List!A3",
+      "sheet": "Packing List",
+      "ref": "A3",
+      "value": "Exporter:"
+     },
+     {
+      "id": "c:Packing List!B3",
+      "sheet": "Packing List",
+      "ref": "B3",
+      "value": "Ramesh Exports"
+     },
+     {
+      "id": "c:Packing List!E3",
+      "sheet": "Packing List",
+      "ref": "E3",
+      "value": "Invoice No.:"
+     },
+     {
+      "id": "c:Packing List!F3",
+      "sheet": "Packing List",
+      "ref": "F3",
+      "value": "EXP/118"
+     },
+     {
+      "id": "c:Packing List!A4",
+      "sheet": "Packing List",
+      "ref": "A4",
+      "value": "Consignee:"
+     },
+     {
+      "id": "c:Packing List!B4",
+      "sheet": "Packing List",
+      "ref": "B4",
+      "value": "Thames Street Apparel Ltd"
+     },
+     {
+      "id": "c:Packing List!E4",
+      "sheet": "Packing List",
+      "ref": "E4",
+      "value": "Invoice date:"
+     },
+     {
+      "id": "c:Packing List!F4",
+      "sheet": "Packing List",
+      "ref": "F4",
+      "value": "10/12/2026"
+     },
+     {
+      "id": "c:Packing List!A5",
+      "sheet": "Packing List",
+      "ref": "A5",
+      "value": "Marks & Nos:"
+     },
+     {
+      "id": "c:Packing List!B5",
+      "sheet": "Packing List",
+      "ref": "B5",
+      "value": "TSA-PO-7781 / GB",
+      "merged": "B5:D6"
+     },
+     {
+      "id": "c:Packing List!C5",
+      "sheet": "Packing List",
+      "ref": "C5",
+      "value": "TSA-PO-7781 / GB"
+     },
+     {
+      "id": "c:Packing List!D5",
+      "sheet": "Packing List",
+      "ref": "D5",
+      "value": "TSA-PO-7781 / GB"
+     },
+     {
+      "id": "c:Packing List!B6",
+      "sheet": "Packing List",
+      "ref": "B6",
+      "value": "TSA-PO-7781 / GB"
+     },
+     {
+      "id": "c:Packing List!C6",
+      "sheet": "Packing List",
+      "ref": "C6",
+      "value": "TSA-PO-7781 / GB"
+     },
+     {
+      "id": "c:Packing List!D6",
+      "sheet": "Packing List",
+      "ref": "D6",
+      "value": "TSA-PO-7781 / GB"
+     },
+     {
+      "id": "c:Packing List!A8",
+      "sheet": "Packing List",
+      "ref": "A8",
+      "value": "Country of origin: India. Packed in export-worthy cartons."
+     },
+     {
+      "id": "c:Packing List!A10",
+      "sheet": "Packing List",
+      "ref": "A10",
+      "value": "Carton No."
+     },
+     {
+      "id": "c:Packing List!B10",
+      "sheet": "Packing List",
+      "ref": "B10",
+      "value": "Style No."
+     },
+     {
+      "id": "c:Packing List!C10",
+      "sheet": "Packing List",
+      "ref": "C10",
+      "value": "Description"
+     },
+     {
+      "id": "c:Packing List!D10",
+      "sheet": "Packing List",
+      "ref": "D10",
+      "value": "HS Code"
+     },
+     {
+      "id": "c:Packing List!E10",
+      "sheet": "Packing List",
+      "ref": "E10",
+      "value": "Pcs / Carton"
+     },
+     {
+      "id": "c:Packing List!F10",
+      "sheet": "Packing List",
+      "ref": "F10",
+      "value": "Total Qty"
+     },
+     {
+      "id": "c:Packing List!G10",
+      "sheet": "Packing List",
+      "ref": "G10",
+      "value": "Net Wt (kg)"
+     },
+     {
+      "id": "c:Packing List!H10",
+      "sheet": "Packing List",
+      "ref": "H10",
+      "value": "Gross Wt (kg)"
+     },
+     {
+      "id": "c:Packing List!A11",
+      "sheet": "Packing List",
+      "ref": "A11",
+      "value": "1-60"
+     },
+     {
+      "id": "c:Packing List!B11",
+      "sheet": "Packing List",
+      "ref": "B11",
+      "value": "TS-180-WHT"
+     },
+     {
+      "id": "c:Packing List!C11",
+      "sheet": "Packing List",
+      "ref": "C11",
+      "value": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM"
+     },
+     {
+      "id": "c:Packing List!D11",
+      "sheet": "Packing List",
+      "ref": "D11",
+      "value": "6109.90.00"
+     },
+     {
+      "id": "c:Packing List!E11",
+      "sheet": "Packing List",
+      "ref": "E11",
+      "value": "50"
+     },
+     {
+      "id": "c:Packing List!F11",
+      "sheet": "Packing List",
+      "ref": "F11",
+      "value": "3,000 PCS"
+     },
+     {
+      "id": "c:Packing List!G11",
+      "sheet": "Packing List",
+      "ref": "G11",
+      "value": "870.000"
+     },
+     {
+      "id": "c:Packing List!H11",
+      "sheet": "Packing List",
+      "ref": "H11",
+      "value": "1,104.000"
+     },
+     {
+      "id": "c:Packing List!A12",
+      "sheet": "Packing List",
+      "ref": "A12",
+      "value": "61-100"
+     },
+     {
+      "id": "c:Packing List!B12",
+      "sheet": "Packing List",
+      "ref": "B12",
+      "value": "TS-180-NVY"
+     },
+     {
+      "id": "c:Packing List!C12",
+      "sheet": "Packing List",
+      "ref": "C12",
+      "value": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM"
+     },
+     {
+      "id": "c:Packing List!D12",
+      "sheet": "Packing List",
+      "ref": "D12",
+      "value": "6109.90.00"
+     },
+     {
+      "id": "c:Packing List!E12",
+      "sheet": "Packing List",
+      "ref": "E12",
+      "value": "50"
+     },
+     {
+      "id": "c:Packing List!F12",
+      "sheet": "Packing List",
+      "ref": "F12",
+      "value": "2,000 PCS"
+     },
+     {
+      "id": "c:Packing List!G12",
+      "sheet": "Packing List",
+      "ref": "G12",
+      "value": "580.000"
+     },
+     {
+      "id": "c:Packing List!H12",
+      "sheet": "Packing List",
+      "ref": "H12",
+      "value": "736.000"
+     },
+     {
+      "id": "c:Packing List!A14",
+      "sheet": "Packing List",
+      "ref": "A14",
+      "value": "TOTAL"
+     },
+     {
+      "id": "c:Packing List!F14",
+      "sheet": "Packing List",
+      "ref": "F14",
+      "value": "4,800"
+     },
+     {
+      "id": "c:Packing List!G14",
+      "sheet": "Packing List",
+      "ref": "G14",
+      "value": "1,450.000"
+     },
+     {
+      "id": "c:Packing List!H14",
+      "sheet": "Packing List",
+      "ref": "H14",
+      "value": "1,840.000"
+     },
+     {
+      "id": "c:Packing List!A16",
+      "sheet": "Packing List",
+      "ref": "A16",
+      "value": "Total packages:"
+     },
+     {
+      "id": "c:Packing List!C16",
+      "sheet": "Packing List",
+      "ref": "C16",
+      "value": "100 cartons"
+     },
+     {
+      "id": "c:Packing List!A17",
+      "sheet": "Packing List",
+      "ref": "A17",
+      "value": "Package type:"
+     },
+     {
+      "id": "c:Packing List!C17",
+      "sheet": "Packing List",
+      "ref": "C17",
+      "value": "Cartons"
+     },
+     {
+      "id": "c:Packing List!A18",
+      "sheet": "Packing List",
+      "ref": "A18",
+      "value": "Pcs per carton:"
+     },
+     {
+      "id": "c:Packing List!C18",
+      "sheet": "Packing List",
+      "ref": "C18",
+      "value": "50"
+     },
+     {
+      "id": "c:Packing List!A19",
+      "sheet": "Packing List",
+      "ref": "A19",
+      "value": "Measurement (CBM):"
+     },
+     {
+      "id": "c:Packing List!C19",
+      "sheet": "Packing List",
+      "ref": "C19",
+      "value": "9.600"
+     },
+     {
+      "id": "c:Packing List!A21",
+      "sheet": "Packing List",
+      "ref": "A21",
+      "value": "Packed under supervision. All cartons marked with style, size ratio and carton number."
+     }
+    ],
+    "lines": [],
+    "quality": {
+     "textDensity": 69
+    },
+    "derived": {
+     "sheets": {
+      "Packing List": {
+       "header": {
+        "row": 10,
+        "roles": {
+         "carton": "A",
+         "style": "B",
+         "description": "C",
+         "hs": "D",
+         "perCarton": "E",
+         "qty": "F",
+         "net": "G",
+         "gross": "H"
+        }
+       },
+       "rows": [
+        {
+         "row": 11,
+         "cells": {
+          "A": "1-60",
+          "B": "TS-180-WHT",
+          "C": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+          "D": "6109.90.00",
+          "E": "50",
+          "F": "3,000 PCS",
+          "G": "870.000",
+          "H": "1,104.000"
+         }
+        },
+        {
+         "row": 12,
+         "cells": {
+          "A": "61-100",
+          "B": "TS-180-NVY",
+          "C": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM",
+          "D": "6109.90.00",
+          "E": "50",
+          "F": "2,000 PCS",
+          "G": "580.000",
+          "H": "736.000"
+         }
+        }
+       ],
+       "totals": {
+        "row": 14,
+        "cells": {
+         "A": "TOTAL",
+         "F": "4,800",
+         "G": "1,450.000",
+         "H": "1,840.000"
+        }
+       },
+       "cartonRows": [
+        {
+         "row": 11,
+         "text": "1-60",
+         "cartons": 60
+        },
+        {
+         "row": 12,
+         "text": "61-100",
+         "cartons": 40
+        }
+       ],
+       "packages": 100
+      }
+     },
+     "packingList": {
+      "header": {
+       "row": 10,
+       "roles": {
+        "carton": "A",
+        "style": "B",
+        "description": "C",
+        "hs": "D",
+        "perCarton": "E",
+        "qty": "F",
+        "net": "G",
+        "gross": "H"
+       }
+      },
+      "rows": [
+       {
+        "row": 11,
+        "cells": {
+         "A": "1-60",
+         "B": "TS-180-WHT",
+         "C": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+         "D": "6109.90.00",
+         "E": "50",
+         "F": "3,000 PCS",
+         "G": "870.000",
+         "H": "1,104.000"
+        }
+       },
+       {
+        "row": 12,
+        "cells": {
+         "A": "61-100",
+         "B": "TS-180-NVY",
+         "C": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM",
+         "D": "6109.90.00",
+         "E": "50",
+         "F": "2,000 PCS",
+         "G": "580.000",
+         "H": "736.000"
+        }
+       }
+      ],
+      "totals": {
+       "row": 14,
+       "cells": {
+        "A": "TOTAL",
+        "F": "4,800",
+        "G": "1,450.000",
+        "H": "1,840.000"
+       }
+      },
+      "cartonRows": [
+       {
+        "row": 11,
+        "text": "1-60",
+        "cartons": 60
+       },
+       {
+        "row": 12,
+        "text": "61-100",
+        "cartons": 40
+       }
+      ],
+      "packages": 100
+     }
+    }
+   }
+  },
+  {
+   "doc": "01-po.eml",
+   "text": {
+    "format": "email",
+    "pages": 1,
+    "pageSizes": [],
+    "tokens": [
+     {
+      "id": "t1",
+      "text": "Hi",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 1,
+      "charStart": 0,
+      "charEnd": 2
+     },
+     {
+      "id": "t2",
+      "text": "Ramesh,",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 1,
+      "charStart": 3,
+      "charEnd": 10
+     },
+     {
+      "id": "t3",
+      "text": "Please",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 3,
+      "charStart": 0,
+      "charEnd": 6
+     },
+     {
+      "id": "t4",
+      "text": "find",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 3,
+      "charStart": 7,
+      "charEnd": 11
+     },
+     {
+      "id": "t5",
+      "text": "below",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 3,
+      "charStart": 12,
+      "charEnd": 17
+     },
+     {
+      "id": "t6",
+      "text": "our",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 3,
+      "charStart": 18,
+      "charEnd": 21
+     },
+     {
+      "id": "t7",
+      "text": "purchase",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 3,
+      "charStart": 22,
+      "charEnd": 30
+     },
+     {
+      "id": "t8",
+      "text": "order",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 3,
+      "charStart": 31,
+      "charEnd": 36
+     },
+     {
+      "id": "t9",
+      "text": "for",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 3,
+      "charStart": 37,
+      "charEnd": 40
+     },
+     {
+      "id": "t10",
+      "text": "the",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 3,
+      "charStart": 41,
+      "charEnd": 44
+     },
+     {
+      "id": "t11",
+      "text": "next",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 3,
+      "charStart": 45,
+      "charEnd": 49
+     },
+     {
+      "id": "t12",
+      "text": "shipment.",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 3,
+      "charStart": 50,
+      "charEnd": 59
+     },
+     {
+      "id": "t13",
+      "text": "PO",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 5,
+      "charStart": 0,
+      "charEnd": 2
+     },
+     {
+      "id": "t14",
+      "text": "No.:",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 5,
+      "charStart": 3,
+      "charEnd": 7
+     },
+     {
+      "id": "t15",
+      "text": "TSA-PO-7781",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 5,
+      "charStart": 8,
+      "charEnd": 19
+     },
+     {
+      "id": "t16",
+      "text": "PO",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 6,
+      "charStart": 0,
+      "charEnd": 2
+     },
+     {
+      "id": "t17",
+      "text": "date:",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 6,
+      "charStart": 3,
+      "charEnd": 8
+     },
+     {
+      "id": "t18",
+      "text": "18-Nov-26",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 6,
+      "charStart": 9,
+      "charEnd": 18
+     },
+     {
+      "id": "t19",
+      "text": "Buyer:",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 7,
+      "charStart": 0,
+      "charEnd": 6
+     },
+     {
+      "id": "t20",
+      "text": "Thames",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 7,
+      "charStart": 7,
+      "charEnd": 13
+     },
+     {
+      "id": "t21",
+      "text": "Street",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 7,
+      "charStart": 14,
+      "charEnd": 20
+     },
+     {
+      "id": "t22",
+      "text": "Apparel",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 7,
+      "charStart": 21,
+      "charEnd": 28
+     },
+     {
+      "id": "t23",
+      "text": "Ltd,",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 7,
+      "charStart": 29,
+      "charEnd": 33
+     },
+     {
+      "id": "t24",
+      "text": "22",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 7,
+      "charStart": 34,
+      "charEnd": 36
+     },
+     {
+      "id": "t25",
+      "text": "Commercial",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 7,
+      "charStart": 37,
+      "charEnd": 47
+     },
+     {
+      "id": "t26",
+      "text": "Road,",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 7,
+      "charStart": 48,
+      "charEnd": 53
+     },
+     {
+      "id": "t27",
+      "text": "London",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 7,
+      "charStart": 54,
+      "charEnd": 60
+     },
+     {
+      "id": "t28",
+      "text": "E1",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 7,
+      "charStart": 61,
+      "charEnd": 63
+     },
+     {
+      "id": "t29",
+      "text": "1LN,",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 7,
+      "charStart": 64,
+      "charEnd": 68
+     },
+     {
+      "id": "t30",
+      "text": "United",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 7,
+      "charStart": 69,
+      "charEnd": 75
+     },
+     {
+      "id": "t31",
+      "text": "Kingdom",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 7,
+      "charStart": 76,
+      "charEnd": 83
+     },
+     {
+      "id": "t32",
+      "text": "Country:",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 8,
+      "charStart": 0,
+      "charEnd": 8
+     },
+     {
+      "id": "t33",
+      "text": "United",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 8,
+      "charStart": 9,
+      "charEnd": 15
+     },
+     {
+      "id": "t34",
+      "text": "Kingdom",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 8,
+      "charStart": 16,
+      "charEnd": 23
+     },
+     {
+      "id": "t35",
+      "text": "Item",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 10,
+      "charStart": 0,
+      "charEnd": 4
+     },
+     {
+      "id": "t36",
+      "text": "1:",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 10,
+      "charStart": 5,
+      "charEnd": 7
+     },
+     {
+      "id": "t37",
+      "text": "TS-180-WHT",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 10,
+      "charStart": 8,
+      "charEnd": 18
+     },
+     {
+      "id": "t38",
+      "text": "-",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 10,
+      "charStart": 19,
+      "charEnd": 20
+     },
+     {
+      "id": "t39",
+      "text": "Men's",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 10,
+      "charStart": 21,
+      "charEnd": 26
+     },
+     {
+      "id": "t40",
+      "text": "100%",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 10,
+      "charStart": 27,
+      "charEnd": 31
+     },
+     {
+      "id": "t41",
+      "text": "cotton",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 10,
+      "charStart": 32,
+      "charEnd": 38
+     },
+     {
+      "id": "t42",
+      "text": "knitted",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 10,
+      "charStart": 39,
+      "charEnd": 46
+     },
+     {
+      "id": "t43",
+      "text": "crew-neck",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 10,
+      "charStart": 47,
+      "charEnd": 56
+     },
+     {
+      "id": "t44",
+      "text": "T-shirt,",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 10,
+      "charStart": 57,
+      "charEnd": 65
+     },
+     {
+      "id": "t45",
+      "text": "white,",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 10,
+      "charStart": 66,
+      "charEnd": 72
+     },
+     {
+      "id": "t46",
+      "text": "180",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 10,
+      "charStart": 73,
+      "charEnd": 76
+     },
+     {
+      "id": "t47",
+      "text": "GSM",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 10,
+      "charStart": 77,
+      "charEnd": 80
+     },
+     {
+      "id": "t48",
+      "text": "-",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 10,
+      "charStart": 81,
+      "charEnd": 82
+     },
+     {
+      "id": "t49",
+      "text": "3,000",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 10,
+      "charStart": 83,
+      "charEnd": 88
+     },
+     {
+      "id": "t50",
+      "text": "pcs",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 10,
+      "charStart": 89,
+      "charEnd": 92
+     },
+     {
+      "id": "t51",
+      "text": "@",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 10,
+      "charStart": 93,
+      "charEnd": 94
+     },
+     {
+      "id": "t52",
+      "text": "USD",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 10,
+      "charStart": 95,
+      "charEnd": 98
+     },
+     {
+      "id": "t53",
+      "text": "3.40",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 10,
+      "charStart": 99,
+      "charEnd": 103
+     },
+     {
+      "id": "t54",
+      "text": "Item",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 11,
+      "charStart": 0,
+      "charEnd": 4
+     },
+     {
+      "id": "t55",
+      "text": "2:",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 11,
+      "charStart": 5,
+      "charEnd": 7
+     },
+     {
+      "id": "t56",
+      "text": "TS-180-NVY",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 11,
+      "charStart": 8,
+      "charEnd": 18
+     },
+     {
+      "id": "t57",
+      "text": "-",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 11,
+      "charStart": 19,
+      "charEnd": 20
+     },
+     {
+      "id": "t58",
+      "text": "Men's",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 11,
+      "charStart": 21,
+      "charEnd": 26
+     },
+     {
+      "id": "t59",
+      "text": "100%",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 11,
+      "charStart": 27,
+      "charEnd": 31
+     },
+     {
+      "id": "t60",
+      "text": "cotton",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 11,
+      "charStart": 32,
+      "charEnd": 38
+     },
+     {
+      "id": "t61",
+      "text": "knitted",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 11,
+      "charStart": 39,
+      "charEnd": 46
+     },
+     {
+      "id": "t62",
+      "text": "crew-neck",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 11,
+      "charStart": 47,
+      "charEnd": 56
+     },
+     {
+      "id": "t63",
+      "text": "T-shirt,",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 11,
+      "charStart": 57,
+      "charEnd": 65
+     },
+     {
+      "id": "t64",
+      "text": "navy,",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 11,
+      "charStart": 66,
+      "charEnd": 71
+     },
+     {
+      "id": "t65",
+      "text": "180",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 11,
+      "charStart": 72,
+      "charEnd": 75
+     },
+     {
+      "id": "t66",
+      "text": "GSM",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 11,
+      "charStart": 76,
+      "charEnd": 79
+     },
+     {
+      "id": "t67",
+      "text": "-",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 11,
+      "charStart": 80,
+      "charEnd": 81
+     },
+     {
+      "id": "t68",
+      "text": "2,000",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 11,
+      "charStart": 82,
+      "charEnd": 87
+     },
+     {
+      "id": "t69",
+      "text": "pcs",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 11,
+      "charStart": 88,
+      "charEnd": 91
+     },
+     {
+      "id": "t70",
+      "text": "@",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 11,
+      "charStart": 92,
+      "charEnd": 93
+     },
+     {
+      "id": "t71",
+      "text": "USD",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 11,
+      "charStart": 94,
+      "charEnd": 97
+     },
+     {
+      "id": "t72",
+      "text": "3.40",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 11,
+      "charStart": 98,
+      "charEnd": 102
+     },
+     {
+      "id": "t73",
+      "text": "Delivery",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 13,
+      "charStart": 0,
+      "charEnd": 8
+     },
+     {
+      "id": "t74",
+      "text": "terms:",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 13,
+      "charStart": 9,
+      "charEnd": 15
+     },
+     {
+      "id": "t75",
+      "text": "FOB",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 13,
+      "charStart": 16,
+      "charEnd": 19
+     },
+     {
+      "id": "t76",
+      "text": "Tuticorin",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 13,
+      "charStart": 20,
+      "charEnd": 29
+     },
+     {
+      "id": "t77",
+      "text": "Payment:",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 14,
+      "charStart": 0,
+      "charEnd": 8
+     },
+     {
+      "id": "t78",
+      "text": "Letter",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 14,
+      "charStart": 9,
+      "charEnd": 15
+     },
+     {
+      "id": "t79",
+      "text": "of",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 14,
+      "charStart": 16,
+      "charEnd": 18
+     },
+     {
+      "id": "t80",
+      "text": "credit",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 14,
+      "charStart": 19,
+      "charEnd": 25
+     },
+     {
+      "id": "t81",
+      "text": "(L/C",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 14,
+      "charStart": 26,
+      "charEnd": 30
+     },
+     {
+      "id": "t82",
+      "text": "to",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 14,
+      "charStart": 31,
+      "charEnd": 33
+     },
+     {
+      "id": "t83",
+      "text": "be",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 14,
+      "charStart": 34,
+      "charEnd": 36
+     },
+     {
+      "id": "t84",
+      "text": "opened",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 14,
+      "charStart": 37,
+      "charEnd": 43
+     },
+     {
+      "id": "t85",
+      "text": "by",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 14,
+      "charStart": 44,
+      "charEnd": 46
+     },
+     {
+      "id": "t86",
+      "text": "Albion",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 14,
+      "charStart": 47,
+      "charEnd": 53
+     },
+     {
+      "id": "t87",
+      "text": "Bank",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 14,
+      "charStart": 54,
+      "charEnd": 58
+     },
+     {
+      "id": "t88",
+      "text": "plc)",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 14,
+      "charStart": 59,
+      "charEnd": 63
+     },
+     {
+      "id": "t89",
+      "text": "Port",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 15,
+      "charStart": 0,
+      "charEnd": 4
+     },
+     {
+      "id": "t90",
+      "text": "of",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 15,
+      "charStart": 5,
+      "charEnd": 7
+     },
+     {
+      "id": "t91",
+      "text": "loading:",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 15,
+      "charStart": 8,
+      "charEnd": 16
+     },
+     {
+      "id": "t92",
+      "text": "Tuticorin",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 15,
+      "charStart": 17,
+      "charEnd": 26
+     },
+     {
+      "id": "t93",
+      "text": "Port",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 16,
+      "charStart": 0,
+      "charEnd": 4
+     },
+     {
+      "id": "t94",
+      "text": "of",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 16,
+      "charStart": 5,
+      "charEnd": 7
+     },
+     {
+      "id": "t95",
+      "text": "discharge:",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 16,
+      "charStart": 8,
+      "charEnd": 18
+     },
+     {
+      "id": "t96",
+      "text": "Felixstowe",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 16,
+      "charStart": 19,
+      "charEnd": 29
+     },
+     {
+      "id": "t97",
+      "text": "Currency:",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 17,
+      "charStart": 0,
+      "charEnd": 9
+     },
+     {
+      "id": "t98",
+      "text": "USD",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 17,
+      "charStart": 10,
+      "charEnd": 13
+     },
+     {
+      "id": "t99",
+      "text": "Please",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 19,
+      "charStart": 0,
+      "charEnd": 6
+     },
+     {
+      "id": "t100",
+      "text": "confirm",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 19,
+      "charStart": 7,
+      "charEnd": 14
+     },
+     {
+      "id": "t101",
+      "text": "the",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 19,
+      "charStart": 15,
+      "charEnd": 18
+     },
+     {
+      "id": "t102",
+      "text": "order",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 19,
+      "charStart": 19,
+      "charEnd": 24
+     },
+     {
+      "id": "t103",
+      "text": "and",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 19,
+      "charStart": 25,
+      "charEnd": 28
+     },
+     {
+      "id": "t104",
+      "text": "the",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 19,
+      "charStart": 29,
+      "charEnd": 32
+     },
+     {
+      "id": "t105",
+      "text": "shipment",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 19,
+      "charStart": 33,
+      "charEnd": 41
+     },
+     {
+      "id": "t106",
+      "text": "date.",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 19,
+      "charStart": 42,
+      "charEnd": 47
+     },
+     {
+      "id": "t107",
+      "text": "Regards,",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 21,
+      "charStart": 0,
+      "charEnd": 8
+     },
+     {
+      "id": "t108",
+      "text": "Anita",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 22,
+      "charStart": 0,
+      "charEnd": 5
+     },
+     {
+      "id": "t109",
+      "text": "Clarke",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 22,
+      "charStart": 6,
+      "charEnd": 12
+     },
+     {
+      "id": "t110",
+      "text": "Procurement,",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 23,
+      "charStart": 0,
+      "charEnd": 12
+     },
+     {
+      "id": "t111",
+      "text": "Thames",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 23,
+      "charStart": 13,
+      "charEnd": 19
+     },
+     {
+      "id": "t112",
+      "text": "Street",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 23,
+      "charStart": 20,
+      "charEnd": 26
+     },
+     {
+      "id": "t113",
+      "text": "Apparel",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 23,
+      "charStart": 27,
+      "charEnd": 34
+     },
+     {
+      "id": "t114",
+      "text": "Ltd",
+      "page": 1,
+      "bbox": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "source": "text",
+      "line": 23,
+      "charStart": 35,
+      "charEnd": 38
+     }
+    ],
+    "cells": [],
+    "lines": [
+     "Hi Ramesh,",
+     "",
+     "Please find below our purchase order for the next shipment.",
+     "",
+     "PO No.: TSA-PO-7781",
+     "PO date: 18-Nov-26",
+     "Buyer: Thames Street Apparel Ltd, 22 Commercial Road, London E1 1LN, United Kingdom",
+     "Country: United Kingdom",
+     "",
+     "Item 1: TS-180-WHT - Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM - 3,000 pcs @ USD 3.40",
+     "Item 2: TS-180-NVY - Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM - 2,000 pcs @ USD 3.40",
+     "",
+     "Delivery terms: FOB Tuticorin",
+     "Payment: Letter of credit (L/C to be opened by Albion Bank plc)",
+     "Port of loading: Tuticorin",
+     "Port of discharge: Felixstowe",
+     "Currency: USD",
+     "",
+     "Please confirm the order and the shipment date.",
+     "",
+     "Regards,",
+     "Anita Clarke",
+     "Procurement, Thames Street Apparel Ltd"
+    ],
+    "quality": {
+     "textDensity": 114
+    },
+    "derived": {
+     "subject": "Purchase order TSA-PO-7781",
+     "from": "procurement@thames-street-apparel-ltd.example",
+     "fromName": "Thames Street Apparel Ltd"
+    }
+   }
+  }
+ ],
+ "observations": [
+  {
+   "key": "01-po.eml:buyer.address",
+   "doc": "01-po.eml",
+   "factKey": "buyer.address",
+   "lineNo": null,
+   "raw": "22 Commercial Road, London E1 1LN, United Kingdom",
+   "value": "22 Commercial Road, London E1 1LN, United Kingdom",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "01-po.eml:buyer.country",
+   "doc": "01-po.eml",
+   "factKey": "buyer.country",
+   "lineNo": null,
+   "raw": "United Kingdom",
+   "value": "GB",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "01-po.eml:buyer.name",
+   "doc": "01-po.eml",
+   "factKey": "buyer.name",
+   "lineNo": null,
+   "raw": "Thames Street Apparel Ltd",
+   "value": "Thames Street Apparel Ltd",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "01-po.eml:lines[0].description",
+   "doc": "01-po.eml",
+   "factKey": "lines[0].description",
+   "lineNo": 0,
+   "raw": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+   "value": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "01-po.eml:lines[0].qty",
+   "doc": "01-po.eml",
+   "factKey": "lines[0].qty",
+   "lineNo": 0,
+   "raw": "3,000",
+   "value": "3000",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "01-po.eml:lines[0].style_no",
+   "doc": "01-po.eml",
+   "factKey": "lines[0].style_no",
+   "lineNo": 0,
+   "raw": "TS-180-WHT",
+   "value": "TS-180-WHT",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "01-po.eml:lines[0].unit_price",
+   "doc": "01-po.eml",
+   "factKey": "lines[0].unit_price",
+   "lineNo": 0,
+   "raw": "USD 3.40",
+   "value": "3.4",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "01-po.eml:lines[0].uqc",
+   "doc": "01-po.eml",
+   "factKey": "lines[0].uqc",
+   "lineNo": 0,
+   "raw": "pcs",
+   "value": "PCS",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "01-po.eml:lines[1].description",
+   "doc": "01-po.eml",
+   "factKey": "lines[1].description",
+   "lineNo": 1,
+   "raw": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM",
+   "value": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "01-po.eml:lines[1].qty",
+   "doc": "01-po.eml",
+   "factKey": "lines[1].qty",
+   "lineNo": 1,
+   "raw": "2,000",
+   "value": "2000",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "01-po.eml:lines[1].style_no",
+   "doc": "01-po.eml",
+   "factKey": "lines[1].style_no",
+   "lineNo": 1,
+   "raw": "TS-180-NVY",
+   "value": "TS-180-NVY",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "01-po.eml:lines[1].unit_price",
+   "doc": "01-po.eml",
+   "factKey": "lines[1].unit_price",
+   "lineNo": 1,
+   "raw": "USD 3.40",
+   "value": "3.4",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "01-po.eml:lines[1].uqc",
+   "doc": "01-po.eml",
+   "factKey": "lines[1].uqc",
+   "lineNo": 1,
+   "raw": "pcs",
+   "value": "PCS",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "01-po.eml:ref.po_date",
+   "doc": "01-po.eml",
+   "factKey": "ref.po_date",
+   "lineNo": null,
+   "raw": "18-Nov-26",
+   "value": "2026-11-18",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "01-po.eml:ref.po_no",
+   "doc": "01-po.eml",
+   "factKey": "ref.po_no",
+   "lineNo": null,
+   "raw": "TSA-PO-7781",
+   "value": "TSA-PO-7781",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "01-po.eml:ship.port_discharge",
+   "doc": "01-po.eml",
+   "factKey": "ship.port_discharge",
+   "lineNo": null,
+   "raw": "Felixstowe",
+   "value": "GBFXT",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "01-po.eml:ship.port_loading",
+   "doc": "01-po.eml",
+   "factKey": "ship.port_loading",
+   "lineNo": null,
+   "raw": "Tuticorin",
+   "value": "INTUT",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "01-po.eml:terms.incoterm",
+   "doc": "01-po.eml",
+   "factKey": "terms.incoterm",
+   "lineNo": null,
+   "raw": "FOB Tuticorin",
+   "value": "FOB",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "01-po.eml:terms.incoterm_place",
+   "doc": "01-po.eml",
+   "factKey": "terms.incoterm_place",
+   "lineNo": null,
+   "raw": "Tuticorin",
+   "value": "Tuticorin",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "01-po.eml:terms.payment",
+   "doc": "01-po.eml",
+   "factKey": "terms.payment",
+   "lineNo": null,
+   "raw": "Letter of credit",
+   "value": "LC",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "01-po.eml:totals.currency",
+   "doc": "01-po.eml",
+   "factKey": "totals.currency",
+   "lineNo": null,
+   "raw": "USD",
+   "value": "USD",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:buyer.address",
+   "doc": "02-ci.pdf",
+   "factKey": "buyer.address",
+   "lineNo": null,
+   "raw": "22 Commercial Road, London E1 1LN, United Kingdom",
+   "value": "22 Commercial Road, London E1 1LN, United Kingdom",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:buyer.country",
+   "doc": "02-ci.pdf",
+   "factKey": "buyer.country",
+   "lineNo": null,
+   "raw": "United Kingdom",
+   "value": "GB",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:buyer.name",
+   "doc": "02-ci.pdf",
+   "factKey": "buyer.name",
+   "lineNo": null,
+   "raw": "Thames Street Apparel Ltd",
+   "value": "Thames Street Apparel Ltd",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:comp.igst_mode",
+   "doc": "02-ci.pdf",
+   "factKey": "comp.igst_mode",
+   "lineNo": null,
+   "raw": "Supply meant for export on payment of IGST",
+   "value": "IGST_PAID",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:comp.origin_country",
+   "doc": "02-ci.pdf",
+   "factKey": "comp.origin_country",
+   "lineNo": null,
+   "raw": "India",
+   "value": "IN",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:consignee.address",
+   "doc": "02-ci.pdf",
+   "factKey": "consignee.address",
+   "lineNo": null,
+   "raw": "22 Commercial Road, London E1 1LN, United Kingdom",
+   "value": "22 Commercial Road, London E1 1LN, United Kingdom",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:consignee.name",
+   "doc": "02-ci.pdf",
+   "factKey": "consignee.name",
+   "lineNo": null,
+   "raw": "Thames Street Apparel Ltd",
+   "value": "Thames Street Apparel Ltd",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:exporter.address",
+   "doc": "02-ci.pdf",
+   "factKey": "exporter.address",
+   "lineNo": null,
+   "raw": "14 Kumaran Road, Tiruppur 641601, Tamil Nadu, India",
+   "value": "14 Kumaran Road, Tiruppur 641601, Tamil Nadu, India",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:exporter.gstin",
+   "doc": "02-ci.pdf",
+   "factKey": "exporter.gstin",
+   "lineNo": null,
+   "raw": "33AABCR1234M1Z5",
+   "value": "33AABCR1234M1Z5",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:exporter.iec",
+   "doc": "02-ci.pdf",
+   "factKey": "exporter.iec",
+   "lineNo": null,
+   "raw": "AABCR1234M",
+   "value": "AABCR1234M",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:exporter.name",
+   "doc": "02-ci.pdf",
+   "factKey": "exporter.name",
+   "lineNo": null,
+   "raw": "Ramesh Exports",
+   "value": "Ramesh Exports",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:lines[0].amount",
+   "doc": "02-ci.pdf",
+   "factKey": "lines[0].amount",
+   "lineNo": 0,
+   "raw": "10,200.00",
+   "value": 1020000,
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:lines[0].description",
+   "doc": "02-ci.pdf",
+   "factKey": "lines[0].description",
+   "lineNo": 0,
+   "raw": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+   "value": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:lines[0].hs_code",
+   "doc": "02-ci.pdf",
+   "factKey": "lines[0].hs_code",
+   "lineNo": 0,
+   "raw": "6109.10.00",
+   "value": "61091000",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:lines[0].qty",
+   "doc": "02-ci.pdf",
+   "factKey": "lines[0].qty",
+   "lineNo": 0,
+   "raw": "3,000",
+   "value": "3000",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:lines[0].style_no",
+   "doc": "02-ci.pdf",
+   "factKey": "lines[0].style_no",
+   "lineNo": 0,
+   "raw": "TS-180-WHT",
+   "value": "TS-180-WHT",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:lines[0].unit_price",
+   "doc": "02-ci.pdf",
+   "factKey": "lines[0].unit_price",
+   "lineNo": 0,
+   "raw": "3.40",
+   "value": "3.4",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:lines[0].uqc",
+   "doc": "02-ci.pdf",
+   "factKey": "lines[0].uqc",
+   "lineNo": 0,
+   "raw": "PCS",
+   "value": "PCS",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:lines[1].amount",
+   "doc": "02-ci.pdf",
+   "factKey": "lines[1].amount",
+   "lineNo": 1,
+   "raw": "6,400.00",
+   "value": 640000,
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:lines[1].description",
+   "doc": "02-ci.pdf",
+   "factKey": "lines[1].description",
+   "lineNo": 1,
+   "raw": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM",
+   "value": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:lines[1].hs_code",
+   "doc": "02-ci.pdf",
+   "factKey": "lines[1].hs_code",
+   "lineNo": 1,
+   "raw": "6109.10.00",
+   "value": "61091000",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:lines[1].qty",
+   "doc": "02-ci.pdf",
+   "factKey": "lines[1].qty",
+   "lineNo": 1,
+   "raw": "2,000",
+   "value": "2000",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:lines[1].style_no",
+   "doc": "02-ci.pdf",
+   "factKey": "lines[1].style_no",
+   "lineNo": 1,
+   "raw": "TS-180-NVY",
+   "value": "TS-180-NVY",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:lines[1].unit_price",
+   "doc": "02-ci.pdf",
+   "factKey": "lines[1].unit_price",
+   "lineNo": 1,
+   "raw": "3.20",
+   "value": "3.2",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:lines[1].uqc",
+   "doc": "02-ci.pdf",
+   "factKey": "lines[1].uqc",
+   "lineNo": 1,
+   "raw": "PCS",
+   "value": "PCS",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:notify.name",
+   "doc": "02-ci.pdf",
+   "factKey": "notify.name",
+   "lineNo": null,
+   "raw": "Thames Logistics UK Ltd",
+   "value": "Thames Logistics UK Ltd",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:ref.invoice_date",
+   "doc": "02-ci.pdf",
+   "factKey": "ref.invoice_date",
+   "lineNo": null,
+   "raw": "10 Dec 2026",
+   "value": "2026-12-10",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:ref.invoice_no",
+   "doc": "02-ci.pdf",
+   "factKey": "ref.invoice_no",
+   "lineNo": null,
+   "raw": "EXP/118",
+   "value": "EXP/118",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:ref.lc_no",
+   "doc": "02-ci.pdf",
+   "factKey": "ref.lc_no",
+   "lineNo": null,
+   "raw": "ALB/LC/26/0912",
+   "value": "ALB/LC/26/0912",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:ref.po_date",
+   "doc": "02-ci.pdf",
+   "factKey": "ref.po_date",
+   "lineNo": null,
+   "raw": "18 Nov 2026",
+   "value": "2026-11-18",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:ref.po_no",
+   "doc": "02-ci.pdf",
+   "factKey": "ref.po_no",
+   "lineNo": null,
+   "raw": "TSA-PO-7781",
+   "value": "TSA-PO-7781",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:ship.country_destination",
+   "doc": "02-ci.pdf",
+   "factKey": "ship.country_destination",
+   "lineNo": null,
+   "raw": "United Kingdom",
+   "value": "GB",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:ship.port_discharge",
+   "doc": "02-ci.pdf",
+   "factKey": "ship.port_discharge",
+   "lineNo": null,
+   "raw": "Felixstowe, United Kingdom",
+   "value": "GBFXT",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:ship.port_loading",
+   "doc": "02-ci.pdf",
+   "factKey": "ship.port_loading",
+   "lineNo": null,
+   "raw": "Tuticorin",
+   "value": "INTUT",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:terms.incoterm",
+   "doc": "02-ci.pdf",
+   "factKey": "terms.incoterm",
+   "lineNo": null,
+   "raw": "FOB Tuticorin",
+   "value": "FOB",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:terms.incoterm_place",
+   "doc": "02-ci.pdf",
+   "factKey": "terms.incoterm_place",
+   "lineNo": null,
+   "raw": "Tuticorin",
+   "value": "Tuticorin",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:terms.payment",
+   "doc": "02-ci.pdf",
+   "factKey": "terms.payment",
+   "lineNo": null,
+   "raw": "By irrevocable Letter of Credit at sight",
+   "value": "LC",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:totals.amount",
+   "doc": "02-ci.pdf",
+   "factKey": "totals.amount",
+   "lineNo": null,
+   "raw": "16,600.00",
+   "value": 1660000,
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:totals.currency",
+   "doc": "02-ci.pdf",
+   "factKey": "totals.currency",
+   "lineNo": null,
+   "raw": "USD",
+   "value": "USD",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:totals.gross_kg",
+   "doc": "02-ci.pdf",
+   "factKey": "totals.gross_kg",
+   "lineNo": null,
+   "raw": "1,480.000 KGS",
+   "value": "1480",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:totals.packages",
+   "doc": "02-ci.pdf",
+   "factKey": "totals.packages",
+   "lineNo": null,
+   "raw": "100 cartons",
+   "value": 100,
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "02-ci.pdf:totals.qty",
+   "doc": "02-ci.pdf",
+   "factKey": "totals.qty",
+   "lineNo": null,
+   "raw": "5,000",
+   "value": "5000",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "03-pl.xlsx:buyer.name",
+   "doc": "03-pl.xlsx",
+   "factKey": "buyer.name",
+   "lineNo": null,
+   "raw": "Thames Street Apparel Ltd",
+   "value": "Thames Street Apparel Ltd",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [
+    {
+     "kind": "cell",
+     "doc": "03-pl.xlsx",
+     "sheet": "Packing List",
+     "ref": "B4"
+    }
+   ],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "03-pl.xlsx:exporter.name",
+   "doc": "03-pl.xlsx",
+   "factKey": "exporter.name",
+   "lineNo": null,
+   "raw": "Ramesh Exports",
+   "value": "Ramesh Exports",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [
+    {
+     "kind": "cell",
+     "doc": "03-pl.xlsx",
+     "sheet": "Packing List",
+     "ref": "B3"
+    }
+   ],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "03-pl.xlsx:lines[0].description",
+   "doc": "03-pl.xlsx",
+   "factKey": "lines[0].description",
+   "lineNo": 0,
+   "raw": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+   "value": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [
+    {
+     "kind": "cell",
+     "doc": "03-pl.xlsx",
+     "sheet": "Packing List",
+     "ref": "C11"
+    }
+   ],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "03-pl.xlsx:lines[0].hs_code",
+   "doc": "03-pl.xlsx",
+   "factKey": "lines[0].hs_code",
+   "lineNo": 0,
+   "raw": "6109.90.00",
+   "value": "61099000",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [
+    {
+     "kind": "cell",
+     "doc": "03-pl.xlsx",
+     "sheet": "Packing List",
+     "ref": "D11"
+    }
+   ],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "03-pl.xlsx:lines[0].qty",
+   "doc": "03-pl.xlsx",
+   "factKey": "lines[0].qty",
+   "lineNo": 0,
+   "raw": "3,000 PCS",
+   "value": "3000",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [
+    {
+     "kind": "cell",
+     "doc": "03-pl.xlsx",
+     "sheet": "Packing List",
+     "ref": "F11"
+    }
+   ],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "03-pl.xlsx:lines[0].style_no",
+   "doc": "03-pl.xlsx",
+   "factKey": "lines[0].style_no",
+   "lineNo": 0,
+   "raw": "TS-180-WHT",
+   "value": "TS-180-WHT",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [
+    {
+     "kind": "cell",
+     "doc": "03-pl.xlsx",
+     "sheet": "Packing List",
+     "ref": "B11"
+    }
+   ],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "03-pl.xlsx:lines[0].uqc",
+   "doc": "03-pl.xlsx",
+   "factKey": "lines[0].uqc",
+   "lineNo": 0,
+   "raw": "PCS",
+   "value": "PCS",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [
+    {
+     "kind": "cell",
+     "doc": "03-pl.xlsx",
+     "sheet": "Packing List",
+     "ref": "F11"
+    }
+   ],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "03-pl.xlsx:lines[1].description",
+   "doc": "03-pl.xlsx",
+   "factKey": "lines[1].description",
+   "lineNo": 1,
+   "raw": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM",
+   "value": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [
+    {
+     "kind": "cell",
+     "doc": "03-pl.xlsx",
+     "sheet": "Packing List",
+     "ref": "C12"
+    }
+   ],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "03-pl.xlsx:lines[1].hs_code",
+   "doc": "03-pl.xlsx",
+   "factKey": "lines[1].hs_code",
+   "lineNo": 1,
+   "raw": "6109.90.00",
+   "value": "61099000",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [
+    {
+     "kind": "cell",
+     "doc": "03-pl.xlsx",
+     "sheet": "Packing List",
+     "ref": "D12"
+    }
+   ],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "03-pl.xlsx:lines[1].qty",
+   "doc": "03-pl.xlsx",
+   "factKey": "lines[1].qty",
+   "lineNo": 1,
+   "raw": "2,000 PCS",
+   "value": "2000",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [
+    {
+     "kind": "cell",
+     "doc": "03-pl.xlsx",
+     "sheet": "Packing List",
+     "ref": "F12"
+    }
+   ],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "03-pl.xlsx:lines[1].style_no",
+   "doc": "03-pl.xlsx",
+   "factKey": "lines[1].style_no",
+   "lineNo": 1,
+   "raw": "TS-180-NVY",
+   "value": "TS-180-NVY",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [
+    {
+     "kind": "cell",
+     "doc": "03-pl.xlsx",
+     "sheet": "Packing List",
+     "ref": "B12"
+    }
+   ],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "03-pl.xlsx:lines[1].uqc",
+   "doc": "03-pl.xlsx",
+   "factKey": "lines[1].uqc",
+   "lineNo": 1,
+   "raw": "PCS",
+   "value": "PCS",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [
+    {
+     "kind": "cell",
+     "doc": "03-pl.xlsx",
+     "sheet": "Packing List",
+     "ref": "F12"
+    }
+   ],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "03-pl.xlsx:ref.invoice_date",
+   "doc": "03-pl.xlsx",
+   "factKey": "ref.invoice_date",
+   "lineNo": null,
+   "raw": "10/12/2026",
+   "value": "2026-12-10",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [
+    {
+     "kind": "cell",
+     "doc": "03-pl.xlsx",
+     "sheet": "Packing List",
+     "ref": "F4"
+    }
+   ],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "03-pl.xlsx:ref.invoice_no",
+   "doc": "03-pl.xlsx",
+   "factKey": "ref.invoice_no",
+   "lineNo": null,
+   "raw": "EXP/118",
+   "value": "EXP/118",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [
+    {
+     "kind": "cell",
+     "doc": "03-pl.xlsx",
+     "sheet": "Packing List",
+     "ref": "F3"
+    }
+   ],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "03-pl.xlsx:totals.cbm",
+   "doc": "03-pl.xlsx",
+   "factKey": "totals.cbm",
+   "lineNo": null,
+   "raw": "9.600",
+   "value": "9.6",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [
+    {
+     "kind": "cell",
+     "doc": "03-pl.xlsx",
+     "sheet": "Packing List",
+     "ref": "C19"
+    }
+   ],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "03-pl.xlsx:totals.gross_kg",
+   "doc": "03-pl.xlsx",
+   "factKey": "totals.gross_kg",
+   "lineNo": null,
+   "raw": "1,840.000",
+   "value": "1840",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [
+    {
+     "kind": "cell",
+     "doc": "03-pl.xlsx",
+     "sheet": "Packing List",
+     "ref": "H14"
+    }
+   ],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "03-pl.xlsx:totals.net_kg",
+   "doc": "03-pl.xlsx",
+   "factKey": "totals.net_kg",
+   "lineNo": null,
+   "raw": "1,450.000",
+   "value": "1450",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [
+    {
+     "kind": "cell",
+     "doc": "03-pl.xlsx",
+     "sheet": "Packing List",
+     "ref": "G14"
+    }
+   ],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "03-pl.xlsx:totals.package_type",
+   "doc": "03-pl.xlsx",
+   "factKey": "totals.package_type",
+   "lineNo": null,
+   "raw": "Cartons",
+   "value": "Cartons",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [
+    {
+     "kind": "cell",
+     "doc": "03-pl.xlsx",
+     "sheet": "Packing List",
+     "ref": "C17"
+    }
+   ],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "03-pl.xlsx:totals.packages",
+   "doc": "03-pl.xlsx",
+   "factKey": "totals.packages",
+   "lineNo": null,
+   "raw": "100 cartons",
+   "value": 100,
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [
+    {
+     "kind": "cell",
+     "doc": "03-pl.xlsx",
+     "sheet": "Packing List",
+     "ref": "C16"
+    }
+   ],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "03-pl.xlsx:totals.pcs_per_package",
+   "doc": "03-pl.xlsx",
+   "factKey": "totals.pcs_per_package",
+   "lineNo": null,
+   "raw": "50",
+   "value": "50",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [
+    {
+     "kind": "cell",
+     "doc": "03-pl.xlsx",
+     "sheet": "Packing List",
+     "ref": "C18"
+    }
+   ],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "03-pl.xlsx:totals.qty",
+   "doc": "03-pl.xlsx",
+   "factKey": "totals.qty",
+   "lineNo": null,
+   "raw": "4,800",
+   "value": "4800",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [
+    {
+     "kind": "cell",
+     "doc": "03-pl.xlsx",
+     "sheet": "Packing List",
+     "ref": "F14"
+    }
+   ],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "04-si.pdf:consignee.address",
+   "doc": "04-si.pdf",
+   "factKey": "consignee.address",
+   "lineNo": null,
+   "raw": "22 Commercial Road, London E1 1LN, United Kingdom",
+   "value": "22 Commercial Road, London E1 1LN, United Kingdom",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "04-si.pdf:consignee.name",
+   "doc": "04-si.pdf",
+   "factKey": "consignee.name",
+   "lineNo": null,
+   "raw": "THAMES STREET APPAREL LIMITED",
+   "value": "THAMES STREET APPAREL LIMITED",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "04-si.pdf:exporter.name",
+   "doc": "04-si.pdf",
+   "factKey": "exporter.name",
+   "lineNo": null,
+   "raw": "Ramesh Exports",
+   "value": "Ramesh Exports",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "04-si.pdf:lines[0].description",
+   "doc": "04-si.pdf",
+   "factKey": "lines[0].description",
+   "lineNo": 0,
+   "raw": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+   "value": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "04-si.pdf:lines[0].hs_code",
+   "doc": "04-si.pdf",
+   "factKey": "lines[0].hs_code",
+   "lineNo": 0,
+   "raw": "6109.10.00",
+   "value": "61091000",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "04-si.pdf:lines[1].description",
+   "doc": "04-si.pdf",
+   "factKey": "lines[1].description",
+   "lineNo": 1,
+   "raw": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM",
+   "value": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "04-si.pdf:lines[1].hs_code",
+   "doc": "04-si.pdf",
+   "factKey": "lines[1].hs_code",
+   "lineNo": 1,
+   "raw": "6109.10.00",
+   "value": "61091000",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "04-si.pdf:notify.name",
+   "doc": "04-si.pdf",
+   "factKey": "notify.name",
+   "lineNo": null,
+   "raw": "Thames Logistics UK Ltd",
+   "value": "Thames Logistics UK Ltd",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "04-si.pdf:ref.booking_no",
+   "doc": "04-si.pdf",
+   "factKey": "ref.booking_no",
+   "lineNo": null,
+   "raw": "CF/TUT/2026/5531",
+   "value": "CF/TUT/2026/5531",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "04-si.pdf:ref.invoice_no",
+   "doc": "04-si.pdf",
+   "factKey": "ref.invoice_no",
+   "lineNo": null,
+   "raw": "EXP/118",
+   "value": "EXP/118",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "04-si.pdf:ship.etd",
+   "doc": "04-si.pdf",
+   "factKey": "ship.etd",
+   "lineNo": null,
+   "raw": "20 Dec 2026",
+   "value": "2026-12-20",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "04-si.pdf:ship.load",
+   "doc": "04-si.pdf",
+   "factKey": "ship.load",
+   "lineNo": null,
+   "raw": "FCL (full container load)",
+   "value": "FCL",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "04-si.pdf:ship.mode",
+   "doc": "04-si.pdf",
+   "factKey": "ship.mode",
+   "lineNo": null,
+   "raw": "Sea freight",
+   "value": "SEA",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "04-si.pdf:ship.port_discharge",
+   "doc": "04-si.pdf",
+   "factKey": "ship.port_discharge",
+   "lineNo": null,
+   "raw": "Felixstowe",
+   "value": "GBFXT",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "04-si.pdf:ship.port_loading",
+   "doc": "04-si.pdf",
+   "factKey": "ship.port_loading",
+   "lineNo": null,
+   "raw": "Tuticorin",
+   "value": "INTUT",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "04-si.pdf:ship.si_cutoff",
+   "doc": "04-si.pdf",
+   "factKey": "ship.si_cutoff",
+   "lineNo": null,
+   "raw": "13 Dec 2026 10:00 IST",
+   "value": "2026-12-13T10:00:00+05:30",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "04-si.pdf:ship.vessel",
+   "doc": "04-si.pdf",
+   "factKey": "ship.vessel",
+   "lineNo": null,
+   "raw": "MV Kaveri Star",
+   "value": "MV Kaveri Star",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "04-si.pdf:ship.voyage",
+   "doc": "04-si.pdf",
+   "factKey": "ship.voyage",
+   "lineNo": null,
+   "raw": "650W",
+   "value": "650W",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "04-si.pdf:totals.cbm",
+   "doc": "04-si.pdf",
+   "factKey": "totals.cbm",
+   "lineNo": null,
+   "raw": "9.600 CBM",
+   "value": "9.6",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "04-si.pdf:totals.gross_kg",
+   "doc": "04-si.pdf",
+   "factKey": "totals.gross_kg",
+   "lineNo": null,
+   "raw": "1,840.000 KGS",
+   "value": "1840",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "04-si.pdf:totals.package_type",
+   "doc": "04-si.pdf",
+   "factKey": "totals.package_type",
+   "lineNo": null,
+   "raw": "Cartons",
+   "value": "Cartons",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "04-si.pdf:totals.packages",
+   "doc": "04-si.pdf",
+   "factKey": "totals.packages",
+   "lineNo": null,
+   "raw": "100",
+   "value": 100,
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "05-gstinv.pdf:comp.igst_mode",
+   "doc": "05-gstinv.pdf",
+   "factKey": "comp.igst_mode",
+   "lineNo": null,
+   "raw": "Supply meant for export on payment of IGST",
+   "value": "IGST_PAID",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "05-gstinv.pdf:exporter.gstin",
+   "doc": "05-gstinv.pdf",
+   "factKey": "exporter.gstin",
+   "lineNo": null,
+   "raw": "33AABCR1234M1Z5",
+   "value": "33AABCR1234M1Z5",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "05-gstinv.pdf:lines[0].amount",
+   "doc": "05-gstinv.pdf",
+   "factKey": "lines[0].amount",
+   "lineNo": 0,
+   "raw": "10,200.00",
+   "value": 1020000,
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "05-gstinv.pdf:lines[0].description",
+   "doc": "05-gstinv.pdf",
+   "factKey": "lines[0].description",
+   "lineNo": 0,
+   "raw": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+   "value": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "05-gstinv.pdf:lines[0].hs_code",
+   "doc": "05-gstinv.pdf",
+   "factKey": "lines[0].hs_code",
+   "lineNo": 0,
+   "raw": "6109 10 00",
+   "value": "61091000",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "05-gstinv.pdf:lines[0].qty",
+   "doc": "05-gstinv.pdf",
+   "factKey": "lines[0].qty",
+   "lineNo": 0,
+   "raw": "3,000",
+   "value": "3000",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "05-gstinv.pdf:lines[1].amount",
+   "doc": "05-gstinv.pdf",
+   "factKey": "lines[1].amount",
+   "lineNo": 1,
+   "raw": "6,800.00",
+   "value": 680000,
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "05-gstinv.pdf:lines[1].description",
+   "doc": "05-gstinv.pdf",
+   "factKey": "lines[1].description",
+   "lineNo": 1,
+   "raw": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM",
+   "value": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "05-gstinv.pdf:lines[1].hs_code",
+   "doc": "05-gstinv.pdf",
+   "factKey": "lines[1].hs_code",
+   "lineNo": 1,
+   "raw": "6109 10 00",
+   "value": "61091000",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "05-gstinv.pdf:lines[1].qty",
+   "doc": "05-gstinv.pdf",
+   "factKey": "lines[1].qty",
+   "lineNo": 1,
+   "raw": "2,000",
+   "value": "2000",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "05-gstinv.pdf:ref.gst_invoice_no",
+   "doc": "05-gstinv.pdf",
+   "factKey": "ref.gst_invoice_no",
+   "lineNo": null,
+   "raw": "118",
+   "value": "118",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "05-gstinv.pdf:totals.amount",
+   "doc": "05-gstinv.pdf",
+   "factKey": "totals.amount",
+   "lineNo": null,
+   "raw": "17,000.00",
+   "value": 1700000,
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "06-lc.pdf:buyer.address",
+   "doc": "06-lc.pdf",
+   "factKey": "buyer.address",
+   "lineNo": null,
+   "raw": "22 COMMERCIAL ROAD, LONDON E1 1LN, UNITED KINGDOM",
+   "value": "22 COMMERCIAL ROAD, LONDON E1 1LN, UNITED KINGDOM",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "06-lc.pdf:buyer.name",
+   "doc": "06-lc.pdf",
+   "factKey": "buyer.name",
+   "lineNo": null,
+   "raw": "THAMES STREET APPAREL LTD",
+   "value": "THAMES STREET APPAREL LTD",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "06-lc.pdf:exporter.address",
+   "doc": "06-lc.pdf",
+   "factKey": "exporter.address",
+   "lineNo": null,
+   "raw": "14 KUMARAN ROAD, TIRUPPUR 641601, TAMIL NADU, INDIA",
+   "value": "14 KUMARAN ROAD, TIRUPPUR 641601, TAMIL NADU, INDIA",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "06-lc.pdf:exporter.name",
+   "doc": "06-lc.pdf",
+   "factKey": "exporter.name",
+   "lineNo": null,
+   "raw": "RAMESH EXPORTS",
+   "value": "RAMESH EXPORTS",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "06-lc.pdf:lines[0].description",
+   "doc": "06-lc.pdf",
+   "factKey": "lines[0].description",
+   "lineNo": 0,
+   "raw": "MEN'S 100% COTTON KNITTED CREW-NECK T-SHIRT, WHITE, 180 GSM",
+   "value": "MEN'S 100% COTTON KNITTED CREW-NECK T-SHIRT, WHITE, 180 GSM",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "06-lc.pdf:lines[0].qty",
+   "doc": "06-lc.pdf",
+   "factKey": "lines[0].qty",
+   "lineNo": 0,
+   "raw": "3,000 PCS",
+   "value": "3000",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "06-lc.pdf:lines[0].unit_price",
+   "doc": "06-lc.pdf",
+   "factKey": "lines[0].unit_price",
+   "lineNo": 0,
+   "raw": "USD 3.40",
+   "value": "3.4",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "06-lc.pdf:lines[1].description",
+   "doc": "06-lc.pdf",
+   "factKey": "lines[1].description",
+   "lineNo": 1,
+   "raw": "MEN'S 100% COTTON KNITTED CREW-NECK T-SHIRT, NAVY, 180 GSM",
+   "value": "MEN'S 100% COTTON KNITTED CREW-NECK T-SHIRT, NAVY, 180 GSM",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "06-lc.pdf:lines[1].qty",
+   "doc": "06-lc.pdf",
+   "factKey": "lines[1].qty",
+   "lineNo": 1,
+   "raw": "2,000 PCS",
+   "value": "2000",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "06-lc.pdf:lines[1].unit_price",
+   "doc": "06-lc.pdf",
+   "factKey": "lines[1].unit_price",
+   "lineNo": 1,
+   "raw": "USD 3.40",
+   "value": "3.4",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "06-lc.pdf:ref.lc_expiry",
+   "doc": "06-lc.pdf",
+   "factKey": "ref.lc_expiry",
+   "lineNo": null,
+   "raw": "270115",
+   "value": "2027-01-15",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "06-lc.pdf:ref.lc_latest_shipment",
+   "doc": "06-lc.pdf",
+   "factKey": "ref.lc_latest_shipment",
+   "lineNo": null,
+   "raw": "261231",
+   "value": "2026-12-31",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "06-lc.pdf:ref.lc_no",
+   "doc": "06-lc.pdf",
+   "factKey": "ref.lc_no",
+   "lineNo": null,
+   "raw": "ALB/LC/26/0912",
+   "value": "ALB/LC/26/0912",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "06-lc.pdf:ref.lc_partial_allowed",
+   "doc": "06-lc.pdf",
+   "factKey": "ref.lc_partial_allowed",
+   "lineNo": null,
+   "raw": "NOT ALLOWED",
+   "value": false,
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "06-lc.pdf:ref.lc_tolerance_pct",
+   "doc": "06-lc.pdf",
+   "factKey": "ref.lc_tolerance_pct",
+   "lineNo": null,
+   "raw": "0",
+   "value": "0",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "06-lc.pdf:ship.port_discharge",
+   "doc": "06-lc.pdf",
+   "factKey": "ship.port_discharge",
+   "lineNo": null,
+   "raw": "FELIXSTOWE, UNITED KINGDOM",
+   "value": "GBFXT",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "06-lc.pdf:ship.port_loading",
+   "doc": "06-lc.pdf",
+   "factKey": "ship.port_loading",
+   "lineNo": null,
+   "raw": "TUTICORIN, INDIA",
+   "value": "INTUT",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "06-lc.pdf:terms.incoterm",
+   "doc": "06-lc.pdf",
+   "factKey": "terms.incoterm",
+   "lineNo": null,
+   "raw": "FOB TUTICORIN",
+   "value": "FOB",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "06-lc.pdf:terms.incoterm_place",
+   "doc": "06-lc.pdf",
+   "factKey": "terms.incoterm_place",
+   "lineNo": null,
+   "raw": "TUTICORIN",
+   "value": "TUTICORIN",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "06-lc.pdf:terms.payment",
+   "doc": "06-lc.pdf",
+   "factKey": "terms.payment",
+   "lineNo": null,
+   "raw": "DOCUMENTARY CREDIT AT SIGHT",
+   "value": "LC",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "06-lc.pdf:totals.amount",
+   "doc": "06-lc.pdf",
+   "factKey": "totals.amount",
+   "lineNo": null,
+   "raw": "USD17000,00",
+   "value": 1700000,
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "06-lc.pdf:totals.currency",
+   "doc": "06-lc.pdf",
+   "factKey": "totals.currency",
+   "lineNo": null,
+   "raw": "USD",
+   "value": "USD",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "07-bkg.pdf:ref.booking_no",
+   "doc": "07-bkg.pdf",
+   "factKey": "ref.booking_no",
+   "lineNo": null,
+   "raw": "CF/TUT/2026/5531",
+   "value": "CF/TUT/2026/5531",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "07-bkg.pdf:ship.etd",
+   "doc": "07-bkg.pdf",
+   "factKey": "ship.etd",
+   "lineNo": null,
+   "raw": "20 Dec 2026",
+   "value": "2026-12-20",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "07-bkg.pdf:ship.load",
+   "doc": "07-bkg.pdf",
+   "factKey": "ship.load",
+   "lineNo": null,
+   "raw": "FCL 1 x 40ft HC",
+   "value": "FCL",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "07-bkg.pdf:ship.mode",
+   "doc": "07-bkg.pdf",
+   "factKey": "ship.mode",
+   "lineNo": null,
+   "raw": "SEA (ocean freight)",
+   "value": "SEA",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "07-bkg.pdf:ship.port_discharge",
+   "doc": "07-bkg.pdf",
+   "factKey": "ship.port_discharge",
+   "lineNo": null,
+   "raw": "Port of Felixstowe",
+   "value": "GBFXT",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "07-bkg.pdf:ship.port_loading",
+   "doc": "07-bkg.pdf",
+   "factKey": "ship.port_loading",
+   "lineNo": null,
+   "raw": "V.O. Chidambaranar Port, Tuticorin",
+   "value": "INTUT",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "07-bkg.pdf:ship.si_cutoff",
+   "doc": "07-bkg.pdf",
+   "factKey": "ship.si_cutoff",
+   "lineNo": null,
+   "raw": "13 Dec 2026 10:00 IST",
+   "value": "2026-12-13T10:00:00+05:30",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "07-bkg.pdf:ship.vessel",
+   "doc": "07-bkg.pdf",
+   "factKey": "ship.vessel",
+   "lineNo": null,
+   "raw": "MV Kaveri Star",
+   "value": "MV Kaveri Star",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "07-bkg.pdf:ship.voyage",
+   "doc": "07-bkg.pdf",
+   "factKey": "ship.voyage",
+   "lineNo": null,
+   "raw": "650W",
+   "value": "650W",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "07-bkg.pdf:totals.cbm",
+   "doc": "07-bkg.pdf",
+   "factKey": "totals.cbm",
+   "lineNo": null,
+   "raw": "9.600 CBM",
+   "value": "9.6",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "07-bkg.pdf:totals.gross_kg",
+   "doc": "07-bkg.pdf",
+   "factKey": "totals.gross_kg",
+   "lineNo": null,
+   "raw": "1,840.000 KGS",
+   "value": "1840",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "07-bkg.pdf:totals.package_type",
+   "doc": "07-bkg.pdf",
+   "factKey": "totals.package_type",
+   "lineNo": null,
+   "raw": "Cartons",
+   "value": "Cartons",
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "07-bkg.pdf:totals.packages",
+   "doc": "07-bkg.pdf",
+   "factKey": "totals.packages",
+   "lineNo": null,
+   "raw": "100",
+   "value": 100,
+   "confidence": 0.97,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "text",
+    "llm"
+   ]
+  },
+  {
+   "key": "08-supinv.jpg:lines[0].description",
+   "doc": "08-supinv.jpg",
+   "factKey": "lines[0].description",
+   "lineNo": 0,
+   "raw": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+   "value": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+   "confidence": 0.86,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "ocr",
+    "vision",
+    "llm"
+   ]
+  },
+  {
+   "key": "08-supinv.jpg:lines[0].hs_code",
+   "doc": "08-supinv.jpg",
+   "factKey": "lines[0].hs_code",
+   "lineNo": 0,
+   "raw": "6109 10 00",
+   "value": "61091000",
+   "confidence": 0.86,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "ocr",
+    "vision",
+    "llm"
+   ]
+  },
+  {
+   "key": "08-supinv.jpg:lines[0].qty",
+   "doc": "08-supinv.jpg",
+   "factKey": "lines[0].qty",
+   "lineNo": 0,
+   "raw": "3,000",
+   "value": "3000",
+   "confidence": 0.86,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "ocr",
+    "vision",
+    "llm"
+   ]
+  },
+  {
+   "key": "08-supinv.jpg:lines[1].description",
+   "doc": "08-supinv.jpg",
+   "factKey": "lines[1].description",
+   "lineNo": 1,
+   "raw": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM",
+   "value": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM",
+   "confidence": 0.86,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "ocr",
+    "vision",
+    "llm"
+   ]
+  },
+  {
+   "key": "08-supinv.jpg:lines[1].hs_code",
+   "doc": "08-supinv.jpg",
+   "factKey": "lines[1].hs_code",
+   "lineNo": 1,
+   "raw": "6109 10 00",
+   "value": "61091000",
+   "confidence": 0.86,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "ocr",
+    "vision",
+    "llm"
+   ]
+  },
+  {
+   "key": "08-supinv.jpg:lines[1].qty",
+   "doc": "08-supinv.jpg",
+   "factKey": "lines[1].qty",
+   "lineNo": 1,
+   "raw": "2,000",
+   "value": "2000",
+   "confidence": 0.86,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "ocr",
+    "vision",
+    "llm"
+   ]
+  },
+  {
+   "key": "08-supinv.jpg:ref.supplier_gst_rate",
+   "doc": "08-supinv.jpg",
+   "factKey": "ref.supplier_gst_rate",
+   "lineNo": null,
+   "raw": "5%",
+   "value": "5",
+   "confidence": 0.86,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "ocr",
+    "vision",
+    "llm"
+   ]
+  },
+  {
+   "key": "08-supinv.jpg:ref.supplier_invoice_date",
+   "doc": "08-supinv.jpg",
+   "factKey": "ref.supplier_invoice_date",
+   "lineNo": null,
+   "raw": "28/11/2026",
+   "value": "2026-11-28",
+   "confidence": 0.86,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "ocr",
+    "vision",
+    "llm"
+   ]
+  },
+  {
+   "key": "08-supinv.jpg:ref.supplier_invoice_no",
+   "doc": "08-supinv.jpg",
+   "factKey": "ref.supplier_invoice_no",
+   "lineNo": null,
+   "raw": "SMK/2026/0457",
+   "value": "SMK/2026/0457",
+   "confidence": 0.86,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "ocr",
+    "vision",
+    "llm"
+   ],
+   "alt": {
+    "raw": "SMK/2026/O457",
+    "value": "SMK/2026/O457",
+    "reader": "ocr"
+   }
+  },
+  {
+   "key": "08-supinv.jpg:supplier.address",
+   "doc": "08-supinv.jpg",
+   "factKey": "supplier.address",
+   "lineNo": null,
+   "raw": "Avinashi Road, Tiruppur, Tamil Nadu",
+   "value": "Avinashi Road, Tiruppur, Tamil Nadu",
+   "confidence": 0.86,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "ocr",
+    "vision",
+    "llm"
+   ]
+  },
+  {
+   "key": "08-supinv.jpg:supplier.gstin",
+   "doc": "08-supinv.jpg",
+   "factKey": "supplier.gstin",
+   "lineNo": null,
+   "raw": "33AAFFS5678K1Z2",
+   "value": "33AAFFS5678K1Z2",
+   "confidence": 0.86,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "ocr",
+    "vision",
+    "llm"
+   ]
+  },
+  {
+   "key": "08-supinv.jpg:supplier.name",
+   "doc": "08-supinv.jpg",
+   "factKey": "supplier.name",
+   "lineNo": null,
+   "raw": "Sri Murugan Knitting Mills",
+   "value": "Sri Murugan Knitting Mills",
+   "confidence": 0.86,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "ocr",
+    "vision",
+    "llm"
+   ]
+  },
+  {
+   "key": "08-supinv.jpg:supplier.state",
+   "doc": "08-supinv.jpg",
+   "factKey": "supplier.state",
+   "lineNo": null,
+   "raw": "Tamil Nadu",
+   "value": "Tamil Nadu",
+   "confidence": 0.86,
+   "grounded": true,
+   "evidence": [],
+   "readers": [
+    "ocr",
+    "vision",
+    "llm"
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "factKey": "buyer.address",
+   "value": "22 COMMERCIAL ROAD, LONDON E1 1LN, UNITED KINGDOM",
+   "status": "proposed",
+   "authority": "LC",
+   "sourceObs": "06-lc.pdf:buyer.address",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "buyer.country",
+   "value": "GB",
+   "status": "proposed",
+   "authority": "PO",
+   "sourceObs": "01-po.eml:buyer.country",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "buyer.name",
+   "value": "THAMES STREET APPAREL LTD",
+   "status": "proposed",
+   "authority": "LC",
+   "sourceObs": "06-lc.pdf:buyer.name",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "lines[0].description",
+   "value": "MEN'S 100% COTTON KNITTED CREW-NECK T-SHIRT, WHITE, 180 GSM",
+   "status": "proposed",
+   "authority": "LC",
+   "sourceObs": "06-lc.pdf:lines[0].description",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "lines[0].qty",
+   "value": "3000",
+   "status": "proposed",
+   "authority": "LC",
+   "sourceObs": "06-lc.pdf:lines[0].qty",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "lines[0].style_no",
+   "value": "TS-180-WHT",
+   "status": "proposed",
+   "authority": "PO",
+   "sourceObs": "01-po.eml:lines[0].style_no",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "lines[0].unit_price",
+   "value": "3.4",
+   "status": "proposed",
+   "authority": "LC",
+   "sourceObs": "06-lc.pdf:lines[0].unit_price",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "lines[0].uqc",
+   "value": "PCS",
+   "status": "proposed",
+   "authority": "PO",
+   "sourceObs": "01-po.eml:lines[0].uqc",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "lines[1].description",
+   "value": "MEN'S 100% COTTON KNITTED CREW-NECK T-SHIRT, NAVY, 180 GSM",
+   "status": "proposed",
+   "authority": "LC",
+   "sourceObs": "06-lc.pdf:lines[1].description",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "lines[1].qty",
+   "value": "2000",
+   "status": "proposed",
+   "authority": "LC",
+   "sourceObs": "06-lc.pdf:lines[1].qty",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "lines[1].style_no",
+   "value": "TS-180-NVY",
+   "status": "proposed",
+   "authority": "PO",
+   "sourceObs": "01-po.eml:lines[1].style_no",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "lines[1].unit_price",
+   "value": "3.4",
+   "status": "proposed",
+   "authority": "LC",
+   "sourceObs": "06-lc.pdf:lines[1].unit_price",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "lines[1].uqc",
+   "value": "PCS",
+   "status": "proposed",
+   "authority": "PO",
+   "sourceObs": "01-po.eml:lines[1].uqc",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "ref.po_date",
+   "value": "2026-11-18",
+   "status": "proposed",
+   "authority": "PO",
+   "sourceObs": "01-po.eml:ref.po_date",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "ref.po_no",
+   "value": "TSA-PO-7781",
+   "status": "proposed",
+   "authority": "PO",
+   "sourceObs": "01-po.eml:ref.po_no",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "ship.port_discharge",
+   "value": "GBFXT",
+   "status": "proposed",
+   "authority": "LC",
+   "sourceObs": "06-lc.pdf:ship.port_discharge",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "ship.port_loading",
+   "value": "INTUT",
+   "status": "proposed",
+   "authority": "LC",
+   "sourceObs": "06-lc.pdf:ship.port_loading",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "terms.incoterm",
+   "value": "FOB",
+   "status": "proposed",
+   "authority": "LC",
+   "sourceObs": "06-lc.pdf:terms.incoterm",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "terms.incoterm_place",
+   "value": "TUTICORIN",
+   "status": "proposed",
+   "authority": "LC",
+   "sourceObs": "06-lc.pdf:terms.incoterm_place",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "terms.payment",
+   "value": "LC",
+   "status": "proposed",
+   "authority": "LC",
+   "sourceObs": "06-lc.pdf:terms.payment",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "totals.currency",
+   "value": "USD",
+   "status": "proposed",
+   "authority": "LC",
+   "sourceObs": "06-lc.pdf:totals.currency",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "comp.igst_mode",
+   "value": "IGST_PAID",
+   "status": "verified",
+   "authority": "MASTER",
+   "sourceObs": null,
+   "verifiedBy": "master:org"
+  },
+  {
+   "factKey": "comp.origin_country",
+   "value": "IN",
+   "status": "proposed",
+   "authority": "CI",
+   "sourceObs": "02-ci.pdf:comp.origin_country",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "consignee.address",
+   "value": "22 Commercial Road, London E1 1LN, United Kingdom",
+   "status": "proposed",
+   "authority": "CI",
+   "sourceObs": "02-ci.pdf:consignee.address",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "consignee.name",
+   "value": "Thames Street Apparel Ltd",
+   "status": "proposed",
+   "authority": "CI",
+   "sourceObs": "02-ci.pdf:consignee.name",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "exporter.address",
+   "value": "14 Kumaran Road, Tiruppur 641601, Tamil Nadu, India",
+   "status": "verified",
+   "authority": "MASTER",
+   "sourceObs": null,
+   "verifiedBy": "master:org"
+  },
+  {
+   "factKey": "exporter.gstin",
+   "value": "33AABCR1234M1Z5",
+   "status": "verified",
+   "authority": "MASTER",
+   "sourceObs": null,
+   "verifiedBy": "master:org"
+  },
+  {
+   "factKey": "exporter.iec",
+   "value": "AABCR1234M",
+   "status": "verified",
+   "authority": "MASTER",
+   "sourceObs": null,
+   "verifiedBy": "master:org"
+  },
+  {
+   "factKey": "exporter.name",
+   "value": "Ramesh Exports",
+   "status": "verified",
+   "authority": "MASTER",
+   "sourceObs": null,
+   "verifiedBy": "master:org"
+  },
+  {
+   "factKey": "lines[0].amount",
+   "value": 1020000,
+   "status": "proposed",
+   "authority": "COMPUTED",
+   "sourceObs": null,
+   "verifiedBy": null
+  },
+  {
+   "factKey": "lines[0].hs_code",
+   "value": "61091000",
+   "status": "verified",
+   "authority": "MASTER",
+   "sourceObs": null,
+   "verifiedBy": "master:org"
+  },
+  {
+   "factKey": "lines[1].amount",
+   "value": 680000,
+   "status": "proposed",
+   "authority": "COMPUTED",
+   "sourceObs": null,
+   "verifiedBy": null
+  },
+  {
+   "factKey": "lines[1].hs_code",
+   "value": "61091000",
+   "status": "verified",
+   "authority": "MASTER",
+   "sourceObs": null,
+   "verifiedBy": "master:org"
+  },
+  {
+   "factKey": "notify.name",
+   "value": "Thames Logistics UK Ltd",
+   "status": "proposed",
+   "authority": "SI",
+   "sourceObs": "04-si.pdf:notify.name",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "ref.invoice_date",
+   "value": "2026-12-10",
+   "status": "proposed",
+   "authority": "CI",
+   "sourceObs": "02-ci.pdf:ref.invoice_date",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "ref.invoice_no",
+   "value": "EXP/118",
+   "status": "proposed",
+   "authority": "CI",
+   "sourceObs": "02-ci.pdf:ref.invoice_no",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "ref.lc_no",
+   "value": "ALB/LC/26/0912",
+   "status": "proposed",
+   "authority": "LC",
+   "sourceObs": "06-lc.pdf:ref.lc_no",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "ship.country_destination",
+   "value": "GB",
+   "status": "proposed",
+   "authority": "CI",
+   "sourceObs": "02-ci.pdf:ship.country_destination",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "totals.amount",
+   "value": 1700000,
+   "status": "proposed",
+   "authority": "COMPUTED",
+   "sourceObs": null,
+   "verifiedBy": null
+  },
+  {
+   "factKey": "totals.gross_kg",
+   "value": "1840",
+   "status": "proposed",
+   "authority": "PL",
+   "sourceObs": "03-pl.xlsx:totals.gross_kg",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "totals.packages",
+   "value": 100,
+   "status": "proposed",
+   "authority": "PL",
+   "sourceObs": "03-pl.xlsx:totals.packages",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "totals.qty",
+   "value": "5000",
+   "status": "proposed",
+   "authority": "COMPUTED",
+   "sourceObs": null,
+   "verifiedBy": null
+  },
+  {
+   "factKey": "totals.cbm",
+   "value": "9.6",
+   "status": "proposed",
+   "authority": "PL",
+   "sourceObs": "03-pl.xlsx:totals.cbm",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "totals.net_kg",
+   "value": "1450",
+   "status": "proposed",
+   "authority": "PL",
+   "sourceObs": "03-pl.xlsx:totals.net_kg",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "totals.package_type",
+   "value": "Cartons",
+   "status": "proposed",
+   "authority": "PL",
+   "sourceObs": "03-pl.xlsx:totals.package_type",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "totals.pcs_per_package",
+   "value": "50",
+   "status": "proposed",
+   "authority": "PL",
+   "sourceObs": "03-pl.xlsx:totals.pcs_per_package",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "ref.booking_no",
+   "value": "CF/TUT/2026/5531",
+   "status": "proposed",
+   "authority": "BKG",
+   "sourceObs": "07-bkg.pdf:ref.booking_no",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "ship.etd",
+   "value": "2026-12-20",
+   "status": "proposed",
+   "authority": "BKG",
+   "sourceObs": "07-bkg.pdf:ship.etd",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "ship.load",
+   "value": "FCL",
+   "status": "proposed",
+   "authority": "BKG",
+   "sourceObs": "07-bkg.pdf:ship.load",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "ship.mode",
+   "value": "SEA",
+   "status": "proposed",
+   "authority": "BKG",
+   "sourceObs": "07-bkg.pdf:ship.mode",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "ship.si_cutoff",
+   "value": "2026-12-13T10:00:00+05:30",
+   "status": "proposed",
+   "authority": "BKG",
+   "sourceObs": "07-bkg.pdf:ship.si_cutoff",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "ship.vessel",
+   "value": "MV Kaveri Star",
+   "status": "proposed",
+   "authority": "BKG",
+   "sourceObs": "07-bkg.pdf:ship.vessel",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "ship.voyage",
+   "value": "650W",
+   "status": "proposed",
+   "authority": "BKG",
+   "sourceObs": "07-bkg.pdf:ship.voyage",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "ref.gst_invoice_no",
+   "value": "EXP/118",
+   "status": "proposed",
+   "authority": "CI",
+   "sourceObs": "02-ci.pdf:ref.invoice_no",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "ref.lc_expiry",
+   "value": "2027-01-15",
+   "status": "proposed",
+   "authority": "LC",
+   "sourceObs": "06-lc.pdf:ref.lc_expiry",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "ref.lc_latest_shipment",
+   "value": "2026-12-31",
+   "status": "proposed",
+   "authority": "LC",
+   "sourceObs": "06-lc.pdf:ref.lc_latest_shipment",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "ref.lc_partial_allowed",
+   "value": false,
+   "status": "proposed",
+   "authority": "LC",
+   "sourceObs": "06-lc.pdf:ref.lc_partial_allowed",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "ref.lc_tolerance_pct",
+   "value": "0",
+   "status": "proposed",
+   "authority": "LC",
+   "sourceObs": "06-lc.pdf:ref.lc_tolerance_pct",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "ref.supplier_gst_rate",
+   "value": "5",
+   "status": "proposed",
+   "authority": "SUPINV",
+   "sourceObs": "08-supinv.jpg:ref.supplier_gst_rate",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "ref.supplier_invoice_date",
+   "value": "2026-11-28",
+   "status": "proposed",
+   "authority": "SUPINV",
+   "sourceObs": "08-supinv.jpg:ref.supplier_invoice_date",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "ref.supplier_invoice_no",
+   "value": "SMK/2026/0457",
+   "status": "proposed",
+   "authority": "SUPINV",
+   "sourceObs": "08-supinv.jpg:ref.supplier_invoice_no",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "supplier.address",
+   "value": "Avinashi Road, Tiruppur, Tamil Nadu",
+   "status": "proposed",
+   "authority": "SUPINV",
+   "sourceObs": "08-supinv.jpg:supplier.address",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "supplier.gstin",
+   "value": "33AAFFS5678K1Z2",
+   "status": "proposed",
+   "authority": "SUPINV",
+   "sourceObs": "08-supinv.jpg:supplier.gstin",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "supplier.name",
+   "value": "Sri Murugan Knitting Mills",
+   "status": "proposed",
+   "authority": "SUPINV",
+   "sourceObs": "08-supinv.jpg:supplier.name",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "supplier.state",
+   "value": "Tamil Nadu",
+   "status": "proposed",
+   "authority": "SUPINV",
+   "sourceObs": "08-supinv.jpg:supplier.state",
+   "verifiedBy": null
+  },
+  {
+   "factKey": "exporter.ad_code",
+   "value": "05100041234567",
+   "status": "verified",
+   "authority": "MASTER",
+   "sourceObs": null,
+   "verifiedBy": "master:org"
+  }
+ ],
+ "verdicts": [
+  {
+   "factKey": "buyer.address",
+   "doc": "01-po.eml",
+   "verdict": "match",
+   "obs": "01-po.eml:buyer.address",
+   "refObs": "06-lc.pdf:buyer.address"
+  },
+  {
+   "factKey": "buyer.country",
+   "doc": "01-po.eml",
+   "verdict": "match",
+   "obs": "01-po.eml:buyer.country",
+   "refObs": null
+  },
+  {
+   "factKey": "buyer.name",
+   "doc": "01-po.eml",
+   "verdict": "close",
+   "obs": "01-po.eml:buyer.name",
+   "refObs": "06-lc.pdf:buyer.name"
+  },
+  {
+   "factKey": "lines[0].description",
+   "doc": "01-po.eml",
+   "verdict": "match",
+   "obs": "01-po.eml:lines[0].description",
+   "refObs": "06-lc.pdf:lines[0].description"
+  },
+  {
+   "factKey": "lines[0].qty",
+   "doc": "01-po.eml",
+   "verdict": "match",
+   "obs": "01-po.eml:lines[0].qty",
+   "refObs": "06-lc.pdf:lines[0].qty"
+  },
+  {
+   "factKey": "lines[0].style_no",
+   "doc": "01-po.eml",
+   "verdict": "match",
+   "obs": "01-po.eml:lines[0].style_no",
+   "refObs": null
+  },
+  {
+   "factKey": "lines[0].unit_price",
+   "doc": "01-po.eml",
+   "verdict": "match",
+   "obs": "01-po.eml:lines[0].unit_price",
+   "refObs": "06-lc.pdf:lines[0].unit_price"
+  },
+  {
+   "factKey": "lines[0].uqc",
+   "doc": "01-po.eml",
+   "verdict": "match",
+   "obs": "01-po.eml:lines[0].uqc",
+   "refObs": null
+  },
+  {
+   "factKey": "lines[1].description",
+   "doc": "01-po.eml",
+   "verdict": "match",
+   "obs": "01-po.eml:lines[1].description",
+   "refObs": "06-lc.pdf:lines[1].description"
+  },
+  {
+   "factKey": "lines[1].qty",
+   "doc": "01-po.eml",
+   "verdict": "match",
+   "obs": "01-po.eml:lines[1].qty",
+   "refObs": "06-lc.pdf:lines[1].qty"
+  },
+  {
+   "factKey": "lines[1].style_no",
+   "doc": "01-po.eml",
+   "verdict": "match",
+   "obs": "01-po.eml:lines[1].style_no",
+   "refObs": null
+  },
+  {
+   "factKey": "lines[1].unit_price",
+   "doc": "01-po.eml",
+   "verdict": "match",
+   "obs": "01-po.eml:lines[1].unit_price",
+   "refObs": "06-lc.pdf:lines[1].unit_price"
+  },
+  {
+   "factKey": "lines[1].uqc",
+   "doc": "01-po.eml",
+   "verdict": "match",
+   "obs": "01-po.eml:lines[1].uqc",
+   "refObs": null
+  },
+  {
+   "factKey": "ref.po_date",
+   "doc": "01-po.eml",
+   "verdict": "match",
+   "obs": "01-po.eml:ref.po_date",
+   "refObs": null
+  },
+  {
+   "factKey": "ref.po_no",
+   "doc": "01-po.eml",
+   "verdict": "match",
+   "obs": "01-po.eml:ref.po_no",
+   "refObs": null
+  },
+  {
+   "factKey": "ship.port_discharge",
+   "doc": "01-po.eml",
+   "verdict": "close",
+   "obs": "01-po.eml:ship.port_discharge",
+   "refObs": "06-lc.pdf:ship.port_discharge"
+  },
+  {
+   "factKey": "ship.port_loading",
+   "doc": "01-po.eml",
+   "verdict": "close",
+   "obs": "01-po.eml:ship.port_loading",
+   "refObs": "06-lc.pdf:ship.port_loading"
+  },
+  {
+   "factKey": "terms.incoterm",
+   "doc": "01-po.eml",
+   "verdict": "match",
+   "obs": "01-po.eml:terms.incoterm",
+   "refObs": "06-lc.pdf:terms.incoterm"
+  },
+  {
+   "factKey": "terms.incoterm_place",
+   "doc": "01-po.eml",
+   "verdict": "match",
+   "obs": "01-po.eml:terms.incoterm_place",
+   "refObs": "06-lc.pdf:terms.incoterm_place"
+  },
+  {
+   "factKey": "terms.payment",
+   "doc": "01-po.eml",
+   "verdict": "match",
+   "obs": "01-po.eml:terms.payment",
+   "refObs": "06-lc.pdf:terms.payment"
+  },
+  {
+   "factKey": "totals.currency",
+   "doc": "01-po.eml",
+   "verdict": "match",
+   "obs": "01-po.eml:totals.currency",
+   "refObs": "06-lc.pdf:totals.currency"
+  },
+  {
+   "factKey": "buyer.address",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:buyer.address",
+   "refObs": "06-lc.pdf:buyer.address"
+  },
+  {
+   "factKey": "buyer.country",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:buyer.country",
+   "refObs": "01-po.eml:buyer.country"
+  },
+  {
+   "factKey": "buyer.name",
+   "doc": "02-ci.pdf",
+   "verdict": "close",
+   "obs": "02-ci.pdf:buyer.name",
+   "refObs": "06-lc.pdf:buyer.name"
+  },
+  {
+   "factKey": "comp.igst_mode",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:comp.igst_mode",
+   "refObs": null
+  },
+  {
+   "factKey": "comp.origin_country",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:comp.origin_country",
+   "refObs": null
+  },
+  {
+   "factKey": "consignee.address",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:consignee.address",
+   "refObs": null
+  },
+  {
+   "factKey": "consignee.name",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:consignee.name",
+   "refObs": null
+  },
+  {
+   "factKey": "exporter.address",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:exporter.address",
+   "refObs": null
+  },
+  {
+   "factKey": "exporter.gstin",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:exporter.gstin",
+   "refObs": null
+  },
+  {
+   "factKey": "exporter.iec",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:exporter.iec",
+   "refObs": null
+  },
+  {
+   "factKey": "exporter.name",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:exporter.name",
+   "refObs": null
+  },
+  {
+   "factKey": "lines[0].amount",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:lines[0].amount",
+   "refObs": null
+  },
+  {
+   "factKey": "lines[0].description",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:lines[0].description",
+   "refObs": "06-lc.pdf:lines[0].description"
+  },
+  {
+   "factKey": "lines[0].hs_code",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:lines[0].hs_code",
+   "refObs": null
+  },
+  {
+   "factKey": "lines[0].qty",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:lines[0].qty",
+   "refObs": "06-lc.pdf:lines[0].qty"
+  },
+  {
+   "factKey": "lines[0].style_no",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:lines[0].style_no",
+   "refObs": "01-po.eml:lines[0].style_no"
+  },
+  {
+   "factKey": "lines[0].unit_price",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:lines[0].unit_price",
+   "refObs": "06-lc.pdf:lines[0].unit_price"
+  },
+  {
+   "factKey": "lines[0].uqc",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:lines[0].uqc",
+   "refObs": "01-po.eml:lines[0].uqc"
+  },
+  {
+   "factKey": "lines[1].amount",
+   "doc": "02-ci.pdf",
+   "verdict": "mismatch",
+   "obs": "02-ci.pdf:lines[1].amount",
+   "refObs": null
+  },
+  {
+   "factKey": "lines[1].description",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:lines[1].description",
+   "refObs": "06-lc.pdf:lines[1].description"
+  },
+  {
+   "factKey": "lines[1].hs_code",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:lines[1].hs_code",
+   "refObs": null
+  },
+  {
+   "factKey": "lines[1].qty",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:lines[1].qty",
+   "refObs": "06-lc.pdf:lines[1].qty"
+  },
+  {
+   "factKey": "lines[1].style_no",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:lines[1].style_no",
+   "refObs": "01-po.eml:lines[1].style_no"
+  },
+  {
+   "factKey": "lines[1].unit_price",
+   "doc": "02-ci.pdf",
+   "verdict": "mismatch",
+   "obs": "02-ci.pdf:lines[1].unit_price",
+   "refObs": "06-lc.pdf:lines[1].unit_price"
+  },
+  {
+   "factKey": "lines[1].uqc",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:lines[1].uqc",
+   "refObs": "01-po.eml:lines[1].uqc"
+  },
+  {
+   "factKey": "notify.name",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:notify.name",
+   "refObs": "04-si.pdf:notify.name"
+  },
+  {
+   "factKey": "ref.invoice_date",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:ref.invoice_date",
+   "refObs": null
+  },
+  {
+   "factKey": "ref.invoice_no",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:ref.invoice_no",
+   "refObs": null
+  },
+  {
+   "factKey": "ref.lc_no",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:ref.lc_no",
+   "refObs": "06-lc.pdf:ref.lc_no"
+  },
+  {
+   "factKey": "ref.po_date",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:ref.po_date",
+   "refObs": "01-po.eml:ref.po_date"
+  },
+  {
+   "factKey": "ref.po_no",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:ref.po_no",
+   "refObs": "01-po.eml:ref.po_no"
+  },
+  {
+   "factKey": "ship.country_destination",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:ship.country_destination",
+   "refObs": null
+  },
+  {
+   "factKey": "ship.port_discharge",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:ship.port_discharge",
+   "refObs": "06-lc.pdf:ship.port_discharge"
+  },
+  {
+   "factKey": "ship.port_loading",
+   "doc": "02-ci.pdf",
+   "verdict": "close",
+   "obs": "02-ci.pdf:ship.port_loading",
+   "refObs": "06-lc.pdf:ship.port_loading"
+  },
+  {
+   "factKey": "terms.incoterm",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:terms.incoterm",
+   "refObs": "06-lc.pdf:terms.incoterm"
+  },
+  {
+   "factKey": "terms.incoterm_place",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:terms.incoterm_place",
+   "refObs": "06-lc.pdf:terms.incoterm_place"
+  },
+  {
+   "factKey": "terms.payment",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:terms.payment",
+   "refObs": "06-lc.pdf:terms.payment"
+  },
+  {
+   "factKey": "totals.amount",
+   "doc": "02-ci.pdf",
+   "verdict": "mismatch",
+   "obs": "02-ci.pdf:totals.amount",
+   "refObs": null
+  },
+  {
+   "factKey": "totals.currency",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:totals.currency",
+   "refObs": "06-lc.pdf:totals.currency"
+  },
+  {
+   "factKey": "totals.gross_kg",
+   "doc": "02-ci.pdf",
+   "verdict": "mismatch",
+   "obs": "02-ci.pdf:totals.gross_kg",
+   "refObs": "03-pl.xlsx:totals.gross_kg"
+  },
+  {
+   "factKey": "totals.packages",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:totals.packages",
+   "refObs": "03-pl.xlsx:totals.packages"
+  },
+  {
+   "factKey": "totals.qty",
+   "doc": "02-ci.pdf",
+   "verdict": "match",
+   "obs": "02-ci.pdf:totals.qty",
+   "refObs": null
+  },
+  {
+   "factKey": "buyer.name",
+   "doc": "03-pl.xlsx",
+   "verdict": "close",
+   "obs": "03-pl.xlsx:buyer.name",
+   "refObs": "06-lc.pdf:buyer.name"
+  },
+  {
+   "factKey": "exporter.name",
+   "doc": "03-pl.xlsx",
+   "verdict": "match",
+   "obs": "03-pl.xlsx:exporter.name",
+   "refObs": null
+  },
+  {
+   "factKey": "lines[0].description",
+   "doc": "03-pl.xlsx",
+   "verdict": "match",
+   "obs": "03-pl.xlsx:lines[0].description",
+   "refObs": "06-lc.pdf:lines[0].description"
+  },
+  {
+   "factKey": "lines[0].hs_code",
+   "doc": "03-pl.xlsx",
+   "verdict": "mismatch",
+   "obs": "03-pl.xlsx:lines[0].hs_code",
+   "refObs": null
+  },
+  {
+   "factKey": "lines[0].qty",
+   "doc": "03-pl.xlsx",
+   "verdict": "match",
+   "obs": "03-pl.xlsx:lines[0].qty",
+   "refObs": "06-lc.pdf:lines[0].qty"
+  },
+  {
+   "factKey": "lines[0].style_no",
+   "doc": "03-pl.xlsx",
+   "verdict": "match",
+   "obs": "03-pl.xlsx:lines[0].style_no",
+   "refObs": "01-po.eml:lines[0].style_no"
+  },
+  {
+   "factKey": "lines[0].uqc",
+   "doc": "03-pl.xlsx",
+   "verdict": "match",
+   "obs": "03-pl.xlsx:lines[0].uqc",
+   "refObs": "01-po.eml:lines[0].uqc"
+  },
+  {
+   "factKey": "lines[1].description",
+   "doc": "03-pl.xlsx",
+   "verdict": "match",
+   "obs": "03-pl.xlsx:lines[1].description",
+   "refObs": "06-lc.pdf:lines[1].description"
+  },
+  {
+   "factKey": "lines[1].hs_code",
+   "doc": "03-pl.xlsx",
+   "verdict": "mismatch",
+   "obs": "03-pl.xlsx:lines[1].hs_code",
+   "refObs": null
+  },
+  {
+   "factKey": "lines[1].qty",
+   "doc": "03-pl.xlsx",
+   "verdict": "match",
+   "obs": "03-pl.xlsx:lines[1].qty",
+   "refObs": "06-lc.pdf:lines[1].qty"
+  },
+  {
+   "factKey": "lines[1].style_no",
+   "doc": "03-pl.xlsx",
+   "verdict": "match",
+   "obs": "03-pl.xlsx:lines[1].style_no",
+   "refObs": "01-po.eml:lines[1].style_no"
+  },
+  {
+   "factKey": "lines[1].uqc",
+   "doc": "03-pl.xlsx",
+   "verdict": "match",
+   "obs": "03-pl.xlsx:lines[1].uqc",
+   "refObs": "01-po.eml:lines[1].uqc"
+  },
+  {
+   "factKey": "ref.invoice_date",
+   "doc": "03-pl.xlsx",
+   "verdict": "match",
+   "obs": "03-pl.xlsx:ref.invoice_date",
+   "refObs": "02-ci.pdf:ref.invoice_date"
+  },
+  {
+   "factKey": "ref.invoice_no",
+   "doc": "03-pl.xlsx",
+   "verdict": "match",
+   "obs": "03-pl.xlsx:ref.invoice_no",
+   "refObs": "02-ci.pdf:ref.invoice_no"
+  },
+  {
+   "factKey": "totals.cbm",
+   "doc": "03-pl.xlsx",
+   "verdict": "match",
+   "obs": "03-pl.xlsx:totals.cbm",
+   "refObs": null
+  },
+  {
+   "factKey": "totals.gross_kg",
+   "doc": "03-pl.xlsx",
+   "verdict": "match",
+   "obs": "03-pl.xlsx:totals.gross_kg",
+   "refObs": null
+  },
+  {
+   "factKey": "totals.net_kg",
+   "doc": "03-pl.xlsx",
+   "verdict": "match",
+   "obs": "03-pl.xlsx:totals.net_kg",
+   "refObs": null
+  },
+  {
+   "factKey": "totals.package_type",
+   "doc": "03-pl.xlsx",
+   "verdict": "match",
+   "obs": "03-pl.xlsx:totals.package_type",
+   "refObs": null
+  },
+  {
+   "factKey": "totals.packages",
+   "doc": "03-pl.xlsx",
+   "verdict": "match",
+   "obs": "03-pl.xlsx:totals.packages",
+   "refObs": null
+  },
+  {
+   "factKey": "totals.pcs_per_package",
+   "doc": "03-pl.xlsx",
+   "verdict": "match",
+   "obs": "03-pl.xlsx:totals.pcs_per_package",
+   "refObs": null
+  },
+  {
+   "factKey": "totals.qty",
+   "doc": "03-pl.xlsx",
+   "verdict": "mismatch",
+   "obs": "03-pl.xlsx:totals.qty",
+   "refObs": null
+  },
+  {
+   "factKey": "consignee.address",
+   "doc": "04-si.pdf",
+   "verdict": "match",
+   "obs": "04-si.pdf:consignee.address",
+   "refObs": "02-ci.pdf:consignee.address"
+  },
+  {
+   "factKey": "consignee.name",
+   "doc": "04-si.pdf",
+   "verdict": "close",
+   "obs": "04-si.pdf:consignee.name",
+   "refObs": "02-ci.pdf:consignee.name"
+  },
+  {
+   "factKey": "exporter.name",
+   "doc": "04-si.pdf",
+   "verdict": "match",
+   "obs": "04-si.pdf:exporter.name",
+   "refObs": null
+  },
+  {
+   "factKey": "lines[0].description",
+   "doc": "04-si.pdf",
+   "verdict": "match",
+   "obs": "04-si.pdf:lines[0].description",
+   "refObs": "06-lc.pdf:lines[0].description"
+  },
+  {
+   "factKey": "lines[0].hs_code",
+   "doc": "04-si.pdf",
+   "verdict": "match",
+   "obs": "04-si.pdf:lines[0].hs_code",
+   "refObs": null
+  },
+  {
+   "factKey": "lines[1].description",
+   "doc": "04-si.pdf",
+   "verdict": "match",
+   "obs": "04-si.pdf:lines[1].description",
+   "refObs": "06-lc.pdf:lines[1].description"
+  },
+  {
+   "factKey": "lines[1].hs_code",
+   "doc": "04-si.pdf",
+   "verdict": "match",
+   "obs": "04-si.pdf:lines[1].hs_code",
+   "refObs": null
+  },
+  {
+   "factKey": "notify.name",
+   "doc": "04-si.pdf",
+   "verdict": "match",
+   "obs": "04-si.pdf:notify.name",
+   "refObs": null
+  },
+  {
+   "factKey": "ref.booking_no",
+   "doc": "04-si.pdf",
+   "verdict": "match",
+   "obs": "04-si.pdf:ref.booking_no",
+   "refObs": "07-bkg.pdf:ref.booking_no"
+  },
+  {
+   "factKey": "ref.invoice_no",
+   "doc": "04-si.pdf",
+   "verdict": "match",
+   "obs": "04-si.pdf:ref.invoice_no",
+   "refObs": "02-ci.pdf:ref.invoice_no"
+  },
+  {
+   "factKey": "ship.etd",
+   "doc": "04-si.pdf",
+   "verdict": "match",
+   "obs": "04-si.pdf:ship.etd",
+   "refObs": "07-bkg.pdf:ship.etd"
+  },
+  {
+   "factKey": "ship.load",
+   "doc": "04-si.pdf",
+   "verdict": "match",
+   "obs": "04-si.pdf:ship.load",
+   "refObs": "07-bkg.pdf:ship.load"
+  },
+  {
+   "factKey": "ship.mode",
+   "doc": "04-si.pdf",
+   "verdict": "match",
+   "obs": "04-si.pdf:ship.mode",
+   "refObs": "07-bkg.pdf:ship.mode"
+  },
+  {
+   "factKey": "ship.port_discharge",
+   "doc": "04-si.pdf",
+   "verdict": "close",
+   "obs": "04-si.pdf:ship.port_discharge",
+   "refObs": "06-lc.pdf:ship.port_discharge"
+  },
+  {
+   "factKey": "ship.port_loading",
+   "doc": "04-si.pdf",
+   "verdict": "close",
+   "obs": "04-si.pdf:ship.port_loading",
+   "refObs": "06-lc.pdf:ship.port_loading"
+  },
+  {
+   "factKey": "ship.si_cutoff",
+   "doc": "04-si.pdf",
+   "verdict": "match",
+   "obs": "04-si.pdf:ship.si_cutoff",
+   "refObs": "07-bkg.pdf:ship.si_cutoff"
+  },
+  {
+   "factKey": "ship.vessel",
+   "doc": "04-si.pdf",
+   "verdict": "match",
+   "obs": "04-si.pdf:ship.vessel",
+   "refObs": "07-bkg.pdf:ship.vessel"
+  },
+  {
+   "factKey": "ship.voyage",
+   "doc": "04-si.pdf",
+   "verdict": "match",
+   "obs": "04-si.pdf:ship.voyage",
+   "refObs": "07-bkg.pdf:ship.voyage"
+  },
+  {
+   "factKey": "totals.cbm",
+   "doc": "04-si.pdf",
+   "verdict": "match",
+   "obs": "04-si.pdf:totals.cbm",
+   "refObs": "03-pl.xlsx:totals.cbm"
+  },
+  {
+   "factKey": "totals.gross_kg",
+   "doc": "04-si.pdf",
+   "verdict": "match",
+   "obs": "04-si.pdf:totals.gross_kg",
+   "refObs": "03-pl.xlsx:totals.gross_kg"
+  },
+  {
+   "factKey": "totals.package_type",
+   "doc": "04-si.pdf",
+   "verdict": "match",
+   "obs": "04-si.pdf:totals.package_type",
+   "refObs": "03-pl.xlsx:totals.package_type"
+  },
+  {
+   "factKey": "totals.packages",
+   "doc": "04-si.pdf",
+   "verdict": "match",
+   "obs": "04-si.pdf:totals.packages",
+   "refObs": "03-pl.xlsx:totals.packages"
+  },
+  {
+   "factKey": "comp.igst_mode",
+   "doc": "05-gstinv.pdf",
+   "verdict": "match",
+   "obs": "05-gstinv.pdf:comp.igst_mode",
+   "refObs": null
+  },
+  {
+   "factKey": "exporter.gstin",
+   "doc": "05-gstinv.pdf",
+   "verdict": "match",
+   "obs": "05-gstinv.pdf:exporter.gstin",
+   "refObs": null
+  },
+  {
+   "factKey": "lines[0].amount",
+   "doc": "05-gstinv.pdf",
+   "verdict": "match",
+   "obs": "05-gstinv.pdf:lines[0].amount",
+   "refObs": null
+  },
+  {
+   "factKey": "lines[0].description",
+   "doc": "05-gstinv.pdf",
+   "verdict": "match",
+   "obs": "05-gstinv.pdf:lines[0].description",
+   "refObs": "06-lc.pdf:lines[0].description"
+  },
+  {
+   "factKey": "lines[0].hs_code",
+   "doc": "05-gstinv.pdf",
+   "verdict": "match",
+   "obs": "05-gstinv.pdf:lines[0].hs_code",
+   "refObs": null
+  },
+  {
+   "factKey": "lines[0].qty",
+   "doc": "05-gstinv.pdf",
+   "verdict": "match",
+   "obs": "05-gstinv.pdf:lines[0].qty",
+   "refObs": "06-lc.pdf:lines[0].qty"
+  },
+  {
+   "factKey": "lines[1].amount",
+   "doc": "05-gstinv.pdf",
+   "verdict": "match",
+   "obs": "05-gstinv.pdf:lines[1].amount",
+   "refObs": null
+  },
+  {
+   "factKey": "lines[1].description",
+   "doc": "05-gstinv.pdf",
+   "verdict": "match",
+   "obs": "05-gstinv.pdf:lines[1].description",
+   "refObs": "06-lc.pdf:lines[1].description"
+  },
+  {
+   "factKey": "lines[1].hs_code",
+   "doc": "05-gstinv.pdf",
+   "verdict": "match",
+   "obs": "05-gstinv.pdf:lines[1].hs_code",
+   "refObs": null
+  },
+  {
+   "factKey": "lines[1].qty",
+   "doc": "05-gstinv.pdf",
+   "verdict": "match",
+   "obs": "05-gstinv.pdf:lines[1].qty",
+   "refObs": "06-lc.pdf:lines[1].qty"
+  },
+  {
+   "factKey": "ref.gst_invoice_no",
+   "doc": "05-gstinv.pdf",
+   "verdict": "mismatch",
+   "obs": "05-gstinv.pdf:ref.gst_invoice_no",
+   "refObs": "02-ci.pdf:ref.invoice_no"
+  },
+  {
+   "factKey": "totals.amount",
+   "doc": "05-gstinv.pdf",
+   "verdict": "match",
+   "obs": "05-gstinv.pdf:totals.amount",
+   "refObs": null
+  },
+  {
+   "factKey": "buyer.address",
+   "doc": "06-lc.pdf",
+   "verdict": "match",
+   "obs": "06-lc.pdf:buyer.address",
+   "refObs": null
+  },
+  {
+   "factKey": "buyer.name",
+   "doc": "06-lc.pdf",
+   "verdict": "match",
+   "obs": "06-lc.pdf:buyer.name",
+   "refObs": null
+  },
+  {
+   "factKey": "exporter.address",
+   "doc": "06-lc.pdf",
+   "verdict": "match",
+   "obs": "06-lc.pdf:exporter.address",
+   "refObs": null
+  },
+  {
+   "factKey": "exporter.name",
+   "doc": "06-lc.pdf",
+   "verdict": "close",
+   "obs": "06-lc.pdf:exporter.name",
+   "refObs": null
+  },
+  {
+   "factKey": "lines[0].description",
+   "doc": "06-lc.pdf",
+   "verdict": "match",
+   "obs": "06-lc.pdf:lines[0].description",
+   "refObs": null
+  },
+  {
+   "factKey": "lines[0].qty",
+   "doc": "06-lc.pdf",
+   "verdict": "match",
+   "obs": "06-lc.pdf:lines[0].qty",
+   "refObs": null
+  },
+  {
+   "factKey": "lines[0].unit_price",
+   "doc": "06-lc.pdf",
+   "verdict": "match",
+   "obs": "06-lc.pdf:lines[0].unit_price",
+   "refObs": null
+  },
+  {
+   "factKey": "lines[1].description",
+   "doc": "06-lc.pdf",
+   "verdict": "match",
+   "obs": "06-lc.pdf:lines[1].description",
+   "refObs": null
+  },
+  {
+   "factKey": "lines[1].qty",
+   "doc": "06-lc.pdf",
+   "verdict": "match",
+   "obs": "06-lc.pdf:lines[1].qty",
+   "refObs": null
+  },
+  {
+   "factKey": "lines[1].unit_price",
+   "doc": "06-lc.pdf",
+   "verdict": "match",
+   "obs": "06-lc.pdf:lines[1].unit_price",
+   "refObs": null
+  },
+  {
+   "factKey": "ref.lc_expiry",
+   "doc": "06-lc.pdf",
+   "verdict": "match",
+   "obs": "06-lc.pdf:ref.lc_expiry",
+   "refObs": null
+  },
+  {
+   "factKey": "ref.lc_latest_shipment",
+   "doc": "06-lc.pdf",
+   "verdict": "match",
+   "obs": "06-lc.pdf:ref.lc_latest_shipment",
+   "refObs": null
+  },
+  {
+   "factKey": "ref.lc_no",
+   "doc": "06-lc.pdf",
+   "verdict": "match",
+   "obs": "06-lc.pdf:ref.lc_no",
+   "refObs": null
+  },
+  {
+   "factKey": "ref.lc_partial_allowed",
+   "doc": "06-lc.pdf",
+   "verdict": "match",
+   "obs": "06-lc.pdf:ref.lc_partial_allowed",
+   "refObs": null
+  },
+  {
+   "factKey": "ref.lc_tolerance_pct",
+   "doc": "06-lc.pdf",
+   "verdict": "match",
+   "obs": "06-lc.pdf:ref.lc_tolerance_pct",
+   "refObs": null
+  },
+  {
+   "factKey": "ship.port_discharge",
+   "doc": "06-lc.pdf",
+   "verdict": "match",
+   "obs": "06-lc.pdf:ship.port_discharge",
+   "refObs": null
+  },
+  {
+   "factKey": "ship.port_loading",
+   "doc": "06-lc.pdf",
+   "verdict": "match",
+   "obs": "06-lc.pdf:ship.port_loading",
+   "refObs": null
+  },
+  {
+   "factKey": "terms.incoterm",
+   "doc": "06-lc.pdf",
+   "verdict": "match",
+   "obs": "06-lc.pdf:terms.incoterm",
+   "refObs": null
+  },
+  {
+   "factKey": "terms.incoterm_place",
+   "doc": "06-lc.pdf",
+   "verdict": "match",
+   "obs": "06-lc.pdf:terms.incoterm_place",
+   "refObs": null
+  },
+  {
+   "factKey": "terms.payment",
+   "doc": "06-lc.pdf",
+   "verdict": "match",
+   "obs": "06-lc.pdf:terms.payment",
+   "refObs": null
+  },
+  {
+   "factKey": "totals.amount",
+   "doc": "06-lc.pdf",
+   "verdict": "match",
+   "obs": "06-lc.pdf:totals.amount",
+   "refObs": null
+  },
+  {
+   "factKey": "totals.currency",
+   "doc": "06-lc.pdf",
+   "verdict": "match",
+   "obs": "06-lc.pdf:totals.currency",
+   "refObs": null
+  },
+  {
+   "factKey": "ref.booking_no",
+   "doc": "07-bkg.pdf",
+   "verdict": "match",
+   "obs": "07-bkg.pdf:ref.booking_no",
+   "refObs": null
+  },
+  {
+   "factKey": "ship.etd",
+   "doc": "07-bkg.pdf",
+   "verdict": "match",
+   "obs": "07-bkg.pdf:ship.etd",
+   "refObs": null
+  },
+  {
+   "factKey": "ship.load",
+   "doc": "07-bkg.pdf",
+   "verdict": "match",
+   "obs": "07-bkg.pdf:ship.load",
+   "refObs": null
+  },
+  {
+   "factKey": "ship.mode",
+   "doc": "07-bkg.pdf",
+   "verdict": "match",
+   "obs": "07-bkg.pdf:ship.mode",
+   "refObs": null
+  },
+  {
+   "factKey": "ship.port_discharge",
+   "doc": "07-bkg.pdf",
+   "verdict": "close",
+   "obs": "07-bkg.pdf:ship.port_discharge",
+   "refObs": "06-lc.pdf:ship.port_discharge"
+  },
+  {
+   "factKey": "ship.port_loading",
+   "doc": "07-bkg.pdf",
+   "verdict": "close",
+   "obs": "07-bkg.pdf:ship.port_loading",
+   "refObs": "06-lc.pdf:ship.port_loading"
+  },
+  {
+   "factKey": "ship.si_cutoff",
+   "doc": "07-bkg.pdf",
+   "verdict": "match",
+   "obs": "07-bkg.pdf:ship.si_cutoff",
+   "refObs": null
+  },
+  {
+   "factKey": "ship.vessel",
+   "doc": "07-bkg.pdf",
+   "verdict": "match",
+   "obs": "07-bkg.pdf:ship.vessel",
+   "refObs": null
+  },
+  {
+   "factKey": "ship.voyage",
+   "doc": "07-bkg.pdf",
+   "verdict": "match",
+   "obs": "07-bkg.pdf:ship.voyage",
+   "refObs": null
+  },
+  {
+   "factKey": "totals.cbm",
+   "doc": "07-bkg.pdf",
+   "verdict": "match",
+   "obs": "07-bkg.pdf:totals.cbm",
+   "refObs": "03-pl.xlsx:totals.cbm"
+  },
+  {
+   "factKey": "totals.gross_kg",
+   "doc": "07-bkg.pdf",
+   "verdict": "match",
+   "obs": "07-bkg.pdf:totals.gross_kg",
+   "refObs": "03-pl.xlsx:totals.gross_kg"
+  },
+  {
+   "factKey": "totals.package_type",
+   "doc": "07-bkg.pdf",
+   "verdict": "match",
+   "obs": "07-bkg.pdf:totals.package_type",
+   "refObs": "03-pl.xlsx:totals.package_type"
+  },
+  {
+   "factKey": "totals.packages",
+   "doc": "07-bkg.pdf",
+   "verdict": "match",
+   "obs": "07-bkg.pdf:totals.packages",
+   "refObs": "03-pl.xlsx:totals.packages"
+  },
+  {
+   "factKey": "lines[0].description",
+   "doc": "08-supinv.jpg",
+   "verdict": "match",
+   "obs": "08-supinv.jpg:lines[0].description",
+   "refObs": "06-lc.pdf:lines[0].description"
+  },
+  {
+   "factKey": "lines[0].hs_code",
+   "doc": "08-supinv.jpg",
+   "verdict": "match",
+   "obs": "08-supinv.jpg:lines[0].hs_code",
+   "refObs": null
+  },
+  {
+   "factKey": "lines[0].qty",
+   "doc": "08-supinv.jpg",
+   "verdict": "match",
+   "obs": "08-supinv.jpg:lines[0].qty",
+   "refObs": "06-lc.pdf:lines[0].qty"
+  },
+  {
+   "factKey": "lines[1].description",
+   "doc": "08-supinv.jpg",
+   "verdict": "match",
+   "obs": "08-supinv.jpg:lines[1].description",
+   "refObs": "06-lc.pdf:lines[1].description"
+  },
+  {
+   "factKey": "lines[1].hs_code",
+   "doc": "08-supinv.jpg",
+   "verdict": "match",
+   "obs": "08-supinv.jpg:lines[1].hs_code",
+   "refObs": null
+  },
+  {
+   "factKey": "lines[1].qty",
+   "doc": "08-supinv.jpg",
+   "verdict": "match",
+   "obs": "08-supinv.jpg:lines[1].qty",
+   "refObs": "06-lc.pdf:lines[1].qty"
+  },
+  {
+   "factKey": "ref.supplier_gst_rate",
+   "doc": "08-supinv.jpg",
+   "verdict": "match",
+   "obs": "08-supinv.jpg:ref.supplier_gst_rate",
+   "refObs": null
+  },
+  {
+   "factKey": "ref.supplier_invoice_date",
+   "doc": "08-supinv.jpg",
+   "verdict": "match",
+   "obs": "08-supinv.jpg:ref.supplier_invoice_date",
+   "refObs": null
+  },
+  {
+   "factKey": "ref.supplier_invoice_no",
+   "doc": "08-supinv.jpg",
+   "verdict": "match",
+   "obs": "08-supinv.jpg:ref.supplier_invoice_no",
+   "refObs": null
+  },
+  {
+   "factKey": "supplier.address",
+   "doc": "08-supinv.jpg",
+   "verdict": "match",
+   "obs": "08-supinv.jpg:supplier.address",
+   "refObs": null
+  },
+  {
+   "factKey": "supplier.gstin",
+   "doc": "08-supinv.jpg",
+   "verdict": "match",
+   "obs": "08-supinv.jpg:supplier.gstin",
+   "refObs": null
+  },
+  {
+   "factKey": "supplier.name",
+   "doc": "08-supinv.jpg",
+   "verdict": "match",
+   "obs": "08-supinv.jpg:supplier.name",
+   "refObs": null
+  },
+  {
+   "factKey": "supplier.state",
+   "doc": "08-supinv.jpg",
+   "verdict": "match",
+   "obs": "08-supinv.jpg:supplier.state",
+   "refObs": null
+  }
+ ],
+ "lineGroups": [
+  {
+   "idx": 0,
+   "members": [
+    {
+     "doc": "01-po.eml",
+     "lineNo": 0
+    },
+    {
+     "doc": "02-ci.pdf",
+     "lineNo": 0
+    },
+    {
+     "doc": "03-pl.xlsx",
+     "lineNo": 0
+    },
+    {
+     "doc": "04-si.pdf",
+     "lineNo": 0
+    },
+    {
+     "doc": "05-gstinv.pdf",
+     "lineNo": 0
+    },
+    {
+     "doc": "06-lc.pdf",
+     "lineNo": 0
+    },
+    {
+     "doc": "08-supinv.jpg",
+     "lineNo": 0
+    }
+   ]
+  },
+  {
+   "idx": 1,
+   "members": [
+    {
+     "doc": "01-po.eml",
+     "lineNo": 1
+    },
+    {
+     "doc": "02-ci.pdf",
+     "lineNo": 1
+    },
+    {
+     "doc": "03-pl.xlsx",
+     "lineNo": 1
+    },
+    {
+     "doc": "04-si.pdf",
+     "lineNo": 1
+    },
+    {
+     "doc": "05-gstinv.pdf",
+     "lineNo": 1
+    },
+    {
+     "doc": "06-lc.pdf",
+     "lineNo": 1
+    },
+    {
+     "doc": "08-supinv.jpg",
+     "lineNo": 1
+    }
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "key": "A1",
+   "ruleId": "QTY-001",
+   "severity": "blocker",
+   "factKeys": [
+    "totals.qty"
+   ],
+   "obs": [
+    "03-pl.xlsx:totals.qty",
+    "02-ci.pdf:totals.qty"
+   ],
+   "message": "Quantity: packing list says 4,800, invoice says 5,000. The packing list's own carton rows add up to 5,000.",
+   "impact": {
+    "inr": 7779,
+    "delayDays": 7,
+    "basis": "Illustrative: USD 60 bank discrepancy fee + 7 days' financing on INR 14,28,000 at 10% (ASSUMED constants, not verified)",
+    "verified": false
+   },
+   "source": {
+    "label": "UCP 600 Art 14(d), 30",
+    "verified": false
+   },
+   "related": [
+    {
+     "ruleId": "QTY-002",
+     "message": "Lines add up to 5,000 but the total says 4,800 on the packing list.",
+     "obs": [
+      "03-pl.xlsx:lines[0].qty",
+      "03-pl.xlsx:lines[1].qty",
+      "03-pl.xlsx:totals.qty"
+     ]
+    },
+    {
+     "ruleId": "QTY-003",
+     "message": "100 cartons × 50 = 5,000, not 4,800.",
+     "obs": [
+      "03-pl.xlsx:totals.packages",
+      "03-pl.xlsx:totals.pcs_per_package",
+      "03-pl.xlsx:totals.qty"
+     ]
+    }
+   ],
+   "suggestion": {
+    "factKey": "totals.qty",
+    "proposed": "5000",
+    "authority": {
+     "docType": "PL",
+     "doc": "03-pl.xlsx",
+     "reason": "The packing list's own carton rows add up to 5,000 (3,000 + 2,000), and the invoice and the order agree."
+    },
+    "alternatives": [
+     {
+      "value": "4800",
+      "when": "If you really are shipping 4,800 (a partial shipment; this LC does not allow partial shipments)"
+     }
+    ],
+    "effect": {
+     "regenerates": [
+      "PL_PDF",
+      "PL_XLSX"
+     ],
+     "notifies": []
+    }
+   }
+  },
+  {
+   "key": "A2",
+   "ruleId": "WGT-002",
+   "severity": "blocker",
+   "factKeys": [
+    "totals.gross_kg"
+   ],
+   "obs": [
+    "03-pl.xlsx:totals.gross_kg",
+    "02-ci.pdf:totals.gross_kg",
+    "04-si.pdf:totals.gross_kg",
+    "07-bkg.pdf:totals.gross_kg"
+   ],
+   "message": "Gross weight: packing list 1,840 kg, invoice 1,480 kg. Looks like swapped digits.",
+   "impact": {
+    "inr": 12279,
+    "delayDays": 7,
+    "basis": "Illustrative: INR 4,500 customs query + USD 60 bank fee + 7 days' financing (ASSUMED constants, not verified)",
+    "verified": false
+   },
+   "source": {
+    "label": "Consistency across documents",
+    "verified": true
+   },
+   "related": [],
+   "suggestion": {
+    "factKey": "totals.gross_kg",
+    "proposed": "1840",
+    "authority": {
+     "docType": "PL",
+     "doc": "03-pl.xlsx",
+     "reason": "The packing list is weighed at the factory; the shipping instructions and the booking agree; 1,480 looks like 1,840 with two digits swapped."
+    },
+    "alternatives": [
+     {
+      "value": "1480",
+      "when": "If the cargo really weighs 1,480 kg"
+     }
+    ],
+    "effect": {
+     "regenerates": [
+      "CI"
+     ],
+     "notifies": []
+    }
+   }
+  },
+  {
+   "key": "A3",
+   "ruleId": "HSC-001",
+   "severity": "blocker",
+   "factKeys": [
+    "lines[0].hs_code",
+    "lines[1].hs_code"
+   ],
+   "obs": [
+    "03-pl.xlsx:lines[0].hs_code",
+    "03-pl.xlsx:lines[1].hs_code",
+    "02-ci.pdf:lines[0].hs_code"
+   ],
+   "message": "HS code: packing list 6109.90.00, invoice 6109.10.00. Customs, the GST invoice and incentives all key on it.",
+   "impact": {
+    "delayDays": 3,
+    "basis": "Incentive and refund rates for this HS code are not verified yet (Q-F03), so no rupee figure is shown.",
+    "verified": false
+   },
+   "source": {
+    "label": "Consistency across documents",
+    "verified": true
+   },
+   "related": [],
+   "suggestion": {
+    "factKey": "lines[0].hs_code",
+    "proposed": "61091000",
+    "authority": {
+     "docType": "MASTER",
+     "reason": "Your product master says 6109.10.00 for both styles (verified), and our classifier agrees."
+    },
+    "alternatives": [
+     {
+      "value": "61099000",
+      "when": "If these are not cotton T-shirts (6109.90 covers other textile materials)"
+     }
+    ],
+    "effect": {
+     "regenerates": [
+      "PL_PDF",
+      "PL_XLSX"
+     ],
+     "notifies": []
+    }
+   }
+  },
+  {
+   "key": "A4",
+   "ruleId": "PRC-001",
+   "severity": "blocker",
+   "factKeys": [
+    "lines[1].unit_price"
+   ],
+   "obs": [
+    "02-ci.pdf:lines[1].unit_price",
+    "06-lc.pdf:lines[1].unit_price",
+    "01-po.eml:lines[1].unit_price"
+   ],
+   "message": "Unit price for TS-180-NVY: order and LC say USD 3.40, invoice says USD 3.20.",
+   "impact": {
+    "inr": 13779,
+    "delayDays": 7,
+    "basis": "Illustrative: USD 60 bank fee + 7 days' financing + INR 6,000 valuation query (ASSUMED constants, not verified)",
+    "verified": false
+   },
+   "source": {
+    "label": "UCP 600 Art 18",
+    "verified": false
+   },
+   "related": [],
+   "suggestion": {
+    "factKey": "lines[1].unit_price",
+    "proposed": "3.4",
+    "authority": {
+     "docType": "LC",
+     "doc": "06-lc.pdf",
+     "reason": "The LC and your buyer's order both say USD 3.40; a bank pays on the LC price."
+    },
+    "alternatives": [
+     {
+      "value": "3.2",
+      "when": "If you agreed a lower price with the buyer (then the LC needs an amendment first)"
+     }
+    ],
+    "effect": {
+     "regenerates": [
+      "CI"
+     ],
+     "notifies": []
+    }
+   }
+  },
+  {
+   "key": "A5",
+   "ruleId": "DOC-002",
+   "severity": "blocker",
+   "factKeys": [
+    "ref.gst_invoice_no",
+    "ref.invoice_no"
+   ],
+   "obs": [
+    "05-gstinv.pdf:ref.gst_invoice_no",
+    "02-ci.pdf:ref.invoice_no"
+   ],
+   "message": "Invoice no. on the GST invoice (118) differs from the commercial invoice (EXP/118). The IGST refund fails with SB005 when they differ.",
+   "impact": {
+    "inr": 71400,
+    "delayDays": 0,
+    "basis": "IGST paid at 5% on INR 14,28,000 can be refused (the 5% rate is read from your GST invoice; not independently verified)",
+    "verified": false
+   },
+   "source": {
+    "label": "ICEGATE IGST refund error SB005",
+    "verified": true
+   },
+   "related": [],
+   "suggestion": {
+    "factKey": "ref.gst_invoice_no",
+    "proposed": "EXP/118",
+    "authority": {
+     "docType": "CI",
+     "doc": "02-ci.pdf",
+     "reason": "The GST invoice must carry the commercial invoice number; it is your own document, so it can be regenerated."
+    },
+    "alternatives": [],
+    "effect": {
+     "regenerates": [
+      "GST_ENDORSE"
+     ],
+     "notifies": []
+    }
+   }
+  }
+ ],
+ "deadlines": [
+  {
+   "code": "si_cutoff",
+   "dueAt": "2026-12-13T10:00:00+05:30",
+   "source": "booking confirmation"
+  },
+  {
+   "code": "lc_presentation",
+   "dueAt": "2027-01-10T00:00:00.000Z",
+   "source": "LC: present documents within 21 days of shipment (assumed ETD)"
+  }
+ ],
+ "events": [
+  {
+   "at": "2026-12-12T09:05:03.000Z",
+   "type": "document.received",
+   "actor": {
+    "kind": "agent",
+    "id": "mailroom"
+   },
+   "data": {
+    "file": "01-po.eml",
+    "via": "email"
+   }
+  },
+  {
+   "at": "2026-12-12T09:05:04.000Z",
+   "type": "document.classified",
+   "actor": {
+    "kind": "agent",
+    "id": "mailroom"
+   },
+   "data": {
+    "file": "01-po.eml",
+    "docType": "PO",
+    "confidence": 0.97
+   }
+  },
+  {
+   "at": "2026-12-12T09:05:05.000Z",
+   "type": "document.filed",
+   "actor": {
+    "kind": "agent",
+    "id": "mailroom"
+   },
+   "data": {
+    "file": "01-po.eml",
+    "shipment": "SHP-118",
+    "reason": "PO number TSA-PO-7781"
+   }
+  },
+  {
+   "at": "2026-12-12T09:05:09.000Z",
+   "type": "document.read",
+   "actor": {
+    "kind": "agent",
+    "id": "reader"
+   },
+   "data": {
+    "file": "01-po.eml",
+    "facts": 21
+   }
+  },
+  {
+   "at": "2026-12-12T09:05:12.000Z",
+   "type": "document.received",
+   "actor": {
+    "kind": "agent",
+    "id": "mailroom"
+   },
+   "data": {
+    "file": "02-ci.pdf",
+    "via": "email"
+   }
+  },
+  {
+   "at": "2026-12-12T09:05:13.000Z",
+   "type": "document.classified",
+   "actor": {
+    "kind": "agent",
+    "id": "mailroom"
+   },
+   "data": {
+    "file": "02-ci.pdf",
+    "docType": "CI",
+    "confidence": 0.97
+   }
+  },
+  {
+   "at": "2026-12-12T09:05:14.000Z",
+   "type": "document.filed",
+   "actor": {
+    "kind": "agent",
+    "id": "mailroom"
+   },
+   "data": {
+    "file": "02-ci.pdf",
+    "shipment": "SHP-118",
+    "reason": "PO number TSA-PO-7781"
+   }
+  },
+  {
+   "at": "2026-12-12T09:05:18.000Z",
+   "type": "document.read",
+   "actor": {
+    "kind": "agent",
+    "id": "reader"
+   },
+   "data": {
+    "file": "02-ci.pdf",
+    "facts": 42
+   }
+  },
+  {
+   "at": "2026-12-12T09:05:21.000Z",
+   "type": "document.received",
+   "actor": {
+    "kind": "agent",
+    "id": "mailroom"
+   },
+   "data": {
+    "file": "03-pl.xlsx",
+    "via": "email"
+   }
+  },
+  {
+   "at": "2026-12-12T09:05:22.000Z",
+   "type": "document.classified",
+   "actor": {
+    "kind": "agent",
+    "id": "mailroom"
+   },
+   "data": {
+    "file": "03-pl.xlsx",
+    "docType": "PL",
+    "confidence": 0.97
+   }
+  },
+  {
+   "at": "2026-12-12T09:05:23.000Z",
+   "type": "document.filed",
+   "actor": {
+    "kind": "agent",
+    "id": "mailroom"
+   },
+   "data": {
+    "file": "03-pl.xlsx",
+    "shipment": "SHP-118",
+    "reason": "PO number TSA-PO-7781"
+   }
+  },
+  {
+   "at": "2026-12-12T09:05:27.000Z",
+   "type": "document.read",
+   "actor": {
+    "kind": "agent",
+    "id": "reader"
+   },
+   "data": {
+    "file": "03-pl.xlsx",
+    "facts": 21
+   }
+  },
+  {
+   "at": "2026-12-12T09:05:30.000Z",
+   "type": "document.received",
+   "actor": {
+    "kind": "agent",
+    "id": "mailroom"
+   },
+   "data": {
+    "file": "04-si.pdf",
+    "via": "email"
+   }
+  },
+  {
+   "at": "2026-12-12T09:05:31.000Z",
+   "type": "document.classified",
+   "actor": {
+    "kind": "agent",
+    "id": "mailroom"
+   },
+   "data": {
+    "file": "04-si.pdf",
+    "docType": "SI",
+    "confidence": 0.97
+   }
+  },
+  {
+   "at": "2026-12-12T09:05:32.000Z",
+   "type": "document.filed",
+   "actor": {
+    "kind": "agent",
+    "id": "mailroom"
+   },
+   "data": {
+    "file": "04-si.pdf",
+    "shipment": "SHP-118",
+    "reason": "PO number TSA-PO-7781"
+   }
+  },
+  {
+   "at": "2026-12-12T09:05:36.000Z",
+   "type": "document.read",
+   "actor": {
+    "kind": "agent",
+    "id": "reader"
+   },
+   "data": {
+    "file": "04-si.pdf",
+    "facts": 22
+   }
+  },
+  {
+   "at": "2026-12-12T09:05:39.000Z",
+   "type": "document.received",
+   "actor": {
+    "kind": "agent",
+    "id": "mailroom"
+   },
+   "data": {
+    "file": "05-gstinv.pdf",
+    "via": "email"
+   }
+  },
+  {
+   "at": "2026-12-12T09:05:40.000Z",
+   "type": "document.classified",
+   "actor": {
+    "kind": "agent",
+    "id": "mailroom"
+   },
+   "data": {
+    "file": "05-gstinv.pdf",
+    "docType": "GSTINV",
+    "confidence": 0.97
+   }
+  },
+  {
+   "at": "2026-12-12T09:05:41.000Z",
+   "type": "document.filed",
+   "actor": {
+    "kind": "agent",
+    "id": "mailroom"
+   },
+   "data": {
+    "file": "05-gstinv.pdf",
+    "shipment": "SHP-118",
+    "reason": "PO number TSA-PO-7781"
+   }
+  },
+  {
+   "at": "2026-12-12T09:05:45.000Z",
+   "type": "document.read",
+   "actor": {
+    "kind": "agent",
+    "id": "reader"
+   },
+   "data": {
+    "file": "05-gstinv.pdf",
+    "facts": 12
+   }
+  },
+  {
+   "at": "2026-12-12T09:05:48.000Z",
+   "type": "document.received",
+   "actor": {
+    "kind": "agent",
+    "id": "mailroom"
+   },
+   "data": {
+    "file": "06-lc.pdf",
+    "via": "email"
+   }
+  },
+  {
+   "at": "2026-12-12T09:05:49.000Z",
+   "type": "document.classified",
+   "actor": {
+    "kind": "agent",
+    "id": "mailroom"
+   },
+   "data": {
+    "file": "06-lc.pdf",
+    "docType": "LC",
+    "confidence": 0.97
+   }
+  },
+  {
+   "at": "2026-12-12T09:05:50.000Z",
+   "type": "document.filed",
+   "actor": {
+    "kind": "agent",
+    "id": "mailroom"
+   },
+   "data": {
+    "file": "06-lc.pdf",
+    "shipment": "SHP-118",
+    "reason": "PO number TSA-PO-7781"
+   }
+  },
+  {
+   "at": "2026-12-12T09:05:54.000Z",
+   "type": "document.read",
+   "actor": {
+    "kind": "agent",
+    "id": "reader"
+   },
+   "data": {
+    "file": "06-lc.pdf",
+    "facts": 22
+   }
+  },
+  {
+   "at": "2026-12-12T09:05:57.000Z",
+   "type": "document.received",
+   "actor": {
+    "kind": "agent",
+    "id": "mailroom"
+   },
+   "data": {
+    "file": "07-bkg.pdf",
+    "via": "email"
+   }
+  },
+  {
+   "at": "2026-12-12T09:05:58.000Z",
+   "type": "document.classified",
+   "actor": {
+    "kind": "agent",
+    "id": "mailroom"
+   },
+   "data": {
+    "file": "07-bkg.pdf",
+    "docType": "BKG",
+    "confidence": 0.97
+   }
+  },
+  {
+   "at": "2026-12-12T09:05:59.000Z",
+   "type": "document.filed",
+   "actor": {
+    "kind": "agent",
+    "id": "mailroom"
+   },
+   "data": {
+    "file": "07-bkg.pdf",
+    "shipment": "SHP-118",
+    "reason": "PO number TSA-PO-7781"
+   }
+  },
+  {
+   "at": "2026-12-12T09:06:03.000Z",
+   "type": "document.read",
+   "actor": {
+    "kind": "agent",
+    "id": "reader"
+   },
+   "data": {
+    "file": "07-bkg.pdf",
+    "facts": 13
+   }
+  },
+  {
+   "at": "2026-12-12T09:06:06.000Z",
+   "type": "document.received",
+   "actor": {
+    "kind": "agent",
+    "id": "mailroom"
+   },
+   "data": {
+    "file": "08-supinv.jpg",
+    "via": "whatsapp"
+   }
+  },
+  {
+   "at": "2026-12-12T09:06:07.000Z",
+   "type": "document.classified",
+   "actor": {
+    "kind": "agent",
+    "id": "mailroom"
+   },
+   "data": {
+    "file": "08-supinv.jpg",
+    "docType": "SUPINV",
+    "confidence": 0.88
+   }
+  },
+  {
+   "at": "2026-12-12T09:06:08.000Z",
+   "type": "document.filed",
+   "actor": {
+    "kind": "agent",
+    "id": "mailroom"
+   },
+   "data": {
+    "file": "08-supinv.jpg",
+    "shipment": "SHP-118",
+    "reason": "PO number TSA-PO-7781"
+   }
+  },
+  {
+   "at": "2026-12-12T09:06:12.000Z",
+   "type": "document.read",
+   "actor": {
+    "kind": "agent",
+    "id": "reader"
+   },
+   "data": {
+    "file": "08-supinv.jpg",
+    "facts": 13
+   }
+  },
+  {
+   "at": "2026-12-12T09:06:18.000Z",
+   "type": "check.completed",
+   "actor": {
+    "kind": "agent",
+    "id": "examiner"
+   },
+   "data": {
+    "blockers": 5,
+    "warnings": 0
+   }
+  },
+  {
+   "at": "2026-12-12T09:06:19.000Z",
+   "type": "finding.created",
+   "actor": {
+    "kind": "agent",
+    "id": "examiner"
+   },
+   "data": {
+    "ruleId": "QTY-001",
+    "message": "Quantity: packing list says 4,800, invoice says 5,000. The packing list's own carton rows add up to 5,000."
+   }
+  },
+  {
+   "at": "2026-12-12T09:06:20.000Z",
+   "type": "finding.created",
+   "actor": {
+    "kind": "agent",
+    "id": "examiner"
+   },
+   "data": {
+    "ruleId": "WGT-002",
+    "message": "Gross weight: packing list 1,840 kg, invoice 1,480 kg. Looks like swapped digits."
+   }
+  },
+  {
+   "at": "2026-12-12T09:06:21.000Z",
+   "type": "finding.created",
+   "actor": {
+    "kind": "agent",
+    "id": "examiner"
+   },
+   "data": {
+    "ruleId": "HSC-001",
+    "message": "HS code: packing list 6109.90.00, invoice 6109.10.00. Customs, the GST invoice and incentives all key on it."
+   }
+  },
+  {
+   "at": "2026-12-12T09:06:22.000Z",
+   "type": "finding.created",
+   "actor": {
+    "kind": "agent",
+    "id": "examiner"
+   },
+   "data": {
+    "ruleId": "PRC-001",
+    "message": "Unit price for TS-180-NVY: order and LC say USD 3.40, invoice says USD 3.20."
+   }
+  },
+  {
+   "at": "2026-12-12T09:06:23.000Z",
+   "type": "finding.created",
+   "actor": {
+    "kind": "agent",
+    "id": "examiner"
+   },
+   "data": {
+    "ruleId": "DOC-002",
+    "message": "Invoice no. on the GST invoice (118) differs from the commercial invoice (EXP/118). The IGST refund fails with SB005 when they differ."
+   }
+  }
+ ]
+}

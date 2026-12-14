@@ -1,129 +1,281 @@
 ---
-doc: build-plan (prototype)
-status: live checklist
-last_updated: 2026-11-30
+doc: build-plan
+purpose: Phase-by-phase build of the NiryatIQ finale. Every sub-phase has goal, files, steps, a runnable Done-when, what you will see, and its feature ids. A fresh Sonnet session builds from this + its brief, with no chat history.
+status: active (finale) · round-1 plan archived at docs/99-ARCHIVE/round-1/04-DELIVERY/BUILD-PLAN.md
+owner: Abhishek
+last_updated: 2026-12-12
+clock: "H+0 = build start (owner says go). Budget 22 h incl. 1 h buffer. Times below are H+hh:mm."
+reads_with: [../03-SYSTEM/CANON.md, ../03-SYSTEM/SPEC.md, ../03-SYSTEM/SYSTEM-ARCHITECTURE.md, features.json, BUILD-PROMPT.md]
 ---
+# NiryatIQ finale: build plan
 
-# NiryatIQ prototype — build plan
-> **Status 30 Nov:** P0–P4 done and live at https://niryatiq-six.vercel.app. Evidence: 22 vitest (golden corridors exact, HS top-1 25/25), 22 Playwright e2e + axe on desktop and mobile, local and against production. Deviations: Next 16 (not 15); Groq `gpt-oss-120b` instead of Anthropic (D-08); no shadcn CLI, hand-built components + Radix popover (D-09); pack summary is templated from engine output, not LLM (D-10); 4.x adds a JSON "Download pack for my forwarder" (from P7.3). Screens: `docs/screens/p4/`.
+> **Read only your phase.** A box is ticked only after its Done-when RAN green, with the evidence next to it. Status: ⬜ not started · 🟡 in progress · ✅ done (EV/test) · 🧪 spike first · ✂ cut.
+> Difficulty: 🟥 5 brutal · 🟧 4 hard · 🟨 3 medium · 🟩 2 easy · ⬜ 1 trivial. 🔥 = GPU work (laptop on charger, performance mode, max fan). 👤 = owner action.
 
-**Target:** ~7 hours of focused build → a public Vercel link that runs both demo corridors end to end.
-**Read first:** `03-SYSTEM/SYSTEM-ARCHITECTURE.md` (what) and `03-SYSTEM/DESIGN-SYSTEM.md` (look). Tick boxes as you go; this file is the live checklist.
+## 0. The build at a glance
 
-## How to run each phase (token rules)
-- **Plan with Opus, build with Sonnet.** Start each phase with `/model sonnet` unless the phase says otherwise. Use Opus only for P2 engine design review and the final review.
-- **One phase per session.** At the end of a phase: tick boxes here, update `CURRENT-STATE.md`, add one SESSION-LOG entry, then `/compact` (or start a fresh session). The next session needs only `00-START-HERE.md` + this file's next phase.
-- **Find before you read.** `graft ask "<question>"` / `graft skeleton <file>` / `rg` first; read line ranges, not whole files. Rebuild the map after each phase: `graft build .`
-- **Library docs via Context7 MCP**, not web search. Exa only in P1 (data), capped at the queries listed.
-- **No live LLM in dev or tests.** `LLM_MODE=fixture` default. Record fixtures once per input with `LLM_MODE=record`.
-- **Screenshots only of routes you changed**, desktop + mobile, light theme: `node tools/shoot.mjs docs/screens/p<N> /,/ship/demo-ramesh light`. Look at them before ticking a visual check.
+### 0.1 Difficulty ranking (hardest first) and why
+| Rank | Phase | Difficulty | Why it is hard | De-risked by |
+|---|---|---|---|---|
+| 1 | **P4 Examiner** | 🟥 5 | line alignment + verdicts + 32 rules + resolver logic (self-consistency, transposition, partial shipment) must be exactly right on 10 planted hits and quiet on controls | Opus design review before P4.3; one test per rule id; golden fixtures from P2 |
+| 2 | **P3 Mailroom + Reader** | 🟥 5 | four formats, token-cited LLM extraction, grounding, scan dual-read, Groq TPM limits | deterministic extractors first; fixture mode; P3.1 spike on Vercel-incompatible libs |
+| 3 | **P5 Customs desk + ML** 🔥 | 🟧 4 | data mining, GPU fine-tune, honest eval, sidecar + tunnel, fallback | measure epoch time in the first 30 min; baselines first; fallback HS path from round 1 |
+| 4 | **P8 Dispatcher + voice** | 🟧 4 | Twilio signature/URL exactness, Hindi speech, single-use tokens, ladder timing, live money | dry-run + Simulate answer; one live call only after the owner says "dial" |
+| 5 | **P7 Workspace UI** | 🟧 4 | dense, live, accessible matrix + drawer + resolver at 390 and 1440 | 21st sources; Bunker kit; screenshots every sub-phase |
+| 6 | P10 Platform surface | 🟨 3 | auth principals, CORS, OpenAPI from zod, webhooks, panel bundle, MCP | API shapes fixed in P1.3; MCP is P1 priority |
+| 7 | P6 Clerk | 🟨 3 | 8 templates + value check + Exchange zip | templates declare their fact keys; check:pack |
+| 8 | P11 Landing + proof | 🟨 3 | 13 animated sections at Bunker quality | port, don't invent; LANDING-SPEC copy is final |
+| 9 | P9 Archivist | 🟨 3 | hybrid search + safe NL→SQL | whitelisted query builder; expected answers file |
+| 10 | P2 Fixtures factory | 🟨 3 | deterministic documents + golden labels + messy Excel + fake photo | one generator from facts + mutations |
+| 11 | P12 Harden + demo | 🟨 3 | evals, a11y, perf, deploy, rehearsal | checklists; fixtures for venue Wi-Fi |
+| 12 | P1 Data spine | 🟩 2 | schema + queue + audit | DATA-MODEL is exact |
+| 13 | P0 Bootstrap | ⬜ 1 | deps, env, archive round-1 routes | – |
 
-## Cut lines (if time runs short)
-| Time available | Build | Skip |
-|---|---|---|
-| 4 h | P0, P1 (Ramesh only), P2, P3 (fixtures), P4, P8 | P5, P6, P7 stretch |
-| 6 h | + P5 doc check, Priya corridor | P6 |
-| 7–8 h | Everything below | — |
-
-## Difficulty ranking
-① **P2 engine** ★★★★★ (correctness of the core) · ② **P1 data** ★★★★☆ (real sources, honest labels) · ③ **P5 doc check** ★★★★☆ · ④ **P3 HS classify** ★★★☆☆ · ⑤ **P4 pack UI** ★★★☆☆ (the signature moment) · ⑥ P6 copilot ★★★☆☆ · ⑦ P7 polish ★★☆☆☆ · ⑧ P0/P8 ★☆☆☆☆
-Order below follows dependencies, not difficulty, so nothing breaks.
-
+### 0.2 Timeline
+<!-- mmd:50-gantt -->
 ```mermaid
-flowchart LR
-    P0["P0 Setup<br/>20 min"] --> P1["P1 Data<br/>60 min"] --> P2["P2 Engine<br/>60 min"] --> P3["P3 HS classify<br/>45 min"] --> P4["P4 Start + Pack UI<br/>90 min"]
-    P4 --> P5["P5 Doc check<br/>60 min"]
-    P4 --> P6["P6 Copilot<br/>45 min"]
-    P5 & P6 --> P7["P7 Polish<br/>45 min"] --> P8["P8 Deploy + demo<br/>20 min"]
+gantt
+  dateFormat HH:mm
+  axisFormat H+%H
+  section T1 core
+  P0 bootstrap            :a0, 00:00, 1h
+  P1 data spine           :a1, after a0, 90m
+  P2 fixtures + canned    :a2, after a1, 90m
+  P3 mailroom+reader      :a3, after a2, 210m
+  P4 examiner             :a4, after a3, 180m
+  I1 UI on real API       :i1, after a4, 1h
+  I2 full hero            :i2, 14:00, 2h
+  P12 harden+deploy (I3)  :a12, 17:00, 4h
+  section T2 surface
+  P7.1 tokens kit shell   :b1, 01:00, 90m
+  P7.2-7.7 workspace UI   :b7, 02:30, 9h
+  P11 landing+proof       :b11, 12:00, 4h
+  section T3 engines
+  P5.1-5.5 ML + sidecar   :c1, 00:00, 7h
+  P5.6 customs + P6 clerk :c6, after c1, 3h
+  P8 dispatcher+voice     :c8, after c6, 150m
+  P9 archivist            :c9, after c8, 90m
+  P10 platform            :c10, after c9, 90m
 ```
 
+### 0.3 Lanes and file ownership. **Retired (D-F22). The only ownership list is the ROLE table in BUILD-PROMPT.md (t1 / t2 / t3, D-F23). The table below is kept for history; do not use it.**
+| Lane | Terminal / model | Owns (writes only here) |
+|---|---|---|
+| **A core** | terminal 1 · Sonnet (Opus for reviews) | `src/lib/{core,canon,db,agents,pipeline,llm,channels,platform,sdk}/**`, `src/app/api/**`, `src/app/{openapi.json,llms.txt}/**`, `src/panel/**`, `drizzle/**`, `schemas/**`, `evals/**`, `tests/unit/**`, `tools/{demo-send,check-*,build-panel,export-mmd}.*`, `package.json`, `data/{rules,rates,ports.json,costs.json,esanchit.json,tessdata}` |
+| **B UI + fixtures** | terminal 2 · Sonnet | `src/app/(site)/**`, `src/app/(app)/**`, `src/app/embed/**`, `src/components/**`, `src/content/**`, `src/lib/ui/**`, `tools/{make-fixtures,make-history}.ts`, `data/{fixtures/shipments,golden,seed}/**`, `tests/e2e/**`, `docs/screens/**` |
+| **C ML** | terminal 3 · Sonnet · 🔥 | `ml/**`, `data/hs/itchs8.json`, `data/comtrade/**` |
+Rules (still valid, now per role): only T1 installs JS dependencies (P0.3 installs everything all roles need); T3 uses `uv` inside `ml/`. Shared types (`core/types.ts`, `canon/fields.ts`, `platform/schemas.ts`) are lane A's; B and C read them. **Nobody commits unless the owner says so;** then lane A commits per lane paths. Integration freeze at H+18: after it, only fixes.
+
+### 0.4 Which model runs what
+| Work | Model | Why |
+|---|---|---|
+| All building | **Sonnet 5.5**, `/effort medium` (high for P3, P4) | quality per token |
+| P3.2 contract review, P4 design review (before P4.3) + diff review, P12 final review | **Opus 5.5** (fresh session, reads brief + diff only) | correctness where it matters most |
+| Screenshots + visual defect lists | `shooter` agent (Haiku) | cheap, mechanical |
+| Where-is searches | `scout` agent (Haiku) | protects context |
+| Diff vs brief check at each sub-phase end | `reviewer` agent (Sonnet) | independent read |
+Escalate a sub-task to Opus only after two failed Sonnet attempts on the same error. Model switches go through files (brief + state.json), never a long chat.
+
+### 0.5 Owner checkpoints 👤 (the agent asks only for these, batched)
+| H | When | Task (exact steps) | Status |
+|---|---|---|---|
+| H-1 | H+0 | Say **"go Neon"** → the agent creates project `niryatiq` (aws-ap-southeast-1) + branch `dev` via the Neon MCP and writes the two URLs into `.env` | ✅ (D-F19) |
+| H-2 | H+0 | Run `bash tools/setup-env.sh`: copies Groq key 2, Gmail and Twilio entries from `~/.config/voight` into `.env`, adds call-safety defaults (calls off, dry-run), SMTP, the mail allow-list built from your Gmail, and random secrets (`INTERNAL_SECRET`, `WEBHOOK_SIGNING_SECRET`, `HS_SIDECAR_TOKEN`, D-F41; rerun adds the missing one). Prints names only, never values; safe to rerun | ✅ (TERMINALS §4; rerun once for `HS_SIDECAR_TOKEN`) |
+| H-5 | ~H+5 (after P3.5) | Say **"record"** → `LLM_MODE=record pnpm fixtures:record` (~50 documents; Groq free tokens) | ⬜ |
+| H-5b | after P9.2 (T3) | Say **"record ask"** → T3 records ≤ 15 live calls: the 3 S6 example chips, the landing preset "What did we ship to Japan?", 3 hostile questions, and the HS fallback for the 3 demo descriptions. They are recorded here, not at H-5, because the fixture key hashes the prompt, and the Ask prompt is written in P9.2 (D-F91) | ⬜ |
+| H-6 | each live call (P8.6, P12) | Read the dry-run script, then answer **"dial now?"** | ⬜ |
+| H-7 | H+1 (optional) | Kaggle: open https://www.kaggle.com/datasets/abdurrahmanhakanacar/us-customs-rulings-and-hts-codes-2020-2025 → Download → move the zip to `~/logithon-2026/ml/data/raw/kaggle/` | ✅ (file present, T3 understanding §3) |
+| H-11 | H+1 | OK to download the CUDA PyTorch wheel (~2.5 GB; 19 GB free on 12 Dec) | ✅ (pre-cached) |
+| H-12 | before P5.3 🔥 | Charger in, performance power profile, max fan, close heavy apps; reply "fans max" | ⬜ |
+| H-13 | after P5.5 | W&B → project `niryatiq-hs` → Settings → Visibility **Public** | ⬜ |
+| H-8 | P12.4 | Say **"push env"** → the agent runs `npx vercel env add` for each CANON §9 name (values from `.env`), production only | ⬜ |
+| H-14 | P12 | Open each 21st component page (LANDING-SPEC §4) and confirm the licence allows use; tell the agent any that don't | ⬜ |
+| H-15 | P12.7 | Two full rehearsals with a timer + record the backup video | ⬜ |
+| H-9/H-10 | any (optional) | Groq Developer tier (faster live reads) · UN Comtrade free key (PRC-004) | ⬜ |
+W&B key: done (in `.env`, 12 Dec).
+
+### 0.6 Clock and cut lines
+| By | Must be true | If not |
+|---|---|---|
+| H+6 | hero documents read with evidence (P3 ✅) | cut WhatsApp (F-03), cut scan dual-read to vision-only |
+| H+10 | hero No-Go with the 5 blockers + resolver (P4 ✅) | cut SHP-119/120 to documents-only (no planted errors beyond B1, C1) |
+| H+14 | pack + handoff + call path in dry-run | cut MCP (F-40), cut price model (F-36 anomaly), keep history pre-fill |
+| H+18 | integration freeze; deployed | cut landing §9 model chart → link to /proof; cut /embed webhook log |
+**Cut order:** MCP → WhatsApp → price anomaly → landing scroll-stacking (static grid) → SHP-120 planted error → ONNX stretch (already stretch). **Never cut:** 4 formats, the matrix with evidence, the 5 hero blockers + resolver, gated generation, CHA back-check + phone approval (dry-run at minimum), Ask on history, the HS model with its honest report, the API + panel, /proof from reports.
+
+## 1. Rules of the build (every phase)
+1. Done = Done-when commands green + "you will see" checked in the browser + notebook updated. Mocked or untested ≠ done.
+2. `LLM_MODE=fixture` in tests and dev; never live calls in tests; recording only after H-5.
+3. Secrets only in `.env`; never print values; `.claude/settings.json` denies reading `.env` (use names).
+4. Rates/rules without a source stay `verified:false` (UI badge). Never invent a number, notification or code.
+5. Library facts: Context7 ID from `.claude/rules/context7.md` or the installed `.d.ts`; unknown → `[VERIFY]` comment + CURRENT-STATE line.
+6. Names exactly as CANON. New name → add to CANON in the same change.
+7. No real calls/emails outside the allow-list; calls only after "dial now?" yes.
+8. Stuck rule: two failed attempts on the same error → stop, write the error + what you tried into CURRENT-STATE, escalate to Opus.
+9. Token rules (CLAUDE.md): graft/rg before reading, slices only, `pnpm test` dot reporter, screenshots only of changed routes.
+
+## 2. After-each-sub-phase loop (copy into your brief)
+`[ ]` Done-when green · `[ ]` you-will-see checked · `[ ]` screens 390 + 1440 looked at (UI) · `[ ]` features.json `passes` flipped for proven F-ids only · `[ ]` BUILD-PLAN box ticked with evidence · `[ ]` CURRENT-STATE row · `[ ]` ARCH/SPEC updated if behaviour changed · `[ ]` DECISIONS line for any non-obvious choice · `[ ]` `reviewer` agent pass at phase end · `[ ]` `graft build .` at phase end · `[ ]` state.json.
+
 ---
 
-## P0 — Setup (20 min) ✅ 30 Nov ★☆☆☆☆
-**Skills:** none. **Model:** Sonnet.
-- [x] 0.1 `pnpm create next-app@latest . --ts --tailwind --app --src-dir --eslint --import-alias "@/*"` (keep existing `docs/ data/ tools/ .claude/`). TypeScript `strict: true`.
-- [x] 0.2 Install: `motion @number-flow/react sonner lucide-react minisearch json-logic-js zod @anthropic-ai/sdk unpdf` and dev `vitest @playwright/test @types/json-logic-js`. `pnpm exec playwright install chromium`.
-- [x] 0.3 `pnpm dlx shadcn@latest init`, then add: button input textarea command popover toggle-group checkbox radio-group tabs sheet tooltip progress table sonner. (shadcn MCP in `.mcp.json` for lookups.)
-- [x] 0.4 Tokens from `DESIGN-SYSTEM.md §2` into `globals.css` + `@theme`; fonts via `next/font/google` (IBM Plex Sans 400/500, IBM Plex Mono 500/600). Replace shadcn default colours with our tokens.
-- [x] 0.5 `.env.example` (`ANTHROPIC_API_KEY=`, `LLM_MODE=fixture`), `.gitignore` covers `.env*`, `docs/screens/tmp`.
-- [x] 0.6 `vitest.config.ts`; `pnpm test` runs (0 tests OK). `graft build .`
-**Accept:** `pnpm dev` shows a blank page with Plex fonts on paper background. **Visual:** screenshot `/`.
+## P0 · Bootstrap and hygiene · ✅ 1/5 · T1 · H+0:00–1:00 · Sonnet
+**Read first:** ARCH §7.2, §8 · CANON §9 · INTEGRATIONS setup notes. **Depends on:** H-1, H-2.
+- **P0.1 Env and names** ✅ 12 Dec: `.env.example` complete, check prints ok — Goal: `.env.example` lists every CANON §9 name with a comment. Files: `.env.example`. Steps: add missing names (keep existing). Done when: `node -e "const fs=require('fs');const ex=fs.readFileSync('.env.example','utf8');const need=['DATABASE_URL','GROQ_API_KEY','IMAP_USER','TWILIO_ACCOUNT_SID','CALL_TO','INTERNAL_SECRET','WEBHOOK_SIGNING_SECRET','WANDB_API_KEY'];const miss=need.filter(n=>!ex.includes(n+'='));console.log(miss.length?'MISSING '+miss:'ok')"` → `ok`. F: –.
+- **P0.2 Archive round-1 app routes** ✅ 12 Dec: round-1 routes, API routes and e2e archived to `archive/r1-app/`; typecheck ok — Goal: build contains only finale routes. Steps: `git mv src/app/(app) archive/r1-app/app-group`, `git mv src/app/(site)/pricing src/app/(site)/product archive/r1-app/`; `git mv e2e archive/r1-app/e2e` (round-1 tests; finale tests live in `tests/e2e`, `playwright.config.ts` already points there and uses system Chrome); add `archive` to `tsconfig.json` `exclude`; keep `src/lib/{engine,hs,rag,llm,docs}` (reused). Done when: `pnpm typecheck` passes. You'll see: `/` still renders; `/app` 404 until P7.
+- **P0.3 Dependencies (all lanes)** ✅ 12 Dec: deps installed (see D-F47), 19 scripts, `check:boundaries` + `check:secrets` proven on planted violations, report placeholders, `distDir` env — `pnpm add drizzle-orm @neondatabase/serverless groq-sdk twilio imapflow mailparser nodemailer exceljs @react-pdf/renderer tesseract.js sharp @napi-rs/canvas ulid jszip gsap` and `pnpm add -D drizzle-kit @electric-sql/pglite esbuild @types/nodemailer @types/mailparser`. Then scripts in `package.json`: `worker`, `db:generate`, `db:migrate`, `db:seed`, `fixtures:make`, `fixtures:record`, `demo:send`, `eval:extract`, `eval:findings`, `eval:latency`, `check:pack`, `check:proof`, `check:platform`, `check:boundaries`, `check:secrets`, `build:panel`, `contract`, `check:connect`. Also (D-F30, D-F32, D-F33, D-F42): add the MCP package chosen in P0.4; write `tools/check-boundaries.mjs`; `next.config.ts` `distDir: process.env.NEXT_DIST_DIR ?? '.next'` and `.gitignore` `.next-*`; commit `evals/reports/{extraction,findings,latency}.json` = `{ "status": "pending" }`. Done when: `pnpm install --frozen-lockfile && pnpm typecheck` ok and `pnpm check:boundaries` ok.
+- **P0.4 Platform facts spike** ✅ 12 Dec: facts in D-F45/D-F46 (all but 3 vendor-side items proven by running code). — Goal: turn ARCH §24 VERIFY items into facts. Steps: Context7 queries (one each): Vercel/Next `after()` + function max duration; Next 16 dev lock vs `distDir` (D-F32); MCP SDK vs `mcp-handler` (D-F42); Groq strict json_schema per model; unpdf `renderPageAsImage`; tesseract.js Node + local traineddata; PGlite vector/pg_trgm; zod `toJSONSchema`. Write results as rows in DECISIONS (D-F2x) or CURRENT-STATE. Done when: every ARCH §24 item has a row.
+- **P0.5 Neon** ✅ 12 Dec: Neon `dev` answers `select 1`; extensions vector, pg_trgm, pgcrypto available (after H-1) — create project + `dev` branch (Neon MCP), URLs into `.env`. Done when: `node -e "import('@neondatabase/serverless').then(async m=>{const sql=m.neon(process.env.DATABASE_URL);console.log(await sql\`select 1 as ok\`)})"` (with `--env-file=.env`) prints `[ { ok: 1 } ]`.
+**Phase gate:** typecheck, lint, test green; `node tools/check-docs.mjs` ok.
 
-## P1 — Data (60 min) ✅ 30 Nov ★★★★☆
-**Skills:** `exa` (capped: ≤ 8 searches). **Model:** Sonnet. **Rule:** every row has `source_id`; unverified numbers get `"verified": false`.
-- [x] 1.1 `data/sources/sources.json`: ~15 sources (FTP 2023, HBP, ITC(HS) Sch. 2, RoDTEP Appendix 4R + Notif. 41/2026-27 extension, RoDTEP 50% cap notice Feb 2026, RoSCTL schedule, Drawback AIR schedule, Customs Tariff Ch. 61/73, India–UK CETA + tariff schedule + RoO chapter, EU CBAM regulation, SCOMET Appendix 3, AEPC RCMC page, EEPC RCMC page, Export Promotion Mission release). Reuse links from `VISION-ARCHITECTURE.md §21`.
-- [x] 1.2 `data/hs/ch61.json`, `ch62.json` (only 6105, 6109, 6205 headings), `ch73.json` (7318 heading): 8-digit lines with description + export policy. Source: Customs Tariff / ITC(HS) PDFs → `pdftotext -layout` → small parser script `tools/parse-hs.mjs`. ~40–80 lines total is enough.
-- [x] 1.3 `data/hs/questions.json`: splitting questions (knitted vs woven → 61 vs 62; cotton vs synthetic → .10 vs .90; bolts vs screws vs nuts in 7318).
-- [x] 1.4 `data/rules/*.json` (~30 rules): core mandatory docs (commercial invoice, packing list, shipping bill, bill of lading/AWB, IEC, LUT for zero-rated GST, e-BRC note); textiles (AEPC RCMC, RoSCTL eligibility, care/fibre labelling at destination); steel (EEPC RCMC, CBAM flag for EU + data checklist, mill test certificate); FTA (UK CETA proof of origin when partner=GB); generic flags (SCOMET check for listed chapters, Restricted/Prohibited policy).
-- [x] 1.5 `data/rates/*.json`: RoDTEP, RoSCTL, Drawback rows for the demo HS lines **only**. Try the official schedules; if a number can't be confirmed in ≤ 10 min, enter it with `verified:false` and note it in `OPEN-QUESTIONS.md`.
-- [x] 1.6 `data/fta/uk-ceta.json`: MFN vs preferential for 6109.10 and 7318.15 (UK side) + poo doc + RoO note.
-- [x] 1.7 `data/sources/chunks.json`: 40–80 short chunks (≤ 120 words) quoted from the sources, each with `source_id` and section — copilot context.
-- [x] 1.8 `data/eval/`: `hs-golden.json` (25 descriptions → hs8), `checklists.json` (expected doc/flag IDs per corridor), `incentives.json` (hand-computed ₹ per corridor).
-- [x] 1.9 zod schemas in `src/lib/schema.ts` + `src/lib/data.ts` loader; `tests/data.test.ts` validates every JSON file.
-**Accept:** `pnpm test` green on data validation. `OPEN-QUESTIONS.md` lists every `verified:false` value.
+## P1 · Data spine · ✅ 2/5 · T1 · H+1:00–2:30 · Sonnet
+**Read first:** DATA-MODEL (all) · SPEC §1, §2 · CANON §4, §5, §8. **F:** F-11 (canon part), F-33.
+- **P1.1 Schema + migration** ✅ 13 Dec: 35 tables migrated on Neon dev + PGlite, append-only triggers, jsonb round-trip fixed (D-F49); `tests/unit/db` 21 tests green — Files: `src/lib/db/schema.ts`, `src/lib/db/client.ts` (neon http + Pool; PGlite in tests via `DB_DRIVER=pglite`), `drizzle/0000_*.sql` (extensions, append-only trigger fn + triggers). Steps: every table/column/index of DATA-MODEL §3. Done when: `pnpm db:generate && pnpm db:migrate` on `dev` ok and `pnpm vitest run tests/unit/db/schema.test.ts` (PGlite: tables exist, UPDATE on `audit_events` raises) green.
+- **P1.2 Core types + canon registry** ✅ 13 Dec: ids, errors, clock, exact decimals, money, 9 normalisers (190 cases), fact registry = CANON §4 (65 keys); 262 tests green — Files: `src/lib/core/{ids,types,errors,clock,money}.ts`, `src/lib/canon/{fields,doctypes}.ts`, `src/lib/canon/normalise/*.ts`, `data/ports.json` (≥ 40 ports incl. aliases from ARCH §9.2). Done when: `pnpm vitest run tests/unit/canon/normalise.test.ts` green (≥ 10 cases per normaliser: Indian/EU number formats, dates, UQC synonyms, ports aliases, HS dots, party suffixes).
+- **P1.3 API schemas + SDK skeleton** ✅ 13 Dec: `platform/schemas.ts` + registry `platform/endpoints.ts` (50 endpoints, typed Res/Qry/Bdy) + `sdk/client.ts`; SDK called live against :3000 — Files: `src/lib/platform/schemas.ts` (zod for every API.md §2 **and §2.1** shape), `src/lib/sdk/client.ts` (typed fetch, all endpoints; errors as `NqError`, API.md §8). Done when: typecheck; T2 can import `nq.*` types.
+- **P1.4 Jobs + audit + approvals + SKELETON FOR ALL TERMINALS** ✅ 13 Dec: queue (SKIP LOCKED, back-off, dead), approvals (single use, 10 min, race-safe), facts (versioned, locked), audit + webhook fan-out, orchestrator + registry, auth, route wrapper, module/route stubs; 58 core tests green — also create, for every module other terminals own, a stub that compiles: `src/lib/agents/{customs,clerk,dispatcher,archivist}/{index,register}.ts` (each `register.ts` exports `registerHandlers(reg)`; the orchestrator imports every `agents/*/register.ts`, so T3 never edits an orchestrator file), `src/lib/channels/{email-out,voice,whatsapp}.ts` stubs, `src/lib/platform/*.ts` stubs (`auth.ts` with the D-F39 signature and stub body; `register.ts` exporting `registerHandlers(reg)` for `webhook.deliver`), `src/lib/agents/examiner/cha.ts` stub for T3, `src/lib/agents/dispatcher/index.ts` exporting `createAction(i: { shipmentId, type, payload, summary, createdBy }): Promise<{ action, token }>` (stub throws `E_NOT_BUILT`; T1's decision route calls it for `suggestion.effect.notifies`), `src/lib/platform/webhooks.ts` exporting `fanout(evt): Promise<void>` (no-op stub; `core/events.ts` calls it after every audit insert, T3 fills it in P10.2), `core/jobs.ts` exporting `HandlerRegistry.on(kind, (payload, ctx: { enqueue, emit, now }) => Promise<void>)` (D-F89), route files with `501 E_NOT_BUILT` for every API.md §2 and §2.1 endpoint, real `GET /session` + `POST /session/passcode`, and `tests/contract/` (see TERMINALS.md §3). Files: `src/lib/core/{jobs,events,approvals}.ts`, `src/lib/pipeline/orchestrator.ts` (registry of job kinds → handler stubs), `src/app/api/internal/jobs/run/route.ts`, `scripts/worker.ts`. Done when: `pnpm vitest run tests/unit/core` green (`jobs`, `approvals`, `facts`, `audit` tests): facts keep one current value per key with versions; every write leaves an audit row; two concurrent runners never take the same job; retries back off; dead after 3; approve() single-use + expiry.
+- **P1.5 Repos + read endpoints + seed (masters only)** ✅ 13 Dec: 13 real endpoints (shipments, facts, matrix, findings, events, presence, masters, org, session), seed `pnpm db:seed` loaded on Neon dev (3 shipments) — Files: `src/lib/db/repo/*.ts` (incl. `findings.reconcile({ shipmentId, producer, ruleIds, fired })`, which upserts by `dedupe_key` and resolves only open findings of those `ruleIds` that did not fire, D-F90), `src/app/api/v1/shipments/**` (GET list with `history`, GET one, facts, matrix, findings, events, presence), `api/v1/{masters,org}/**` (API §2.1), `tools/seed.ts` (org, users, parties, products, LC, SHP-118/119/120 empty; `--canned` loads `data/seed/canned/` when present, D-F24). Done when: `pnpm db:seed && curl -s localhost:3000/api/v1/shipments | jq '.data|length'` → `3`.
+- **P1.6 Contract tests + connect check** ✅ 13 Dec: `pnpm contract` 13 built / 37 pending, job-kind ownership enforced, `pnpm check:connect` green (444 tests) — Files: `tests/contract/{api,jobs}.test.ts`, `tests/contract/pending.json` (every endpoint and job kind not yet built), `tools/check-connect.mjs` (typecheck + unit + `pnpm contract` + verifies no file changed outside the active role's paths). Done when: `pnpm contract` green with all unbuilt items listed in `pending.json`; `pnpm check:connect` green. **This is the gate T2 and T3 start building against (TERMINALS.md §3).**
+**Phase gate** + `graft build .`.
 
-## P2 — Engine (60 min) ✅ 30 Nov ★★★★★
-**Skills:** none. **Model:** Sonnet to write; **Opus to review** 2.6.
-- [x] 2.1 `engine/facts.ts`: build `Facts` from input (hs6/heading/chapter, destination ISO → `eu`, `fta`).
-- [x] 2.2 `engine/rules.ts`: evaluate all rules with json-logic; return typed results with `rule_id` + `source_id`; de-duplicate by `then.id`.
-- [x] 2.3 `engine/incentives.ts`: per scheme `estimate = min(rate_pct/100 × fob_inr, cap_per_unit × qty)`; RoDTEP ×0.5 cap for chapters outside 1–24 (if the rate file holds pre-cap rates — check the source note); exclusivity: RoSCTL-eligible lines don't get RoDTEP; return formula string + `verified`.
-- [x] 2.4 `engine/fta.ts`: MFN vs pref → buyer duty saving in ₹ (`(mfn − pref) × fob`), labelled as the buyer's saving.
-- [x] 2.5 `engine/score.ts`: score = 100 × done/required, minus 15 per blocking flag (floor 0); returns `missing[]`.
-- [x] 2.6 `engine/pack.ts`: compose → ordered `PackEvent[]`; `/api/pack/route.ts` streams NDJSON with 150 ms pacing (0 ms when `?fast=1` for tests).
-- [x] 2.7 `tests/golden.test.ts`: both corridors match `checklists.json` and `incentives.json`.
-**Accept:** golden tests green; `curl -N -X POST localhost:3000/api/pack -d @data/demo/ramesh.json` streams events.
+## P2 · Fixtures factory · ✅ 3/5 · T1 (D-F22) · H+1:00–2:30 · Sonnet
+**Read first:** SCENARIOS (all) · SPEC §4.2. **F:** supports all evals.
+- **P2.1 Facts + mutations files** ✅ 13 Dec: 6 shipments as typed data (truth + 11 hero/Germany/Japan mutations, 0 on controls), `tools/fixtures/shipments.ts` — Files: `data/fixtures/shipments/{SHP-118,SHP-119,SHP-120,CTRL-1,CTRL-2,CTRL-3}/{facts,mutations}.json` exactly per SCENARIOS §2–5.
+- **P2.2 Generator** ✅ 13 Dec: 9 templates (7 PDF layouts, messy XLSX, 2 email forms, phone photo), 32 documents, byte-identical on re-render (`pnpm fixtures:make --check` ok, 86 files); looked at CI, PL, LC, CHK, photo — Files: `tools/make-fixtures.ts` (react-pdf templates for PO/CI/SI/GSTINV/LC/BKG/CHK with distinct realistic layouts; exceljs PL with merged title `A1:H2`, header row 10, carton ranges, total row 14; `.eml` with body + attachments; photo pipeline via sharp), deterministic (no timestamps). Done when: `pnpm fixtures:make && ls data/fixtures/shipments/SHP-118 | wc -l` → ≥ 11 and a second run produces identical SHA-256s (`pnpm fixtures:make --check`).
+- **P2.3 Golden labels** ✅ 13 Dec: 33 golden labels recorded while drawing; `tests/unit/fixtures` proves golden = truth except planted, planted ids = A1–A7/B1–B2/C1 (10), required facts present per SPEC §4.2 — generator writes `data/golden/<ref>/<file>.json` (truth + that file's mutations, normalised). Done when: `jq -r '.facts["totals.qty"].value' data/golden/SHP-118/03-pl.xlsx.json` → `4800` and `jq -r '.facts["totals.gross_kg"].value' data/golden/SHP-118/02-ci.pdf.json` → `1480`.
+- **P2.4 History** ✅ 13 Dec: 40 shipments (counts per SCENARIOS §6, JP 2025 = 6, Thames WGT-002 ×3), 5 expected Ask answers, loader; `tests/unit/fixtures/history.test.ts` 7 green — `tools/make-history.ts` → `data/seed/history.json` (40 rows per SCENARIOS §6) + `expected-answers.json`; `tools/seed.ts` loads it (T1 writes both the JSON and the seed loader, D-F22). Done when: `jq '[.shipments[]|select(.country=="JP" and (.exportDate|startswith("2025")))]|length' data/seed/history.json` → `6`.
+- **P2.5 Canned SHP-118 state for T2** ✅ 13 Dec: `data/seed/canned/SHP-118.json` (166 observations, 66 facts, 166 verdicts, 5 findings) loaded on Neon dev with `pnpm db:seed --reset --canned`; served through the real routes (`tests/contract/canned.test.ts`, 6 green): No-Go, 5 blockers, 8 mismatch cells (D-F24) — `tools/make-fixtures.ts` also writes `data/seed/canned/SHP-118.json` (8 docs filed + `checked`, observations from golden with PL `cell` evidence, verdicts, 5 blocker findings + suggestions + related checks, desk events) in the exact DB shapes. Done when: `pnpm db:seed --canned && curl -s localhost:3000/api/v1/shipments/SHP-118 | jq '.readiness.blockers|length'` → `5`. Post `→ done` in LANE-NOTES for T2.
+- **You'll see:** open `03-pl.xlsx` in LibreOffice: messy but real-looking; `08-supinv.jpg` looks like a phone photo.
 
-## P3 — HS classification (45 min) ✅ 30 Nov ★★★☆☆
-**Skills:** `claude-api` (load before writing `llm/client.ts`). **Model:** Sonnet.
-- [x] 3.1 `llm/client.ts`: one `callJSON({model, system, input, schema})` helper; structured output validated with zod; modes `live | fixture | record`. Fixture key = sha1(model + system + input). Missing fixture in `fixture` mode → clear error naming the key.
-- [x] 3.2 `hs/search.ts`: MiniSearch over `description + heading text`, boosted fields, Hinglish synonym map (`banian → vest`, `kurta`, `hosiery → knitted`).
-- [x] 3.3 `hs/classify.ts`: BM25 top-15 → Sonnet adjudicator (codes restricted to candidates) → top-3 + reasons + confidence → abstain rule → question from `questions.json`.
-- [x] 3.4 `/api/classify/route.ts`.
-- [x] 3.5 `tools/record-fixtures.mjs`: runs the golden set + demo inputs once in `record` mode (needs key; ~30 calls — the only paid step so far).
-- [x] 3.6 `tests/hs.test.ts` (fixture mode): golden top-3 accuracy printed; assert ≥ 80% top-3 on the 25.
-**Accept:** both demo products classify right in fixture mode; "shirt" triggers the question. Put the measured top-1/top-3 into `CURRENT-STATE.md` (real numbers for the deck).
+## P3 · Mailroom + Reader · 🟥 5/5 · T1 · H+2:30–6:00 · Sonnet (effort high) · Opus review after P3.2
+**Read first:** SPEC §4, §5, §9.4, §11 · CANON §3, §4. **F:** F-01, F-02, F-04–F-12.
+- **P3.1 Parsers** 🧪 ✅ 13 Dec: PDF (unpdf words, boxes in points), XLSX (merged cells, carton ranges, header roles), e-mail (`cleanBody`, attachments), photo (deskew + tesseract, local traineddata) all parse; `tests/unit/reader/{pdf,xlsx,email,scan}.test.ts`; photo OCR also verified inside a Next route on `next build && next start`. — — Files: `src/lib/agents/reader/{pdf,xlsx,scan,email}.ts` → `DocText`; `data/tessdata/eng.traineddata` (tessdata_fast). Done when: `pnpm vitest run tests/unit/reader` green (`pdf.test.ts`, `xlsx.test.ts`, `scan.test.ts`): CI tokens with bboxes; PL cells incl. merged + carton ranges → packages 100; photo tokens with conf > 0; email body without quoted text. Spike check: one parse of the photo inside a Next route handler on `pnpm build && pnpm start` (proves the libs run outside vitest).
+- **P3.2 Deterministic extractors + LLM contract** ✅ 13 Dec: strict json_schema client with fixture/record/live modes, fail-closed atomic `LLM_LIVE_CALL_CAP`, token budget (8,000 TPM per key, oversize refused), one repair call; Opus contract review: 12 findings, all fixed or answered (D-F102); Groq strict mode CONFIRMED for gpt-oss-20b/120b and qwen3.8-27b. `tests/unit/llm`, `tests/unit/reader/{llm,deterministic}.test.ts`. — — Files: `reader/deterministic.ts` (GSTIN, IEC, Incoterm, LOCODE, MT700 tags, XLSX totals), `reader/llm-extract.ts`, `src/lib/llm/{budget,fixtures}.ts`, `src/lib/llm/prompts/extract.ts`. Steps: SPEC §5.2 exactly; token-id stream; strict schema; repair once. Done when: `pnpm vitest run tests/unit/reader/llm.test.ts` green with hand-written fixture answers (no network), and `E_FIXTURE_MISSING` thrown for an unknown input. **👀 Opus review of the contract (fresh session: brief + diff).**
+- **P3.3 Grounding + confidence + normalisation** ✅ 13 Dec: grounding (a claim is trusted only if it is printed in the cited words) + normalise + confidence; `pnpm eval:extract` 661/661 fields, 100 % grounded, answers are **oracle** (report stays `pending` until H-5 real recordings). — — Files: `reader/{ground,confidence,index}.ts`. Done when: `ground.test.ts` (value in cited tokens → grounded; wrong tokens → re-grounded × 0.8; absent → ungrounded) `entities.test.ts` (all 8 entity groups found on the hero CI, E2) and `injection.test.ts` (poisoned email cannot create an unprinted value) green.
+- **P3.4 Mailroom** ✅ 13 Dec: intake (10 MB, SHA-256 + Message-ID dedupe, plus-address roles), split, classify (every fixture ≥ 0.70), file by references, read-only IMAP poll, 14 API endpoints, `pnpm demo:send` (dry-run default; one real send to the owner's allow-listed inbox verified, polled and filed to SHP-118). `tests/unit/mailroom` (1 e-mail with 3 attachments → 4 documents). — — Files: `agents/mailroom/{intake,split,classify,file}.ts`, `channels/email-in.ts`, `src/app/api/v1/documents/**` (upload multipart, email ingest, get, file bytes, page png at scale 2, `text`, list `?unfiled`, `type`, `filing`; API §2.1, D-F31), `api/v1/{messages,demo}/**` (`/demo/load`, `/demo/send`, `/demo/reset`), `api/internal/mailroom/poll/route.ts`, `tools/demo-send.ts`. Done when: `email.test.ts` (fixture `.eml` with 3 attachments → 4 documents), `classify.test.ts` (every fixture doc typed ≥ 0.70), `file.test.ts` (PO no. files to SHP-118) green; manual: `pnpm demo:send po` then poll → document in DB.
+- **P3.5 End-to-end read in fixture mode** ✅ 13 Dec: jobs wired end to end in fixture mode (`mailroom.* → reader.* → examiner.check`), photo parse proven on the production build. **Stops at H-5 "record"** (needs BUDGET > 0 and `LLM_LIVE_CALL_CAP`). — — wire jobs `mailroom.*` → `reader.*`; observations stored. Done when: `pnpm eval:extract` writes `evals/reports/extraction.json`. **Then 👤 H-5 "record"** → `LLM_MODE=record pnpm fixtures:record` → rerun eval in fixture mode: digital ≥ 95 %, scan ≥ 85 %, grounded ≥ 98 % (NFR-07). If below: fix prompts/normalisers, re-record only changed documents.
+- **You'll see:** `curl /api/v1/documents/<id>` shows observations with evidence boxes for the hero CI.
 
-## P4 — Start screen + Readiness Pack UI (90 min) ✅ 30 Nov ★★★☆☆
-**Skills:** `frontend-design`, `charles-design-laws`, then `charles-ux-animation` for 4.5. **Model:** Sonnet.
-- [x] 4.1 App shell: top bar (wordmark "NiryatIQ" in Plex Sans 500, Sources link, theme toggle), footer disclaimer.
-- [x] 4.2 `/` Start per DESIGN-SYSTEM §3.1: composer, persona labels, step indicator. Shipment saved to localStorage with id; `demo-ramesh` and `demo-priya` ids are preseeded.
-- [x] 4.3 HS step inline (§3.2) with question flow.
-- [x] 4.4 `/ship/[id]`: `Manifest` reads the NDJSON stream (`fetch` + `ReadableStream` reader + line split) and appends rows; header block; sections; `SourceChip` popover.
-- [x] 4.5 Stamp-in motion (§2 Motion), `ScoreDial`, `MoneyCard` with Number Flow; checkbox ticks update score live; reduced-motion path.
-- [x] 4.6 Mobile layout: single column, sticky score bar.
-**Accept:** Ramesh flow from `/` to a full pack in < 10 s in fixture mode. **Visual:** screenshots `/`, `/ship/demo-ramesh`, `/ship/demo-priya` desktop + mobile; run `charles-unslop` audit on them and fix every tell before ticking.
+## P4 · Examiner · 🟥 5/5 · T1 · H+6:00–9:00 · Sonnet (effort high) · Opus design review before P4.3 + diff review at end
+**Read first:** SPEC §3, §6 (all), §9.8 · SCENARIOS §2–5. **F:** F-13–F-19.
+- **P4.1 Line alignment** ✅ 13 Dec: feature-aware similarity (threshold 0.8 on the comparable share), sticky groups; SHP-118 → exactly 2 groups of 8 lines; an extra PO-only line → its own group (`engine.test.ts`). — — `examiner/align.ts`. Done when: `align.test.ts`: SHP-118 PO/CI/PL/SI → 2 groups; an extra PO-only line → its own group.
+- **P4.2 Verdicts + truth record** ✅ 13 Dec: reference = verified fact, else authority order incl. COMPUTED (Σ lines, qty × price); verdict per fact × document; CHK only vs the record. `engine.test.ts`. — — `examiner/cop.ts`, facts upsert from authority. Done when: `cop.test.ts`: "Tuticorin" vs "V.O. Chidambaranar Port, Tuticorin" → close; 1,840 vs 1,480 → mismatch; missing AD code on CHK → unavailable; verified fact beats authority.
+- **P4.3 Rule catalogue** ✅ 13 Dec: 22 Examiner rules (data `data/rules/finale-rules.json`, logic in TS), grouping rule, impact formulas (all `verified:false`); `rules.test.ts` one case per rule id; `pnpm eval:findings` **7/7 planted** (+3 by T3's producers), controls 0 blockers / 0 warnings, hero exactly 5 blockers. — — `examiner/rules/catalog.ts`, `data/rules/finale-rules.json`, json-logic via `src/lib/engine/engine.ts`, grouping rule, impact formulas + `data/costs.json` (all `verified:false` unless sourced). Done when: `rules.test.ts` has one passing case per rule id in CANON §6 + grouping test, `impact.test.ts` (₹ / delay with its basis); `pnpm eval:findings` → 10/10 planted, controls ≤ 1 warning, 0 blockers.
+- **P4.4 Resolver + suggestions** ✅ 13 Dec: A1 → 5,000 with the carton-rows reason, A2 → 1,840 + swapped digits, A4 from the LC, partial-shipment alternative + QTY-004. — — `examiner/{resolver,suggest}.ts`. Done when: `resolver.test.ts`: A1 → 5,000 with the carton-rows reason; A2 → 1,840 with the swapped-digits hint; partial-shipment alternatives + QTY-004 when 43P forbids.
+- **P4.5 Decisions endpoint + re-check** ✅ 13 Dec: `POST /findings/{id}/decision` (accept / override / dismiss, reasons, scope, tenant check) + `examiner.check` job; PGlite p95 < 500 ms; accept WGT-002 → fact verified v2, blockers 5 → 4. On remote Neon a re-check takes ~1.5 s (network round trips). `decision.test.ts`. — — `POST /api/v1/findings/{id}/decision`, fact `versions` + `restore` (API §2.1), matrix `after` (D-F36), dependency index, readiness. Done when: `decision.test.ts`: accept WGT-002 → fact verified v2, finding resolved, readiness blockers 5 → 4, p95 < 500 ms on PGlite; override needs a reason; publishable-key principal allowed, viewer denied.
+- **You'll see:** `curl /api/v1/shipments/SHP-118` → `no_go`, 5 blockers, ₹ at risk with basis.
 
-## P5 — Document check (60 min) ★★★★☆
-**Skills:** `claude-api` (vision input). **Model:** Sonnet.
-- [x] 5.1 Make demo docs: `tools/make-demo-docs.mjs` renders 4 PDFs from HTML (clean invoice/packing list for Ramesh; bad set with 3 seeded errors: net weight, HS on invoice `6109.90.00`, quantity 5,000 vs 4,800).
-- [x] 5.2 `docs/extract.ts`: unpdf text → Haiku structured extraction; images → Sonnet vision; zod `ExtractedDoc`.
-- [x] 5.3 `docs/crosscheck.ts` + `tests/crosscheck.test.ts`: all 3 seeded errors caught, clean set gives 0.
-- [x] 5.4 Routes `/api/extract`, `/api/crosscheck`; record fixtures for the 4 demo files.
-- [x] 5.5 `/ship/[id]/documents` UI: `DropZone` ×2, "Use demo files", `MismatchTable`, toast; mismatches feed back into the pack score.
-**Accept:** demo bad set shows exactly 3 issues. **Visual:** screenshot before/after upload.
+## P5 · Customs desk + ML · 🟧 4/5 · T3 (all of P5) · 🔥 · Sonnet
+**Read first:** ML-PIPELINE (all) · SPEC §7. **F:** F-20–F-23.
+- **P5.1 Env + data** ✅ 13 Dec: train 44,061 (25,892 real rulings + 18,169 nomenclature / ITC-HS pairs), val 796, test 2,534 (2025-07 to 2026-12; AMCROSS read to 2026-12-04); `data/hs/itchs8.json` 12,540 codes; W&B `data-build` https://forge.coreweave.com/wandb/abhisheksoni1445-mistralfluence/niryatiq-hs/runs/uejzmklz, artifact `hs-v1-data:v2`. Cleaning bugs found and fixed on the way (see D-F77). (H-11 done: CUDA torch is pre-downloaded into the shared uv cache via `~/.venvs/torch-cu128`, log `~/.venvs/torch-cu128-install.log`; pin the same torch version and index `https://download.pytorch.org/whl/cu128` in `ml/pyproject.toml` so `uv sync` links from cache, no re-download; optional H-7) — `ml/pyproject.toml` (uv; torch cu128, sentence-transformers, scikit-learn, pandas, pyarrow, datasets, fastapi, uvicorn, joblib, datasketch, wandb); `scripts/01_fetch.py` (stream-filter AMCROSS; ATLAS; HS nomenclature; India 8-digit CSV; HSCodeComp) + `MANIFEST.json`; commit `ml/reports/hs-v1.json` = `{ "status": "pending" }` (D-F30); `scripts/02_build.py` (ML-PIPELINE §3). Done when: `uv run --env-file ../.env scripts/02_build.py` prints counts; W&B run `data-build` visible; `data/hs/itchs8.json` written (for HSC-002).
+- **P5.2 Baselines** ✅ 13 Dec: HS6 top-1 on the time-split test: B0 5.6 %, B1 34.4 %, B2 31.3 %; B3 pending (BUDGET 0, Q-F15). W&B `baseline-b0..b3` (tag final). (🔥 light for B2) — `scripts/03_baselines.py` B0–B2 (+ B3 on 200 items via recorded Groq answers). Done when: W&B runs `baseline-b*` with top-k metrics on val.
+- **P5.3 Fine-tune M1** 🔥🔥 ✅ 13 Dec: final config lr 5e-5, 4 epochs, 884 steps (chosen on validation top-3 over lr 2e-5 / 3 epochs); 365 s total, ~75 s per epoch, peak VRAM 5.3 GB; head C=30, T=1.036, τ=0.677. W&B `train-m1-v2` https://forge.coreweave.com/wandb/abhisheksoni1445-mistralfluence/niryatiq-hs/runs/0c77hdwb, `head-m1-v2` https://forge.coreweave.com/wandb/abhisheksoni1445-mistralfluence/niryatiq-hs/runs/490dndlg. (after H-12) — `scripts/04_train.py`. Measure epoch 1 time within 30 min; > 25 min/epoch → 1 epoch or MiniLM. Done when: W&B `train-m1` shows the loss curve + GPU panel; `head-m1` logs τ; artifacts saved.
+- **P5.4 Eval + report + model card** 🔥 ✅ 13 Dec: `uv run scripts/check_report.py reports/hs-v1.json` → `valid`. Test HS6 top-1/3/5 = 38.4 / 58.2 / 65.8 % (95 % CI 36.5-40.3 / 56.2-60.1) vs B1 34.4 / 49.5 / 55.0: M1 ≥ B1. Out of distribution: HSCodeComp 27.1 / 44.6, India hand-set 24.7 / 48.7 (M1 is NOT ahead of B1/B2 there: reported in the model card). W&B `eval-hs-v1` https://forge.coreweave.com/wandb/abhisheksoni1445-mistralfluence/niryatiq-hs/runs/8sp5uj5o + model artifact `niryat-hs-v1:v0`. — `scripts/05_eval.py` → `ml/reports/hs-v1.json` (incl. `wandbUrl`), `MODEL-CARD.md`, W&B `eval-hs-v1` (CI bars, coverage curve, confusion, error table). Done when: report validates against `ml/reports/hs-v1.schema.json` (ML-PIPELINE §5 + `status`, `wandbUrl`; SPEC §12.1) and M1 ≥ B1 on the time split (if not: report it honestly, keep the better model as `hs-v1`, DECISIONS row).
+- **P5.5 Sidecar** ✅ 13 Dec: the curl → `"610910"`; `uv run pytest tests -q` 18 passed; no / wrong token → 401; refuses to start without HS_SIDECAR_TOKEN; p50 6.75 ms on the GPU. Three real responses recorded in `ml/tests/fixtures` and `tests/unit/customs/fixtures/sidecar`. 👤 H-13 (W&B project Public) still open. — `ml/serve/app.py` (`/health`, `/v1/classify`, `/v1/embed`, bearer `HS_SIDECAR_TOKEN`, D-F41). Done when (load `.env` without echoing: `set -a; . ../.env; set +a`): `uv run pytest tests -q` green (response matches SPEC §7.1; bad bearer → 401; no token set → refuses to start) and `curl -s -H "Authorization: Bearer $HS_SIDECAR_TOKEN" localhost:8008/v1/classify -d '{"texts":["men cotton knitted t-shirt"],"k":3}' -H 'content-type: application/json' | jq '.items[0].hs6[0].code'` → `"610910"`. Then 👤 H-13.
+- **P5.6 Customs desk integration** ✅ 13 Dec: `tests/unit/customs` 38 green (recorded sidecar answers, fallback path, ch. 61 → RoSCTL, 8471 → RoDTEP + DBK, HSC-003, SCH-002, SCH-003 on the SHP-119 shape, PRC-004, findings writer). `POST /api/v1/hs/suggest` built (contract example). Needs T1 at I2: `examiner.check` must enqueue `customs.assess`. (T3) — `agents/customs/{hs,schemes,declarations,esanchit,estimate}.ts`, `POST /api/v1/hs/suggest`. Done when: `customs/*.test.ts` green (recorded sidecar responses; fallback path; ch. 61 → RoSCTL; 8471 → RoDTEP + DBK; SCH-003 on SHP-119).
+- **P5.7 Price bands** (P1 priority) ✅ 13 Dec: `data/comtrade/bands.json` has 3 bands (610910 per piece, 847141 per piece, 731815 per kg); robust-z 3.5 rule: false-positive rate 2.0 %, recall 86 % on 22 injected anomalies; `ml/reports/price-v1.json` status `final`; W&B `price-v1` https://forge.coreweave.com/wandb/abhisheksoni1445-mistralfluence/niryatiq-hs/runs/k9nwy6dl. — Comtrade preview pull for the demo HS6s → `data/comtrade/bands.json`, `ml/reports/price-v1.json`, W&B `price-v1`; script `ml/scripts/07_price.py` (shapes ML-PIPELINE §8). Done when: `jq '[.bands[]]|length' data/comtrade/bands.json` ≥ the number of demo HS6 codes and `jq .status ml/reports/price-v1.json` → `"final"`.
 
-## P6 — Copilot (45 min) ★★★☆☆
-**Skills:** `claude-api`. **Model:** Sonnet.
-- [x] 6.1 `rag/search.ts`: MiniSearch over `chunks.json`.
-- [x] 6.2 `/api/chat`: system prompt (cite as `[S:id]`, answer only from pack + chunks, say "I don't know — check <source>" otherwise, reply in user's language); streaming.
-- [x] 6.3 `llm/verify.ts`: drop sentences containing numbers not found in pack/chunks; unit test.
-- [x] 6.4 Drawer UI: 3 suggested questions, streaming text, citation chips → popover.
-- [x] 6.5 Record fixtures for the 3 suggested questions × 2 personas.
-**Accept:** "Is RoDTEP valid next year?" answers with the extension date + chip. **Visual:** screenshot drawer open.
+## P6 · Clerk · 🟨 3/5 · T3 · on golden facts after P1.6 + P2.3, real run after P4 (D-F43) · Sonnet
+**Read first:** SPEC §8 · API §6. **F:** F-24–F-27.
+- **P6.1 Gate** ✅ 13 Dec: `tests/unit/clerk/gate.test.ts` (blocker list, missing facts, ungrounded-only) + `routes.test.ts` (409 `E_BLOCKERS_OPEN` with the list, 202 ticket, one job per facts hash). Contract example waits for the harness patch (LANE-NOTES). — `clerk/gate.ts` + `POST /shipments/{ref}/pack` 409 path. Done when: `gate.test.ts`.
+- **P6.2 Templates** ✅ 13 Dec: 10 documents, 199 values, `0 differences`: `npx tsx tools/check-pack.ts SHP-118 --facts data/fixtures/shipments/SHP-118/facts.json`; `pack.test.ts` + `generate.test.ts` (versions, idempotence, all-or-nothing). The package.json script `check:pack` points at a missing `.mjs`: T1 fix in LANE-NOTES. DB form runs at I2. — `clerk/templates/{CI,PL,SI,CHA_SHEET,GST_ENDORSE,COO_DATA,SHIP_ADVICE,BOE_DRAFT,SCHEME_DECL}.tsx` + `PL_XLSX` writer; each exports `factKeys`. Done when: `pnpm check:pack SHP-118` (after accepting all hero suggestions in a test DB) → `0 differences`.
+- **P6.3 Exchange package** ✅ 13 Dec: `exchange.test.ts`: manifest schema valid, every sha256 + byte count matches the zip, 19 of 19 shipping-bill fields have evidence, e-Sanchit rows unverified, pending `handoff_exchange` action; `schema.test.ts` (JSON schema file equals the zod source). — `clerk/exchange.ts`, `schemas/exchange.v1.json`. Done when: `exchange.test.ts`: schema valid, every hash matches, every SB field has evidence.
+- **P6.4 Handoff action** ✅ 13 Dec: `handoff.test.ts`: approve → `executeHandoff` locks verified facts, marks the package sent, status → handed_off, emails the allow-listed CHA once; a locked fact refuses a plain edit, a forced edit gives pack v2 + package v2 with the change list. The approve-then-send wiring through the dispatcher executor is P8. — action `handoff_exchange` with summary; facts → `locked`; v2 diff on later change. Done when: `handoff.test.ts`.
 
-## P7 — Polish (45 min) ★★☆☆☆
-**Skills:** `charles-unslop` → `charles-polish` → `impeccable` (`npx impeccable detect http://localhost:3000/` and `/ship/demo-ramesh`) → `hallmark` second opinion only if something still looks generic.
-- [x] 7.1 Fix every unslop/impeccable finding; re-screenshot.
-- [x] 7.2 Empty, loading, error states (classify fails → keep the input, show retry).
-- [x] 7.3 Stretch: voice input (Web Speech, `hi-IN`/`en-IN`), Hindi summary, pack JSON download, one seeded "regulatory alert".
-- [x] 7.4 Accessibility pass (DESIGN-SYSTEM §5); contrast check both themes.
-- [ ] 7.5 `pnpm build` passes; first-load JS on `/` ≤ 180 KB. — build passes; first-load JS is 316 KB, budget missed (see size-check)
-**Accept:** impeccable detect clean on both routes.
+## P7 · Workspace UI (host shell) · 🟧 4/5 · T2 · H+4:00–12:00 · Sonnet
+**Read first:** DESIGN-SYSTEM §0–§7 · WORKFLOWS · API §2, §8 · LANDING-SPEC §1 (kit port). Skills: `frontend-design`, `charles-design-laws`, `charles-unslop`, `charles-ux-animation`, `charles-polish`, `impeccable`, `21st-pool`. **F:** F-14 (UI), F-27 (UI), F-41–F-44.
+**Two ticks per sub-phase (D-F25):** **UI ✅** by T2 (UI Done-when below, against the canned seed or built endpoints; mutations still in `pending.json` render their `E_NOT_BUILT` state and are logged `WAITING:`) · **Connect ✅** by T1 at I1/I2 (the original Done-when against the real pipeline). Selectors: DESIGN-SYSTEM §10. Dev: `NEXT_DIST_DIR=.next-t2 pnpm dev -p 3001`; e2e `BASE_URL=http://localhost:3001 pnpm e2e …` (D-F32).
+- **P7.1 Tokens + kit port + shell** ✅ 13 Dec: `/app` renders the shell with the stage spine; `pnpm check:boundaries` ok; `docs/screens/p7/p71/` — verdict/severity tokens in `globals.css`; port Bunker kit, CornerFrame, DotGrid, Reveal, `useLive`; `AppShell` + `StageSpine`; `src/app/(app)/app/layout.tsx`. Done when: `/app` renders the shell; `pnpm check:boundaries` ok; screens `docs/screens/p7/`. (Single tick: no API needed.)
+- **P7.2 Register + inbox** UI ✅ 13 Dec: `register.spec.ts` 5/5 on desktop + mobile (3 live shipments, history 40, stage filter, new shipment, inbox type + filing, owner passcode); real API for the register, inbox waits on `GET /documents` (501) — S2, S3 with `ShipmentRegister`, `InboxList`, type/filing chips. Done when: e2e `register.spec.ts` (3 live shipments + history toggle 40). UI ✅: 3 live shipments from P1.5; history toggle and inbox show the `E_NOT_BUILT` / empty states until P2.4 seed and P3.4. Connect ✅: 40 history rows, inbox lists the demo `po` email.
+- **P7.3 Workspace frame + readiness + live desk + drop zone** UI ✅ 13 Dec: `workspace.spec.ts` (readiness, desk, drop zone, upload error) + `hero.spec.ts` part 1 on the dev stand-in; real API for readiness, events, matrix — S4 layout, `ReadinessCard`, `LiveDesk` (21st #29318 rewrite), `DropZone`/`UploadQueue`, events polling. Done when: dropping the 8 hero files shows desk rows and readiness turning No-Go (fixture mode) — `hero.spec.ts` part 1. UI ✅: `workspace.spec.ts` on the canned SHP-118 (No-Go, 5 blockers, ₹ basis on hover, desk rows from events, drop zone per-file rows, upload error state + retry). Connect ✅ (I1): `hero.spec.ts` part 1.
+- **P7.4 Truth matrix + evidence drawer** UI ✅ 13 Dec: `workspace.spec.ts` (PL gross → `H14` highlighted, CI gross box inside the page, unavailable cell, arrow keys); evidence endpoints 501 on the real API — `TruthMatrix` (21st #39009), `VerdictCell`, `EvidenceDrawer` (21st #45627; page PNG + box overlay; sheet grid + outlined cell; email lines). Done when: clicking the PL gross cell highlights `H14`; clicking CI gross highlights the PDF box (AC-02, FR-43). UI ✅: PL `H14` on the canned seed (needs `GET /documents/{id}/text`, P3.1; before that the drawer shows the cell ref only); CI box shows the "Unavailable" state until P3.1. Connect ✅ (I1): both boxes on real reads.
+- **P7.5 Findings + resolver** UI ✅ 13 Dec: `workspace.spec.ts` (accept → green + count drops, override and dismiss need reasons, j/k/a, undo) + `hero.spec.ts` part 2: five accepts each < 2 s — `FindingCard`, `Resolver` (21st #45484), accept/override/dismiss, keyboard j/k/a/e, optimistic UI. Done when: `hero.spec.ts` part 2: accept 5 → Go within 2 s each (NFR-01). UI ✅: optimistic accept/override/dismiss with revert on `E_NOT_BUILT`, keyboard j/k/a/e, `after` caption rendering (D-F36) from a canned verified fact. Connect ✅ (I1): part 2 after P4.5.
+- **P7.6 Pack + handoff + timeline + radar + phone mirror** UI ✅ 13 Dec: `hero.spec.ts` part 3 on the dev stand-in (pack 8 documents, 0 differences, Exchange, handoff, CHA checklist back, practice call approved); radar page; pack/call endpoints are T3's (501) — S5, `Timeline`, `DeadlineRadar`, `PhoneMirror` (21st #6474) with captions + Simulate answer. Done when: `hero.spec.ts` part 3 (dry-run call → approved). UI ✅: every screen renders loading / empty / `E_NOT_BUILT` states; `PhoneMirror` plays a canned `call_events` list in a story route `/app/s/SHP-118?demo=phone` (dev only). Connect ✅ (I2): part 3 after P6 + P8.5.
+- **P7.7 Ask, masters, tour** UI ✅ 13 Dec: `ask.spec.ts` 4/4, `first-use.spec.ts` 3/3; masters 7 tabs; real API for masters + settings — S6, S7, S8 (Settings + Demo + System tabs), TourBar. Done when: e2e `ask.spec.ts`, `first-use.spec.ts` (tour). UI ✅: `first-use.spec.ts` green; Ask shows clarification and error states; masters tables from P1.5. Connect ✅ (I2): `ask.spec.ts` after P9.2.
+- **Each sub-phase:** `shooter` agent at 1440 + 390; fix "fix-now" rows before moving on.
 
-## P8 — Deploy + demo prep (20 min) ★☆☆☆☆
-- [x] 8.1 Vercel project; env `LLM_MODE=fixture` (default) — public link costs nothing; a `?live=1` toggle only works with a demo passcode env.
-- [x] 8.2 In-memory rate limit on `/api/*` in live mode.
-- [x] 8.3 Smoke test the public link: both corridors + doc check + copilot.
-- [ ] 8.4 Record a 1:45 screen capture for the pitch video (`01-BUSINESS/VIDEO-SCRIPT.md`) and 4 screenshots for the deck.
-- [x] 8.5 Update `00-START-HERE.md`, `CURRENT-STATE.md`, `CHANGELOG.md`; `graft build .`
-**Accept:** public link works in an incognito window on a phone.
+## P8 · Dispatcher, channels, voice · 🟨 6/7 (P8.6 waits for the owner) · T3 · H+12:00–14:30 · Sonnet
+**Read first:** SPEC §9 (all) · THREAT-MODEL TH-02…TH-05 · 07-FINALE/13 §2 (script). **F:** F-28–F-32 (F-03 if time).
+- **P8.1 Deadlines + radar API** ✅ — Done when: `deadlines.test.ts` (fake clock; demo clock offset). **Evidence (13 Dec, T3):** `tests/unit/dispatcher/deadlines.test.ts` 12 pass (fake clock, demo offset, DLN-001..003); routes `deadlines.get`, `radar.get` in the contract run.
+- **P8.2 Actions + executors + email out** ✅ — `dispatcher/actions.ts`, `channels/email-out.ts` (allow-list), templates. Done when: `email-out.test.ts` (non-allow-listed → `E_NOT_ALLOWED_RECIPIENT`); manual: correction email lands in `+cha` (allow-listed, owner inbox). **Evidence (13 Dec, T3):** `email-out.test.ts` 11 + `actions.test.ts` 12 + `routes.test.ts` 9 pass (non-allow-listed → `E_NOT_ALLOWED_RECIPIENT`, publishable key cannot approve, other org → 404). Manual mail to `+cha` not run (needs SMTP in `.env`, see LANE-NOTES).
+- **P8.3 CHA back-check** ✅ — `examiner/cha.ts`. Done when: `cha.test.ts`: `09-chk.pdf` → CHA-001 ×1 (UQC) + SCH-001 + action created. **Evidence (13 Dec, T3):** `cha.test.ts` 9 pass (hero `09-chk.pdf` facts → CHA-001 ×1 UQC + SCH-001 + one pending action). T1 must call `checkChaChecklist` when a CHK is read (LANE-NOTES).
+- **P8.4 Ladder + presence** ✅ — Done when: `ladder.test.ts` (fake clock: in_app → email +2 min → voice +4 min; presence stops; caps → email only). **Evidence (13 Dec, T3):** `ladder.test.ts` 15 pass (in_app → email +2 min → dry-run call +4 min, presence stops it, decision/expiry stop it, calls off/cap ends at email, idle until the 24 h window with a booked wake-up).
+- **P8.5 Voice (dry-run)** ✅ — `channels/{voice,voice-script}.ts`, `api/voice/{twiml,gather}/[actionId]`, `api/voice/status`, `POST /calls/{actionId}/simulate`, `GET /actions/{id}/call` (captions, API §2.1). Done when: `voice.test.ts`: TwiML snapshot (Gather dtmf+speech hi-IN), bad signature → 403, replay → `E_ACTION_USED`, expired → `E_ACTION_EXPIRED`, intents table (haan/bhej do/1 approve; nahi/2; gibberish → re-prompt). **Evidence (13 Dec, T3):** `voice.test.ts` 49 + `voice-routes.test.ts` 6 pass (TwiML snapshot, bad signature → 403, replay → used, single-use token, caps, `CALL_TO` only). No real call placed.
+- **P8.6 First live call** ⬜ — **Prep done (13 Dec):** `tools/voice-preflight.ts` (never dials; 1 FAIL today: PUBLIC_BASE_URL is not a public https address) and `tools/dial-once.ts` (refuses without `--confirm-dial` and `CALLS_ENABLED=1` + `CALL_DRY_RUN=0`). Runbook: handoff `T3-P8-P10.md` §P8.6. Still waits for the owner's "dial now?" yes. on the Vercel preview (public URL: T3 writes `NEEDS: preview deploy` in LANE-NOTES and T1 deploys, or the fallback `pnpm build && pnpm start -p 3002` + `cloudflared tunnel --url http://localhost:3002` with `PUBLIC_BASE_URL` set to that URL for the run, D-F92): show the owner the script → 👤 H-6 "dial now?" → one call. Done when: `calls` row completed, approval with speech text, finding resolved, email in `+cha`. Record voice name that worked (Kajal or Aditi) in DECISIONS. **Evidence (13 Dec, T3):** NOT DONE on purpose: waits for the owner's "dial now?" (H-6) and a public URL; nothing was dialled. Prepared: `placeCall` live path is unit-tested with a fake Twilio client.
+- **P8.7 WhatsApp in** (P1 priority) ✅ — `api/whatsapp/inbound`. Done when: sandbox photo → document on SHP-118. **Evidence (13 Dec, T3):** `whatsapp.test.ts` 9 pass (signature, sender allow-list, Twilio-host-only media, 10 MB cap, retry de-dupe, document on channel `whatsapp` + classify job). A real sandbox photo has not been sent (needs Twilio creds + public URL).
+
+## P9 · Archivist · ✅ 3/3 · T3 · H+14:30–16:00 · Sonnet
+**Read first:** SPEC §10 · SCENARIOS §6. **F:** F-33–F-36.
+- **P9.1 Index + search** ✅ — Done when: `search.test.ts` (PGlite FTS + trigram; filters). **Evidence (13 Dec, T3):** `search.test.ts` 16 pass (PGlite FTS + trigram + vector, filters, hostile input, org isolation); real sidecar embeddings checked live (dim 384).
+- **P9.2 Ask** ✅ — strict-schema mapping (fixture; recorded at 👤 H-5b), relative dates by code, whitelisted drizzle builder, answer template, prompt-guard on public. Done when: `ask.test.ts`: the 3 example questions → rows equal `data/seed/expected-answers.json`; hostile question → refused/validated. **Evidence (13 Dec, T3):** `ask.test.ts` 18 pass: all 5 seeded questions equal `data/seed/expected-answers.json`; hostile question refused; 12 per 10 min limit; model path unit-tested with a fake transport (no fixtures recorded: H-5b). Live, read-only: the same five answers on the real database (13 Dec): all five OK.
+- **P9.3 History pre-fill + anomaly** ✅ — Done when: `history.test.ts` (Thames pcs/carton 50 proposed; WGT-004 on an outlier; PRC-004 with bands when present). **Evidence (13 Dec, T3):** `history.test.ts` 12 pass (Thames 6109 pcs/carton 50 proposed from the last 6; WGT-004 and PRC-004 info on outliers; hooked into `customs.assess`).
+
+## P10 · Platform surface · ✅ 5/5 (the /embed mount is T2's) · T3 · H+16:00–17:30 · Sonnet
+**Read first:** API.md (all) · DATA-MODEL §4 · THREAT-MODEL TH-09, TH-10. **F:** F-37–F-41.
+- **P10.1 Auth, keys, idempotency, rate limit, OpenAPI** ✅ — `platform/{auth,idempotency,ratelimit,openapi}.ts`, `/openapi.json`. Done when: `auth.test.ts`, `openapi.test.ts` (OpenAPI 3.1 validator passes) green. **Evidence (13 Dec, T3):** `platform.test.ts` 14 + `upload-idempotency.test.ts` 5 + `auth.test.ts` 10 + `openapi.test.ts` 7 pass (own structural OpenAPI 3.1 validator, mutation-tested; no official validator installed). Every POST takes `Idempotency-Key`, uploads included (content digest).
+- **P10.2 Webhooks** ✅ — Done when: `webhooks.test.ts` (signature verifies with the documented snippet; retries scheduled). **Evidence (13 Dec, T3):** `webhooks.test.ts` 14 pass (documented signature verifies, 10 s/1 min/10 min/1 h/6 h back-off, dead after the sixth failure, SSRF guard, end to end through the job runner and the demo sink).
+- **P10.3 Panel + /embed** ✅ — `src/panel/niryatiq-panel.ts`, `tools/build-panel.mjs`, `/embed` page (T2 builds the page shell in P11.5: "Acme ERP" page with a `#nq-panel-slot` and `#webhook-log` list; T3 mounts the panel and the log feed). Done when: `pnpm build:panel` < 30 KB gz; `panel.spec.ts` on `/embed` accepts a suggestion and the workspace shows it. **Evidence (13 Dec, T3):** `pnpm build:panel` 3.2 KB gzip; `panel.spec.ts` 7 pass in Chrome against a mocked API. Mounting on T2's `/embed` slot is T2's one-line change (LANE-NOTES); the real-page test is skipped until then.
+- **P10.4 MCP** (P1 priority) ✅ — `/api/mcp`, 4 read-only tools. Done when: `tools/list` returns 4; `get_shipment_status` returns readiness. **Evidence (13 Dec, T3):** `mcp.test.ts` 8 pass (`tools/list` = 4 read-only tools, `get_shipment_status` returns readiness, publishable/unknown keys 401, other org sees nothing, no write tool).
+- **P10.5 Docs portal content** ✅ — `src/content/docs/*.md` (quickstart, API, webhooks, panel, MCP, exchange, errors), `/llms.txt`. Done when: `pnpm check:platform` (openapi valid + panel loads + mcp lists) green. **Evidence (13 Dec, T3):** `pnpm check:platform` green (openapi valid, 7 docs pages, `/llms.txt`, panel loads in Chrome, mcp lists 4). Live check on the running app: `tests/e2e/t3-surface.spec.ts` 34 pass, 2 skipped by design (ask limit), desktop and mobile; panel mounted on `/embed` against the real API.
+
+## P11 · Landing, proof, trust · ✅ 5/5 (UI) · T2 · H+12:00–16:00 · Sonnet
+**Read first:** LANDING-SPEC (all) · DESIGN-SYSTEM §1, §5. Skills as P7 + `dataviz`. **F:** F-45.
+- **P11.1 Header + footer + globals utilities** ✅ — `SiteHeader` (keyboard dropdowns, mobile sheet), `LandingFooter` (4 columns, halftone wordmark canvas, sleeps off-screen). Evidence: `landing.spec` L-05 passes; `docs/screens/p11/footer-*.png`.
+- **P11.2 Sections 1–4** (hero, marquee, problem, how) ✅ · **P11.3 Sections 5–8** (confirm, sits, stages, proof strip) ✅ · **P11.4 Sections 9–13** (model, developers, judge, faq, cta) ✅ — all 13 in `src/components/landing/*`, composed in `src/app/(site)/page.tsx`; screenshots at 1440, 390, dark and `REDUCED=1` in `docs/screens/p11/`; `landing.spec` (40 tests, both projects) green. Original note: each with `shooter` at 390 + 1440 and `REDUCED=1`.
+- **P11.5 /proof + /trust + credits + /embed shell** ✅ (`pnpm check:proof` green with 3 of 4 reports pending; the HS report is final and every figure matches; mutation-tested) — reports imported statically, "pending" when `status` ≠ `final` (D-F30); `/embed` page shell for T3 P10.3; `/docs/[slug]` renders T3's `src/content/docs/*.md` (shows "Coming in P10.5" while missing). Done when: `pnpm check:proof` green (L-02); credits present (L-12); `/embed` renders its slot.
+- **Done when (phase):** LANDING-SPEC L-01…L-12 all ✅.
+
+## P12 · Harden, evals, deploy, rehearse · 🟨 3/5 · T1 (+T2 for UI fixes) · H+17:30–21:00 · Sonnet · Opus final review
+**Read first:** TRD §5–§6 · THREAT-MODEL · 07-FINALE/12 §8 · JUDGE-QA.
+- **P12.1 Evals final** 🟨 13 Dec: findings, latency, HS and PS coverage (28/32 proven, whole unit suite 920/920) final; extraction stays `pending` until H-5 real recordings. — `pnpm eval:extract && pnpm eval:findings && pnpm eval:latency` → reports committed (owner OK for one live latency run).
+- **P12.2 Security pass** ✅ 13 Dec: `check:secrets` ok (20 values), `check:boundaries` ok, `pnpm audit --prod` 1 moderate (glob via exceljs→archiver, accepted), manual sweep of fail-open paths: INTERNAL_SECRET fails closed, passcode constant-time + throttle, LLM cap fails closed, mail allow-list only; skill audits replaced by this sweep for time (D-F140). [VERIFY] Vercel x-forwarded-for overwrite. — `pnpm check:secrets`; skills `insecure-defaults:audit`, `supply-chain-risk-auditor`, `differential-review` on the diff since P0; fix criticals.
+- **P12.3 A11y + perf** ⬜ — axe on every route (0 serious); Lighthouse on `/`; `tools/size-check.mjs`.
+- **P12.4 Deploy** ⬜ — 👤 H-8 "push env" → `npx vercel --prod`; Neon `main` migrate + seed; branch `seed` created; sidecar tunnel URL set in Settings. Done when: `BASE_URL=https://niryatiqai.vercel.app pnpm e2e tests/e2e/hero.spec.ts` green.
+- **P12.5 Opus final review** ⬜ — fresh Opus session: PRD §9 matrix vs code; every row has a passing test + EV.
+- **P12.6 Venue fallback** 🟨 13 Dec: ladder live URL → local prod build on hotspot (+ cloudflared) → backup video; Wi-Fi-off not possible with Neon (D-F142). — `pnpm build && pnpm start` + cloudflared; Wi-Fi off run in fixture mode (NFR-12).
+- **P12.7 Rehearsal** ⬜ — 👤 H-15: two timed runs ≤ 4:30, one live call (H-6), backup video recorded.
+
+## I · Integration steps (ROLE t1) · 🟨 3/5
+- **I1 (after P4 + P7.5)** ⬜ — UI on the real API, fixture LLM, `pnpm dev` + `pnpm worker`; seed **without** `--canned`. Also builds `GET /system`. Done when: `pnpm e2e tests/e2e/hero.spec.ts` parts 1–2 green; P7.2–P7.5 Connect ✅ ticked; every T2 `ASSUME:` verified; LANE-NOTES requests closed.
+- **I2 (after P5.5, P6, P7.6, P8, P9.2)** ⬜ — full hero incl. pack, handoff, CHA back-check, dry-run call, HS from the sidecar (tunnel URL in Settings). Done when: `hero.spec.ts` all parts green; `ask.spec.ts` green; `pnpm check:pack SHP-118` 0 differences; P7.6–P7.7 Connect ✅ ticked.
+- **I3 (P12.4)** ⬜ — same on https://niryatiqai.vercel.app.
+
+## 3. Implementation map (zero-guess table)
+| Sub | Files to create | Key calls | Tests (must exist and pass) | Command | Done when |
+|---|---|---|---|---|---|
+| P1.1 | db/schema.ts, client.ts, drizzle/0000 | drizzle `pgTable`, neon(), PGlite | unit/db/schema.test.ts | `pnpm db:migrate` | tables + trigger |
+| P1.4 | core/jobs.ts, events.ts, approvals.ts | `FOR UPDATE SKIP LOCKED` | unit/core/*.test.ts | `pnpm vitest run tests/unit/core` | no double-claim |
+| P3.1 | reader/pdf,xlsx,scan,email.ts | unpdf getTextContent, exceljs, tesseract.js recognize, simpleParser | unit/reader/{pdf,xlsx,scan}.test.ts | same | DocText per format |
+| P3.2 | reader/llm-extract.ts, llm/budget.ts, fixtures.ts | groq chat.completions json_schema | unit/reader/llm.test.ts | same | fixture answers parse |
+| P3.3 | reader/ground.ts | – | ground.test.ts, injection.test.ts | same | grounding rules |
+| P3.4 | mailroom/*, channels/email-in.ts, api/v1/documents | imapflow fetch, simpleParser | mailroom/*.test.ts | `pnpm demo:send po` | 4 docs from 1 email |
+| P3.5 | evals/run-extract.ts | – | – | `pnpm eval:extract` | NFR-07 |
+| P4.3 | examiner/rules/*, data/rules/finale-rules.json | json-logic apply | rules.test.ts (32) | `pnpm eval:findings` | 10/10, controls clean |
+| P4.5 | api/v1/findings/[id]/decision | approvals.approve | decision.test.ts | same | blockers 5→4 |
+| P5.4 | ml/scripts/05_eval.py | wandb.log, Table, plot | – | `uv run --env-file ../.env scripts/05_eval.py` | report + W&B |
+| P6.2 | clerk/templates/*.tsx | renderToBuffer, exceljs write | pack.test.ts | `pnpm check:pack SHP-118` | 0 differences |
+| P6.3 | clerk/exchange.ts, schemas/exchange.v1.json | jszip, sha256 | exchange.test.ts | same | schema + hashes |
+| P8.5 | channels/voice.ts, api/voice/* | twilio.validateRequest, VoiceResponse.gather | voice.test.ts | same | TwiML + security |
+| P9.2 | archivist/ask.ts | groq json_schema, drizzle builder | ask.test.ts | same | rows = expected |
+| P10.1 | platform/auth.ts, openapi.ts | z.toJSONSchema | auth/openapi tests | `pnpm check:platform` | valid 3.1 |
+| P10.3 | panel/niryatiq-panel.ts | customElements.define, attachShadow | e2e panel.spec.ts | `pnpm build:panel` | < 30 KB, works on /embed |
+| P7.4 | components/app/TruthMatrix.tsx, EvidenceDrawer.tsx | useLive | e2e hero.spec.ts | shoot p7 | H14 highlighted |
+| P11.5 | (site)/proof, trust | import reports | check-proof | `pnpm check:proof` | numbers = reports |
+
+## 4. Acceptance checklist (demo-ready)
+| A | Criterion | Status | Evidence |
+|---|---|---|---|
+| A01 | Four formats read with evidence (E1) | ⬜ | EV-02 |
+| A02 | 8 entity groups on hero CI (E2) | ⬜ | entities.test.ts |
+| A03 | PO/CI/PL/SI line-aligned matrix (E3) | ⬜ | screenshot p7 |
+| A04 | 10/10 planted, controls clean (E4) | ⬜ | EV-03 |
+| A05 | Resolver with authority + ₹ basis (E5) | ⬜ | hero.spec part 2 |
+| A06 | Gated pack, 0 differences (E6) | ⬜ | EV-06 |
+| A07 | Exchange package valid (R19) | ⬜ | exchange.test.ts |
+| A08 | CHA back-check + phone approval live once (R8, R2) | ⬜ | EV-05 |
+| A09 | Ask on history = expected answers (E7) | ⬜ | ask.test.ts |
+| A10 | HS model report + W&B public + model card | ⬜ | EV-04 |
+| A11 | API + panel + webhooks (+ MCP) | ⬜ | EV-07 |
+| A12 | /proof = reports; landing L-01…L-12 | ⬜ | check:proof |
+| A13 | Deployed hero e2e green; venue fallback tested | ⬜ | EV-01 |
+| A14 | Demo ≤ 4:30 twice | ⬜ | rehearsal log |

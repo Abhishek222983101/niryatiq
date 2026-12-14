@@ -1,0 +1,13 @@
+sequenceDiagram
+  autonumber
+  participant U as User
+  participant A as Archivist
+  participant L as Groq
+  participant DB as Postgres
+  U->>A: "What did we ship to Japan last year?"
+  A->>L: map to AskQuery (strict schema)
+  L-->>A: {metric:list, filters:{country:JP, relative:last_year}}
+  A->>A: code resolves dates (2025-01-01..2025-12-31), zod validate
+  A->>DB: whitelisted drizzle query (read-only)
+  DB-->>A: rows
+  A-->>U: table + "6 shipments to Japan in 2025, 7,200 kg, $48,300" + SQL shown

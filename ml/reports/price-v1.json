@@ -1,0 +1,67 @@
+{
+  "status": "final",
+  "generatedAt": "2026-12-12T19:45:19Z",
+  "command": "uv run --env-file ../.env scripts/07_price.py",
+  "gitSha": "554ca40",
+  "wandbUrl": "https://forge.coreweave.com/wandb/abhisheksoni1445-mistralfluence/niryatiq-hs/runs/k9nwy6dl",
+  "source": "UN Comtrade public preview API",
+  "hs6": {
+    "610910": {
+      "basis": "unit",
+      "n": 530,
+      "p5": 0.8758,
+      "p50": 2.3979,
+      "p95": 5.9051,
+      "fallback": null
+    },
+    "847141": {
+      "basis": "unit",
+      "n": 112,
+      "p5": 45.6451,
+      "p50": 907.559,
+      "p95": 8430.7317,
+      "fallback": null
+    },
+    "731815": {
+      "basis": "kg",
+      "n": 443,
+      "p5": 1.443,
+      "p50": 2.7868,
+      "p95": 11.6043,
+      "fallback": null
+    }
+  },
+  "eval": {
+    "injected": 22,
+    "robustZ35": {
+      "threshold": 3.5,
+      "falsePositiveRate": 0.0203,
+      "recall": 0.8636,
+      "nInjected": 22,
+      "nClean": 1085
+    },
+    "recallAtFpr": [
+      {
+        "fpr": 0.01,
+        "recall": 0.8182,
+        "threshold": 4.025
+      },
+      {
+        "fpr": 0.02,
+        "recall": 0.8636,
+        "threshold": 3.497
+      },
+      {
+        "fpr": 0.05,
+        "recall": 1.0,
+        "threshold": 2.665
+      },
+      {
+        "fpr": 0.1,
+        "recall": 1.0,
+        "threshold": 2.137
+      }
+    ],
+    "note": "no labelled anomalies exist: x/÷ 3-20 on 2 % of rows; wording on screen is 'outside the usual range vs India's national average', never fraud"
+  }
+}

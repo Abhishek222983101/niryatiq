@@ -2,8 +2,8 @@
 // Usage: node tools/size-check.mjs  (needs the production server on :3000)
 import { chromium } from '@playwright/test'
 const base = process.env.BASE_URL ?? 'http://localhost:3000'
-const BUDGET = { '/': 350, '/start': 355, '/documents': 355, '/ask': 360, '/ship/demo-ramesh': 395, '/product': 350, '/trust': 350, '/pricing': 350 } // measured baseline: React + Next ≈ 240 KB gz, motion ≈ 50 KB
-const b = await chromium.launch()
+const BUDGET = { '/': 350, '/proof': 350, '/architecture': 350, '/trust': 350, '/docs/api': 350, '/app': 395, '/app/s/SHP-118': 395, '/app/s/SHP-118/pack': 395, '/app/ask': 395, '/app/radar': 395 } // routes as of 13 Dec; budgets unchanged since P0 // measured baseline: React + Next ≈ 240 KB gz, motion ≈ 50 KB
+const b = await chromium.launch({ channel: 'chrome' })
 let fail = 0
 for (const [route, kb] of Object.entries(BUDGET)) {
   const ctx = await b.newContext(); const p = await ctx.newPage()

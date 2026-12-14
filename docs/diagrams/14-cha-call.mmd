@@ -1,0 +1,19 @@
+sequenceDiagram
+  autonumber
+  participant CHA as CHA email
+  participant E as Examiner
+  participant D as Dispatcher
+  participant T as Twilio
+  participant P as Ramesh's phone
+  participant UI as Workspace
+  CHA->>E: CHK read → CHA-001 (UQC KGS≠PCS) + SCH-001 (RoSCTL line missing)
+  E->>D: action send_cha_corrections + ladder start
+  D->>UI: in-app nudge (t0)
+  D->>D: +2 min no presence → email to owner
+  D->>T: +4 min → calls.create(to=CALL_TO, url=twiml/{action}?t=token)
+  T->>P: "Namaste Ramesh ji… haan bolein ya 1 dabayein"
+  P-->>T: "haan, bhej do"
+  T->>D: POST gather (signature + token verified)
+  D->>D: intent=approve (keywords) · atomic approve · execute
+  D->>CHA: correction email (allow-listed)
+  D-->>UI: finding resolved · "Approved by phone 14:32 · 'haan, bhej do'"

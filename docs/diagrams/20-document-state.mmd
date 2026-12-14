@@ -1,0 +1,9 @@
+stateDiagram-v2
+  [*] --> received
+  received --> classified: classify (≥0.70 or user confirmed)
+  received --> received: low confidence → waits in inbox
+  classified --> read: parse + extract
+  read --> checked: examiner.check
+  received --> failed: E_UNSUPPORTED_TYPE / E_FILE_TOO_LARGE
+  classified --> failed: E_OCR_FAILED / E_LLM_SCHEMA (after retries)
+  failed --> classified: user retries / re-types

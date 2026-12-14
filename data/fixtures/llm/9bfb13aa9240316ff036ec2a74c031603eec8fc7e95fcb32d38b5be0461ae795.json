@@ -1,0 +1,115 @@
+{
+ "key": "9bfb13aa9240316ff036ec2a74c031603eec8fc7e95fcb32d38b5be0461ae795",
+ "meta": {
+  "source": "oracle",
+  "note": "answers CTRL-2/03-pl.xlsx from its golden label",
+  "model": "openai/gpt-oss-120b",
+  "schemaName": "extract_pl",
+  "at": "2026-12-13T06:11:00.963Z"
+ },
+ "response": {
+  "docTypeCheck": "PL",
+  "fields": {
+   "exporter__name": {
+    "raw": "Ramesh Exports",
+    "tokens": [
+     "c:Packing List!B3"
+    ]
+   },
+   "buyer__name": {
+    "raw": "Gulf Souq Trading LLC",
+    "tokens": [
+     "c:Packing List!B4"
+    ]
+   },
+   "ref__invoice_no": {
+    "raw": "EXP/102",
+    "tokens": [
+     "c:Packing List!F3"
+    ]
+   },
+   "ref__invoice_date": {
+    "raw": "20/11/2026",
+    "tokens": [
+     "c:Packing List!F4"
+    ]
+   },
+   "totals__qty": {
+    "raw": "3,000",
+    "tokens": [
+     "c:Packing List!F14"
+    ]
+   },
+   "totals__packages": {
+    "raw": "100 cartons",
+    "tokens": [
+     "c:Packing List!C16"
+    ]
+   },
+   "totals__package_type": {
+    "raw": "Cartons",
+    "tokens": [
+     "c:Packing List!C17"
+    ]
+   },
+   "totals__pcs_per_package": {
+    "raw": "30",
+    "tokens": [
+     "c:Packing List!E11"
+    ]
+   },
+   "totals__gross_kg": {
+    "raw": "1,230.000",
+    "tokens": [
+     "c:Packing List!H11"
+    ]
+   },
+   "totals__net_kg": {
+    "raw": "990.000",
+    "tokens": [
+     "c:Packing List!G11"
+    ]
+   },
+   "totals__cbm": {
+    "raw": "7.800",
+    "tokens": [
+     "c:Packing List!C19"
+    ]
+   }
+  },
+  "lines": [
+   {
+    "style_no": {
+     "raw": "SH-120-WHT",
+     "tokens": [
+      "c:Packing List!B11"
+     ]
+    },
+    "description": {
+     "raw": "Men's cotton woven casual shirt, white, 120 GSM",
+     "tokens": [
+      "c:Packing List!C11"
+     ]
+    },
+    "hs_code": {
+     "raw": "6205.20.00",
+     "tokens": [
+      "c:Packing List!D11"
+     ]
+    },
+    "qty": {
+     "raw": "3,000 PCS",
+     "tokens": [
+      "c:Packing List!F11"
+     ]
+    },
+    "uqc": {
+     "raw": "PCS",
+     "tokens": [
+      "c:Packing List!E10"
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,5 @@
+flowchart TB
+  dev["Laptop: pnpm dev · pnpm worker · LLM_MODE=fixture · Neon dev branch"] -->|npx vercel --prod (phase gate green)| prod["Vercel prod niryatiqai.vercel.app<br/>LLM_MODE=live (recorded answers first) · Neon main"]
+  prod -->|webhooks| tw["Twilio"]
+  prod -->|tunnel URL in org settings| side["Laptop sidecar (GPU)"]
+  fallback["Venue fallback: pnpm build && pnpm start + cloudflared → public URL for Twilio"] -.-> tw

@@ -1,0 +1,71 @@
+{
+ "_note": "Constants for the impact formulas (SPEC \u00a76.3). Every one is verified:false until a source is added; the UI prints the basis and the badge (Q-F03).",
+ "discrepancy_fee_usd": {
+  "value": 75,
+  "unit": "USD per LC discrepancy",
+  "source": "illustrative; replace with the issuing bank's tariff",
+  "verified": false
+ },
+ "payment_delay_days": {
+  "value": 7,
+  "unit": "days",
+  "source": "illustrative",
+  "verified": false
+ },
+ "lc_delay_cost_rate_pa": {
+  "value": 0.1,
+  "unit": "fraction per year on FOB",
+  "source": "SPEC \u00a76.3 assumption",
+  "verified": false
+ },
+ "lc_refusal_weight": {
+  "value": 0.05,
+  "unit": "fraction of FOB",
+  "source": "SPEC \u00a76.3 [ASSUMED] risk weight",
+  "verified": false
+ },
+ "query_delay_days": {
+  "value": 3,
+  "unit": "days",
+  "source": "illustrative",
+  "verified": false
+ },
+ "detention_per_day_inr": {
+  "value": 1500,
+  "unit": "INR per day",
+  "source": "illustrative",
+  "verified": false
+ },
+ "demurrage_per_day_inr": {
+  "value": 2500,
+  "unit": "INR per day",
+  "source": "illustrative",
+  "verified": false
+ },
+ "roll_over_days": {
+  "value": 7,
+  "unit": "days",
+  "source": "SPEC \u00a76.3 formula",
+  "verified": false
+ },
+ "igst_rate_pct": {
+  "6109": {
+   "value": 5,
+   "unit": "percent",
+   "source": "illustrative; check the GST rate schedule for the HSN",
+   "verified": false
+  },
+  "7318": {
+   "value": 18,
+   "unit": "percent",
+   "source": "illustrative",
+   "verified": false
+  },
+  "8471": {
+   "value": 18,
+   "unit": "percent",
+   "source": "illustrative",
+   "verified": false
+  }
+ }
+}

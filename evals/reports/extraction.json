@@ -1,0 +1,99 @@
+{
+ "status": "pending",
+ "generatedAt": "2026-12-13T00:18:39.754Z",
+ "command": "pnpm eval:extract",
+ "gitSha": "ref: refs/heads/main",
+ "note": "model answers are oracle: they prove the pipeline, not accuracy. Record with the owner's approval (H-5), then rerun.",
+ "answerSources": [
+  "oracle"
+ ],
+ "overall": {
+  "fields": 661,
+  "correct": 661,
+  "accuracy": 1,
+  "grounded": 661,
+  "observations": 661,
+  "groundingRate": 1,
+  "extraObservations": 0
+ },
+ "byFormat": {
+  "email": {
+   "fields": 76,
+   "correct": 76,
+   "accuracy": 1
+  },
+  "pdf": {
+   "fields": 466,
+   "correct": 466,
+   "accuracy": 1
+  },
+  "xlsx": {
+   "fields": 106,
+   "correct": 106,
+   "accuracy": 1
+  },
+  "scan": {
+   "fields": 13,
+   "correct": 13,
+   "accuracy": 1
+  }
+ },
+ "byGroup": {
+  "buyer": {
+   "fields": 44,
+   "correct": 44,
+   "accuracy": 1
+  },
+  "lines[]": {
+   "fields": 180,
+   "correct": 180,
+   "accuracy": 1
+  },
+  "ref": {
+   "fields": 76,
+   "correct": 76,
+   "accuracy": 1
+  },
+  "ship": {
+   "fields": 111,
+   "correct": 111,
+   "accuracy": 1
+  },
+  "terms": {
+   "fields": 39,
+   "correct": 39,
+   "accuracy": 1
+  },
+  "totals": {
+   "fields": 127,
+   "correct": 127,
+   "accuracy": 1
+  },
+  "comp": {
+   "fields": 15,
+   "correct": 15,
+   "accuracy": 1
+  },
+  "consignee": {
+   "fields": 20,
+   "correct": 20,
+   "accuracy": 1
+  },
+  "exporter": {
+   "fields": 41,
+   "correct": 41,
+   "accuracy": 1
+  },
+  "notify": {
+   "fields": 2,
+   "correct": 2,
+   "accuracy": 1
+  },
+  "supplier": {
+   "fields": 6,
+   "correct": 6,
+   "accuracy": 1
+  }
+ },
+ "worstDocuments": []
+}

@@ -1,0 +1,85 @@
+{
+ "file": "04-si.pdf",
+ "shipment": "SHP-119",
+ "docType": "SI",
+ "sha256": "e68a38e8c3ebd4f4d7d3d2c976e0e9ae2f89167a73b5876a39e8d2852225b4b0",
+ "planted": [],
+ "facts": {
+  "consignee.address": {
+   "raw": "Speicherstadt 12, 20457 Hamburg, Germany",
+   "value": "Speicherstadt 12, 20457 Hamburg, Germany"
+  },
+  "consignee.name": {
+   "raw": "RHEINWERK SYSTEME GMBH",
+   "value": "RHEINWERK SYSTEME GMBH"
+  },
+  "exporter.name": {
+   "raw": "Ramesh Exports",
+   "value": "Ramesh Exports"
+  },
+  "lines[0].description": {
+   "raw": "Industrial fanless mini PC, Intel N100, 8 GB",
+   "value": "Industrial fanless mini PC, Intel N100, 8 GB"
+  },
+  "lines[0].hs_code": {
+   "raw": "8471.41.10",
+   "value": "84714110"
+  },
+  "ref.booking_no": {
+   "raw": "CF/MAA/2026/6120",
+   "value": "CF/MAA/2026/6120"
+  },
+  "ref.invoice_no": {
+   "raw": "EXP/119",
+   "value": "EXP/119"
+  },
+  "ship.etd": {
+   "raw": "06 Jan 2027",
+   "value": "2027-01-06"
+  },
+  "ship.load": {
+   "raw": "LCL (less than container load)",
+   "value": "LCL"
+  },
+  "ship.mode": {
+   "raw": "Sea freight",
+   "value": "SEA"
+  },
+  "ship.port_discharge": {
+   "raw": "Hamburg",
+   "value": "DEHAM"
+  },
+  "ship.port_loading": {
+   "raw": "Chennai",
+   "value": "INMAA"
+  },
+  "ship.si_cutoff": {
+   "raw": "30 Dec 2026 12:00 IST",
+   "value": "2026-12-30T12:00:00+05:30"
+  },
+  "ship.vessel": {
+   "raw": "MV Hanseatic Star",
+   "value": "MV Hanseatic Star"
+  },
+  "ship.voyage": {
+   "raw": "012E",
+   "value": "012E"
+  },
+  "totals.cbm": {
+   "raw": "1.800 CBM",
+   "value": "1.8"
+  },
+  "totals.gross_kg": {
+   "raw": "280.000 KGS",
+   "value": "280"
+  },
+  "totals.package_type": {
+   "raw": "Cartons",
+   "value": "Cartons"
+  },
+  "totals.packages": {
+   "raw": "20",
+   "value": 20
+  }
+ }
+}

@@ -1,0 +1,303 @@
+[
+ {
+  "id": "L01",
+  "scene": "route",
+  "text": "This is Ramesh. He runs a small garment unit in Tiruppur, and a shop in London has just ordered five thousand T-shirts.",
+  "check": "This is Ramesh. He runs a small garment unit in Tiruppur, and a shop in London has just ordered five thousand T-shirts.",
+  "caption": "This is Ramesh. He runs a small garment unit in Tiruppur, and a shop in London has just ordered 5,000 T-shirts."
+ },
+ {
+  "id": "L02",
+  "scene": "papers",
+  "text": "Great news, right? Except that to ship them, his office now has to deal with about twelve different papers.",
+  "check": "Great news, right? Except that to ship them, his office now has to deal with about twelve different papers.",
+  "caption": "Great news, right? Except that to ship them, his office now has to deal with about 12 different papers."
+ },
+ {
+  "id": "L03",
+  "scene": "papers",
+  "text": "The buyer's order, the invoice, the packing list, the G-S-T invoice, the letter of credit, the booking, the supplier's bill, and that's just the start.",
+  "check": "The buyer's order, the invoice, the packing list, the GST invoice, the letter of credit, the booking, the supplier's bill, and that's just the start.",
+  "caption": "The buyer's order, the invoice, the packing list, the GST invoice, the letter of credit, the booking, the supplier's bill, and that's just the start."
+ },
+ {
+  "id": "L04",
+  "scene": "retype",
+  "text": "And the same numbers get typed into every one of them, by hand, again and again.",
+  "check": "And the same numbers get typed into every one of them, by hand, again and again.",
+  "caption": "And the same numbers get typed into every one of them, by hand, again and again."
+ },
+ {
+  "id": "L05",
+  "scene": "retype",
+  "text": "So one long evening, the packing list says four thousand eight hundred, while the invoice still says five thousand.",
+  "check": "So one long evening, the packing list says four thousand eight hundred, while the invoice still says five thousand.",
+  "caption": "So one long evening, the packing list says 4,800, while the invoice still says 5,000."
+ },
+ {
+  "id": "L06",
+  "scene": "cost",
+  "text": "Nobody notices, until customs does. And that's days of delay, a G-S-T refund that gets stuck, or an export incentive that's simply gone.",
+  "check": "Nobody notices, until customs does. And that's days of delay, a GST refund that gets stuck, or an export incentive that's simply gone.",
+  "caption": "Nobody notices, until customs does. And that's days of delay, a GST refund that gets stuck, or an export incentive that's simply gone."
+ },
+ {
+  "id": "L07",
+  "scene": "ps",
+  "text": "That's exactly what problem statement two asks us to solve. An AI assistant inside Export Pro that actually understands export documents, instead of just storing them.",
+  "check": "That's exactly what problem statement two asks us to solve. An AI assistant inside Export Pro that actually understands export documents, instead of just storing them.",
+  "caption": "That's exactly what Problem Statement 2 asks us to solve. An AI assistant inside XportPRO that actually understands export documents, instead of just storing them."
+ },
+ {
+  "id": "L08",
+  "scene": "logo",
+  "text": "So we built Niryat I-Q.",
+  "check": "So we built Niryat IQ.",
+  "caption": "So we built NiryatIQ."
+ },
+ {
+  "id": "L09",
+  "scene": "landing",
+  "text": "You drop in every paper for a shipment, and it reads them all, checks every fact against every other paper, and tells you Go or No-Go, with the reason in plain words.",
+  "check": "You drop in every paper for a shipment, and it reads them all, checks every fact against every other paper, and tells you go or no go, with the reason in plain words.",
+  "caption": "You drop in every paper for a shipment, and it reads them all, checks every fact against every other paper, and tells you Go or No-Go, with the reason in plain words."
+ },
+ {
+  "id": "L10",
+  "scene": "agents",
+  "text": "Behind it, seven agents work together like a small export office.",
+  "check": "Behind it, seven agents work together like a small export office.",
+  "caption": "Behind it, seven agents work together like a small export office."
+ },
+ {
+  "id": "L11",
+  "scene": "agents",
+  "text": "The Mailroom takes papers in from upload, email, WhatsApp or the A-P-I, and files each one to the right shipment.",
+  "check": "The Mailroom takes papers in from upload, email, WhatsApp or the API, and files each one to the right shipment.",
+  "caption": "The Mailroom takes papers in from upload, email, WhatsApp or the API, and files each one to the right shipment."
+ },
+ {
+  "id": "L12",
+  "scene": "agents",
+  "text": "The Reader pulls every field out of P-D-Fs, Excel sheets, emails and even phone photos, and every value points back to the exact spot it came from.",
+  "check": "The Reader pulls every field out of PDFs, Excel sheets, emails and even phone photos, and every value points back to the exact spot it came from.",
+  "caption": "The Reader pulls every field out of PDFs, Excel sheets, emails and even phone photos, and every value points back to the exact spot it came from."
+ },
+ {
+  "id": "L13",
+  "scene": "agents",
+  "text": "The Examiner builds one verified record and runs twenty two checks on it, and the Customs desk takes care of H-S codes and incentive schemes.",
+  "check": "The Examiner builds one verified record and runs twenty two checks on it, and the Customs desk takes care of HS codes and incentive schemes.",
+  "caption": "The Examiner builds one verified record and runs 22 checks on it, and the Customs desk takes care of HS codes and incentive schemes."
+ },
+ {
+  "id": "L14",
+  "scene": "agents",
+  "text": "The Clerk writes the final documents, the Dispatcher chases every deadline and approval, all the way to a phone call, and the Archivist remembers every shipment you've ever made.",
+  "check": "The Clerk writes the final documents, the Dispatcher chases every deadline and approval, all the way to a phone call, and the Archivist remembers every shipment you've ever made.",
+  "caption": "The Clerk writes the final documents, the Dispatcher chases every deadline and approval, all the way to a phone call, and the Archivist remembers every shipment you've ever made."
+ },
+ {
+  "id": "L15",
+  "scene": "principle",
+  "text": "And one simple rule runs through all of it. The AI reads, the code checks, and a person always decides.",
+  "check": "And one simple rule runs through all of it. The AI reads, the code checks, and a person always decides.",
+  "caption": "And one simple rule runs through all of it. The AI reads, the code checks, and a person always decides."
+ },
+ {
+  "id": "L16",
+  "scene": "d-drop",
+  "text": "So let's see it live. This is Ramesh's shipment, and we drop in all eight of his papers at once.",
+  "check": "So let's see it live. This is Ramesh's shipment, and we drop in all eight of his papers at once.",
+  "caption": "So let's see it live. This is Ramesh's shipment, and we drop in all eight of his papers at once."
+ },
+ {
+  "id": "L17",
+  "scene": "d-desk",
+  "text": "On the left, the live desk shows each agent picking them up, filing, reading and checking, one step at a time.",
+  "check": "On the left, the live desk shows each agent picking them up, filing, reading and checking, one step at a time.",
+  "caption": "On the left, the live desk shows each agent picking them up, filing, reading and checking, one step at a time."
+ },
+ {
+  "id": "L18",
+  "scene": "d-nogo",
+  "text": "And then the verdict lands. No-Go, five blockers, and the money at risk, right there at the top.",
+  "check": "And then the verdict lands. No go, five blockers, and the money at risk, right there at the top.",
+  "caption": "And then the verdict lands. No-Go, five blockers, and the money at risk, right there at the top."
+ },
+ {
+  "id": "L19",
+  "scene": "d-matrix",
+  "text": "This is the matrix. Every fact from every paper sits side by side, and anything that doesn't agree shows up straight away.",
+  "check": "This is the matrix. Every fact from every paper sits side by side, and anything that doesn't agree shows up straight away.",
+  "caption": "This is the matrix. Every fact from every paper sits side by side, and anything that doesn't agree shows up straight away."
+ },
+ {
+  "id": "L20",
+  "scene": "d-source",
+  "text": "Click any value, and it opens the exact page it came from, with the spot marked. So nothing here is a black box.",
+  "check": "Click any value, and it opens the exact page it came from, with the spot marked. So nothing here is a black box.",
+  "caption": "Click any value, and it opens the exact page it came from, with the spot marked. So nothing here is a black box."
+ },
+ {
+  "id": "L21",
+  "scene": "d-findings",
+  "text": "Every blocker reads like a colleague explaining it. The quantity, a weight with its digits swapped, the H-S code, a price that breaks the letter of credit, and an invoice number that would block the G-S-T refund.",
+  "check": "Every blocker reads like a colleague explaining it. The quantity, a weight with its digits swapped, the HS code, a price that breaks the letter of credit, and an invoice number that would block the GST refund.",
+  "caption": "Every blocker reads like a colleague explaining it. The quantity, a weight with its digits swapped, the HS code, a price that breaks the letter of credit, and an invoice number that would block the GST refund."
+ },
+ {
+  "id": "L22",
+  "scene": "d-accept",
+  "text": "Ramesh just accepts each fix. The whole check runs again every single time, and now we're at Go.",
+  "check": "Ramesh just accepts each fix. The whole check runs again every single time, and now we're at go.",
+  "caption": "Ramesh just accepts each fix. The whole check runs again every single time, and now we're at Go."
+ },
+ {
+  "id": "L23",
+  "scene": "d-pack",
+  "text": "Next, it writes all ten export documents from that one verified record, then reads them back and compares every value. Zero differences.",
+  "check": "Next, it writes all ten export documents from that one verified record, then reads them back and compares every value. Zero differences.",
+  "caption": "Next, it writes all ten export documents from that one verified record, then reads them back and compares every value. Zero differences."
+ },
+ {
+  "id": "L24",
+  "scene": "d-handoff",
+  "text": "With one approval, the whole package goes to his customs agent, Kumar Clearing.",
+  "check": "With one approval, the whole package goes to his customs agent, Kumar Clearing.",
+  "caption": "With one approval, the whole package goes to his customs agent, Kumar Clearing."
+ },
+ {
+  "id": "L25",
+  "scene": "d-cha",
+  "text": "And this is the step where exporters usually get hurt. The agent's checklist comes back, and Niryat I-Q checks it by itself. The unit is wrong, and the incentive line is missing.",
+  "check": "And this is the step where exporters usually get hurt. The agent's checklist comes back, and Niryat IQ checks it by itself. The unit is wrong, and the incentive line is missing.",
+  "caption": "And this is the step where exporters usually get hurt. The agent's checklist comes back, and NiryatIQ checks it by itself. The unit is wrong, and the incentive line is missing."
+ },
+ {
+  "id": "L26",
+  "scene": "d-call",
+  "text": "Ramesh isn't at his desk, so Niryat I-Q simply calls him. He says haan on the phone, and the corrections go out by email.",
+  "check": "Ramesh isn't at his desk, so Niryat IQ simply calls him. He says haan on the phone, and the corrections go out by email.",
+  "caption": "Ramesh isn't at his desk, so NiryatIQ simply calls him. He says “haan” on the phone, and the corrections go out by email."
+ },
+ {
+  "id": "L27",
+  "scene": "d-alerts",
+  "text": "He also gets a WhatsApp and an email at every step, so nothing ever slips through.",
+  "check": "He also gets a WhatsApp and an email at every step, so nothing ever slips through.",
+  "caption": "He also gets a WhatsApp and an email at every step, so nothing ever slips through."
+ },
+ {
+  "id": "M01",
+  "scene": "x-register",
+  "text": "And that's just one shipment. The register shows all of them, each with its verdict and whatever needs Ramesh today.",
+  "check": "And that's just one shipment. The register shows all of them, each with its verdict and whatever needs Ramesh today.",
+  "caption": "And that's just one shipment. The register shows all of them, each with its verdict and whatever needs Ramesh today."
+ },
+ {
+  "id": "M02",
+  "scene": "x-inbox",
+  "text": "Papers don't have to be dragged in either. Emails land in the inbox, and they get filed to the right shipment by themselves.",
+  "check": "Papers don't have to be dragged in either. Emails land in the inbox, and they get filed to the right shipment by themselves.",
+  "caption": "Papers don't have to be dragged in either. Emails land in the inbox, and they get filed to the right shipment by themselves."
+ },
+ {
+  "id": "M03",
+  "scene": "x-docs",
+  "text": "Every paper is kept, with its type and how it was read, even the supplier's bill that only came in as a phone photo.",
+  "check": "Every paper is kept, with its type and how it was read, even the supplier's bill that only came in as a phone photo.",
+  "caption": "Every paper is kept, with its type and how it was read, even the supplier's bill that only came in as a phone photo."
+ },
+ {
+  "id": "M04",
+  "scene": "x-timeline",
+  "text": "And the timeline records every single step, by every agent and every person, so there's a full audit trail.",
+  "check": "And the timeline records every single step, by every agent and every person, so there's a full audit trail.",
+  "caption": "And the timeline records every single step, by every agent and every person, so there's a full audit trail."
+ },
+ {
+  "id": "M05",
+  "scene": "x-radar",
+  "text": "The deadline radar keeps an eye on every cut-off, and when one gets close, it escalates from the app, to email, to a phone call.",
+  "check": "The deadline radar keeps an eye on every cut-off, and when one gets close, it escalates from the app, to email, to a phone call.",
+  "caption": "The deadline radar keeps an eye on every cut-off, and when one gets close, it escalates from the app, to email, to a phone call."
+ },
+ {
+  "id": "M06",
+  "scene": "x-masters",
+  "text": "Company details, products, letters of credit and licences all live in masters, so nobody types them twice.",
+  "check": "Company details, products, letters of credit and licences all live in masters, so nobody types them twice.",
+  "caption": "Company details, products, letters of credit and licences all live in masters, so nobody types them twice."
+ },
+ {
+  "id": "M07",
+  "scene": "x-shp119",
+  "text": "And this isn't a one-off. Here's a second exporter, sending mini PCs to Hamburg, with a different product and a different scheme.",
+  "check": "And this isn't a one-off. Here's a second exporter, sending mini PCs to Hamburg, with a different product and a different scheme.",
+  "caption": "And this isn't a one-off. Here's a second exporter, sending mini PCs to Hamburg, with a different product and a different scheme."
+ },
+ {
+  "id": "M08",
+  "scene": "x-shp119",
+  "text": "It reads all five papers and spots that the invoice is missing its L-U-T line, the one that lets him export without paying I-G-S-T upfront.",
+  "check": "It reads all five papers and spots that the invoice is missing its LUT line, the one that lets him export without paying IGST upfront.",
+  "caption": "It reads all five papers and spots that the invoice is missing its LUT line, the one that lets him export without paying IGST upfront."
+ },
+ {
+  "id": "L28",
+  "scene": "d-ask",
+  "text": "And because everything is kept, you can just ask. Which countries do we ship to? It answers, and shows the exact query behind the answer.",
+  "check": "And because everything is kept, you can just ask. Which countries do we ship to? It answers, and shows the exact query behind the answer.",
+  "caption": "And because everything is kept, you can just ask. Which countries do we ship to? It answers, and shows the exact query behind the answer."
+ },
+ {
+  "id": "L29",
+  "scene": "xport",
+  "text": "And all of this is built to live inside Export Pro.",
+  "check": "And all of this is built to live inside Export Pro.",
+  "caption": "And all of this is built to live inside XportPRO."
+ },
+ {
+  "id": "L30",
+  "scene": "xport",
+  "text": "Every screen you just saw is a public A-P-I. There are signed webhooks for every event, a panel that drops in with one line of code, and an M-C-P server, so Export Pro's own assistant can ask, is this shipment ready?",
+  "check": "Every screen you just saw is a public API. There are signed webhooks for every event, a panel that drops in with one line of code, and an MCP server, so Export Pro's own assistant can ask, is this shipment ready?",
+  "caption": "Every screen you just saw is a public API. There are signed webhooks for every event, a panel that drops in with one line of code, and an MCP server, so XportPRO's own assistant can ask: is this shipment ready?"
+ },
+ {
+  "id": "M09",
+  "scene": "x-docspage",
+  "text": "And Export Pro's developers get a guide that walks through the whole integration in ten copy and paste commands.",
+  "check": "And Export Pro's developers get a guide that walks through the whole integration in ten copy and paste commands.",
+  "caption": "And XportPRO's developers get a guide that walks through the whole integration in ten copy and paste commands."
+ },
+ {
+  "id": "M10",
+  "scene": "x-arch",
+  "text": "Every part of it is open to inspect, from the live architecture of all seven agents to the test results behind every claim.",
+  "check": "Every part of it is open to inspect, from the live architecture of all seven agents to the test results behind every claim.",
+  "caption": "Every part of it is open to inspect, from the live architecture of all seven agents to the test results behind every claim."
+ },
+ {
+  "id": "L31",
+  "scene": "proof",
+  "text": "Our H-S code model is built from about eighty thousand public customs rulings and India's own tariff lines, and our price checks use real U-N trade data.",
+  "check": "Our HS code model is built from about eighty thousand public customs rulings and India's own tariff lines, and our price checks use real UN trade data.",
+  "caption": "Our HS code model is built from about 80,000 public customs rulings and India's own tariff lines, and our price checks use real UN trade data."
+ },
+ {
+  "id": "L32",
+  "scene": "proof",
+  "text": "Every planted mistake gets caught, nine hundred and twenty five tests pass, and every output the problem statement asks for is covered.",
+  "check": "Every planted mistake gets caught, nine hundred and twenty five tests pass, and every output the problem statement asks for is covered.",
+  "caption": "Every planted mistake gets caught, 925 tests pass, and every output the problem statement asks for is covered."
+ },
+ {
+  "id": "L33",
+  "scene": "close",
+  "text": "Twelve papers, one verified record, and an exporter who ships on time and keeps every rupee he's owed. That's Niryat I-Q.",
+  "check": "Twelve papers, one verified record, and an exporter who ships on time and keeps every rupee he's owed. That's Niryat IQ.",
+  "caption": "Twelve papers, one verified record, and an exporter who ships on time and keeps every rupee he's owed. That's NiryatIQ."
+ }
+]

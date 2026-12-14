@@ -1,0 +1,200 @@
+{
+ "CTRL-1/01-po.eml": {
+  "sha256": "dc9dacdce8c8c50d081513078af6c52c02fb80de01289b7e650495a0c1e19bf6",
+  "bytes": 995,
+  "docType": "PO",
+  "via": "po"
+ },
+ "CTRL-1/02-ci.pdf": {
+  "sha256": "40d74a42d11a5c7fe213798a733e007e7f766d4c77bedc65f135914c49376aef",
+  "bytes": 10705,
+  "docType": "CI",
+  "via": "docs"
+ },
+ "CTRL-1/03-pl.xlsx": {
+  "sha256": "b87213cd795f39af9e866007f4d77d1d1f90b16911e394f57cc79dbac5dc2341",
+  "bytes": 6954,
+  "docType": "PL",
+  "via": "docs"
+ },
+ "CTRL-1/04-si.pdf": {
+  "sha256": "d32b2f92bc5c7109adae55532ce65fdee6d0151c7ffbd7a732d8ed47f9f6f7da",
+  "bytes": 6672,
+  "docType": "SI",
+  "via": "docs"
+ },
+ "CTRL-1/05-bkg.pdf": {
+  "sha256": "98ae52b8a8e001578a042b7a27db9f8294a585684efc147f2bef9fd2ad590744",
+  "bytes": 5060,
+  "docType": "BKG",
+  "via": "docs"
+ },
+ "CTRL-2/01-po.eml": {
+  "sha256": "f680631c0f1ca22062864b911e3a5eb4fd2755cfa723ce6b9cf8db5c36afc428",
+  "bytes": 901,
+  "docType": "PO",
+  "via": "po"
+ },
+ "CTRL-2/02-ci.pdf": {
+  "sha256": "85ed6767cf22d91328b00f7b73b0562a7baaccbfddab15a10fd422c9f8db0d09",
+  "bytes": 10348,
+  "docType": "CI",
+  "via": "docs"
+ },
+ "CTRL-2/03-pl.xlsx": {
+  "sha256": "9407917ba96137759d7d474a53d18a3f214e18477f205c29a1b0128b7c18ccec",
+  "bytes": 6890,
+  "docType": "PL",
+  "via": "docs"
+ },
+ "CTRL-2/04-si.pdf": {
+  "sha256": "4c4943e376be898c8068b22132bfc5675d711c9519672f4e35fdedcbde05713f",
+  "bytes": 6557,
+  "docType": "SI",
+  "via": "docs"
+ },
+ "CTRL-2/05-bkg.pdf": {
+  "sha256": "a69a6a206d695a4be604d222671d4dc83c7b5d39cc02ca3880e643c6274f7e23",
+  "bytes": 5073,
+  "docType": "BKG",
+  "via": "docs"
+ },
+ "CTRL-3/01-po.eml": {
+  "sha256": "3d8bb910d20bb48a52cfa2f46ca4f364b4a5694161ef4ec1aea2352f523d2c14",
+  "bytes": 889,
+  "docType": "PO",
+  "via": "po"
+ },
+ "CTRL-3/02-ci.pdf": {
+  "sha256": "6ad9ce03f40d5b2a0eb415f035b305834bdf581c56f65f286fa07421f9ee57da",
+  "bytes": 10376,
+  "docType": "CI",
+  "via": "docs"
+ },
+ "CTRL-3/03-pl.xlsx": {
+  "sha256": "e7469d65347206abaab20c9dd3ce81ea63878b40226f4df0842da65fb09f74e5",
+  "bytes": 6877,
+  "docType": "PL",
+  "via": "docs"
+ },
+ "CTRL-3/05-awb.pdf": {
+  "sha256": "f1b5c7d57b7808765aaad7b8a29c77e4d6c01348daac3a0bc33e8f66dc9317df",
+  "bytes": 4628,
+  "docType": "BKG",
+  "via": "docs"
+ },
+ "SHP-118/01-po.eml": {
+  "sha256": "d7b3440ceb75ba4fb287d5d2a89e9d0d8b653ba6918139777b9179a646903d06",
+  "bytes": 1080,
+  "docType": "PO",
+  "via": "po"
+ },
+ "SHP-118/02-ci.pdf": {
+  "sha256": "466e6a6b9632327de6f4259a3149c45b2581044be7bf1ad84cb5fd31aa00c2f4",
+  "bytes": 11139,
+  "docType": "CI",
+  "via": "docs"
+ },
+ "SHP-118/03-pl.xlsx": {
+  "sha256": "882f0a0fac4464a9d606fd79d5fd2f37272d3082ed0f1b3bc81ffa51b2f08916",
+  "bytes": 6989,
+  "docType": "PL",
+  "via": "docs"
+ },
+ "SHP-118/04-si.pdf": {
+  "sha256": "b3e1e97054e1831914c587aef6ea367367398d9b91da0982291de168a99f94d5",
+  "bytes": 6708,
+  "docType": "SI",
+  "via": "docs"
+ },
+ "SHP-118/05-gstinv.pdf": {
+  "sha256": "cde160de8e12a6b9df5fcb1181a4bee1053dfccd74d292654d429607c2ed312d",
+  "bytes": 6445,
+  "docType": "GSTINV",
+  "via": "docs"
+ },
+ "SHP-118/06-lc.pdf": {
+  "sha256": "40cf27e630534cef10c146355b14af1c5b175aefd3b4fa155c6dffdd3d63a37d",
+  "bytes": 3165,
+  "docType": "LC",
+  "via": "docs"
+ },
+ "SHP-118/07-bkg.pdf": {
+  "sha256": "3707ddb502640fea76c7d8467b8e06ce15aca08950a6a52977ae6b37c546573b",
+  "bytes": 5080,
+  "docType": "BKG",
+  "via": "docs"
+ },
+ "SHP-118/08-supinv.jpg": {
+  "sha256": "55e649dd25c2e0fef565e4c62b78da6bb716720a1b757c5301655c84711d53a5",
+  "bytes": 75696,
+  "docType": "SUPINV",
+  "via": "photo"
+ },
+ "SHP-118/09-chk.pdf": {
+  "sha256": "833ed9e63e0fd3032629f78503b5aa3f8a8fbd6c361959b2ebffba981c797f15",
+  "bytes": 8591,
+  "docType": "CHK",
+  "via": "cha_back"
+ },
+ "SHP-119/01-po.pdf": {
+  "sha256": "34b08a5690f304520d726e2e49d520767ba955d82a225d91e8392ddcbbf82296",
+  "bytes": 6489,
+  "docType": "PO",
+  "via": "po"
+ },
+ "SHP-119/02-ci.pdf": {
+  "sha256": "25b6a80cb838f5057155a4fd30b8e081b40a4a12edc99a94f8958fcb4495a1ca",
+  "bytes": 9342,
+  "docType": "CI",
+  "via": "docs"
+ },
+ "SHP-119/03-pl.xlsx": {
+  "sha256": "934456922438a61e4cf523d98b1042c50c4f3c41dc59f4a16de65eba1a9c924d",
+  "bytes": 6878,
+  "docType": "PL",
+  "via": "docs"
+ },
+ "SHP-119/04-si.pdf": {
+  "sha256": "e68a38e8c3ebd4f4d7d3d2c976e0e9ae2f89167a73b5876a39e8d2852225b4b0",
+  "bytes": 6566,
+  "docType": "SI",
+  "via": "docs"
+ },
+ "SHP-119/05-bkg.pdf": {
+  "sha256": "d2b91062dfbe7e0c9ec53c1b82097314e9d8d731fe55ff7c93c0ea6686fa1e10",
+  "bytes": 5039,
+  "docType": "BKG",
+  "via": "docs"
+ },
+ "SHP-119/06-chk.pdf": {
+  "sha256": "e62f68fe6d7c17f4485b0672e340a07c03d09b84cfed6bd4aea135637b7c4f88",
+  "bytes": 7847,
+  "docType": "CHK",
+  "via": "cha_back"
+ },
+ "SHP-120/01-po.eml": {
+  "sha256": "2bba9991ba09359ea93e6ea1d877c0fc1ce9a510e6bf71f470762a0298804e9a",
+  "bytes": 9738,
+  "docType": "PO",
+  "via": "po"
+ },
+ "SHP-120/02-ci.pdf": {
+  "sha256": "e98fb5671b6c8bad986b620f9b12b284183a8842c70609770bb201e9458295d1",
+  "bytes": 9483,
+  "docType": "CI",
+  "via": "docs"
+ },
+ "SHP-120/03-pl.xlsx": {
+  "sha256": "54bacf197b23ea7829d4710362f798bc030a69e8c6ea1d12067fc53bd3f32908",
+  "bytes": 6876,
+  "docType": "PL",
+  "via": "docs"
+ },
+ "SHP-120/04-awb.pdf": {
+  "sha256": "ef8c7aec577aa9f9d1aedb83b35921ed08d39d71d09cb848a097f2bbd0fa2652",
+  "bytes": 4636,
+  "docType": "BKG",
+  "via": "docs"
+ }
+}

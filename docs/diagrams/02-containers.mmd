@@ -1,0 +1,23 @@
+flowchart LR
+  subgraph Browser
+    SH["Host shell (React 19, /app)"]
+    LP["Landing + /proof + /docs"]
+    PN["panel.js (Shadow DOM)"]
+  end
+  subgraph Vercel["Vercel: Next.js 16 app"]
+    RH["Route handlers /api/v1/*"]
+    JR["Job runner (/api/internal/jobs/run + after())"]
+    VO["Voice + WhatsApp webhooks"]
+    MC["/api/mcp"]
+    LIB["src/lib: agents · canon · llm · channels · platform · db"]
+  end
+  subgraph Laptop["Presenter laptop"]
+    SC["FastAPI sidecar :8008<br/>niryat-hs-v1"]
+    CF["cloudflared quick tunnel"]
+    WK["pnpm worker (dev / fallback)"]
+  end
+  NEON[("Neon Postgres<br/>main · dev · seed")]
+  SH & PN --> RH
+  LP --> RH
+  RH & JR & VO & MC --> LIB --> NEON
+  LIB -->|HTTPS| CF --> SC

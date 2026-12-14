@@ -1,0 +1,85 @@
+{
+ "file": "04-si.pdf",
+ "shipment": "CTRL-2",
+ "docType": "SI",
+ "sha256": "4c4943e376be898c8068b22132bfc5675d711c9519672f4e35fdedcbde05713f",
+ "planted": [],
+ "facts": {
+  "consignee.address": {
+   "raw": "Deira, Dubai, United Arab Emirates",
+   "value": "Deira, Dubai, United Arab Emirates"
+  },
+  "consignee.name": {
+   "raw": "GULF SOUQ TRADING LLC",
+   "value": "GULF SOUQ TRADING LLC"
+  },
+  "exporter.name": {
+   "raw": "Ramesh Exports",
+   "value": "Ramesh Exports"
+  },
+  "lines[0].description": {
+   "raw": "Men's cotton woven casual shirt, white, 120 GSM",
+   "value": "Men's cotton woven casual shirt, white, 120 GSM"
+  },
+  "lines[0].hs_code": {
+   "raw": "6205.20.00",
+   "value": "62052000"
+  },
+  "ref.booking_no": {
+   "raw": "CF/TUT/2026/4911",
+   "value": "CF/TUT/2026/4911"
+  },
+  "ref.invoice_no": {
+   "raw": "EXP/102",
+   "value": "EXP/102"
+  },
+  "ship.etd": {
+   "raw": "10 Jan 2027",
+   "value": "2027-01-10"
+  },
+  "ship.load": {
+   "raw": "FCL (full container load)",
+   "value": "FCL"
+  },
+  "ship.mode": {
+   "raw": "Sea freight",
+   "value": "SEA"
+  },
+  "ship.port_discharge": {
+   "raw": "Jebel Ali",
+   "value": "AEJEA"
+  },
+  "ship.port_loading": {
+   "raw": "Tuticorin",
+   "value": "INTUT"
+  },
+  "ship.si_cutoff": {
+   "raw": "05 Jan 2027 10:00 IST",
+   "value": "2027-01-05T10:00:00+05:30"
+  },
+  "ship.vessel": {
+   "raw": "MV Gulf Pearl",
+   "value": "MV Gulf Pearl"
+  },
+  "ship.voyage": {
+   "raw": "208E",
+   "value": "208E"
+  },
+  "totals.cbm": {
+   "raw": "7.800 CBM",
+   "value": "7.8"
+  },
+  "totals.gross_kg": {
+   "raw": "1,230.000 KGS",
+   "value": "1230"
+  },
+  "totals.package_type": {
+   "raw": "Cartons",
+   "value": "Cartons"
+  },
+  "totals.packages": {
+   "raw": "100",
+   "value": 100
+  }
+ }
+}

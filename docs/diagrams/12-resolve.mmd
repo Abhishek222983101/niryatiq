@@ -1,0 +1,11 @@
+sequenceDiagram
+  autonumber
+  participant U as Priya
+  participant API as POST /findings/{id}/decision
+  participant X as Examiner
+  participant DB as facts / approvals / audit
+  U->>API: accept (WGT-002 → 1,840 kg, PL is weighed)
+  API->>DB: approval row (channel app) · fact verified v+1 · fact_versions
+  API->>X: re-check rules touching totals.gross_kg
+  X->>DB: finding resolved · verdicts updated · CI marked needs_regen
+  API-->>U: changed facts + verdicts (< 2 s)

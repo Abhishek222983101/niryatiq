@@ -1,0 +1,11 @@
+sequenceDiagram
+  autonumber
+  participant H as Host page (/embed or XportPRO)
+  participant P as panel.js
+  participant API as /api/v1 (CORS, pk_ key)
+  H->>P: <niryatiq-panel shipment key api>
+  P->>API: GET /shipments/SHP-118 · /findings
+  API-->>P: readiness + findings
+  P->>API: POST /findings/{id}/decision (accept)
+  API-->>P: new verdicts
+  P-->>H: CustomEvent niryatiq:verdict

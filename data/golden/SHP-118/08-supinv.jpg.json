@@ -1,0 +1,61 @@
+{
+ "file": "08-supinv.jpg",
+ "shipment": "SHP-118",
+ "docType": "SUPINV",
+ "sha256": "55e649dd25c2e0fef565e4c62b78da6bb716720a1b757c5301655c84711d53a5",
+ "planted": [],
+ "facts": {
+  "lines[0].description": {
+   "raw": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+   "value": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM"
+  },
+  "lines[0].hs_code": {
+   "raw": "6109 10 00",
+   "value": "61091000"
+  },
+  "lines[0].qty": {
+   "raw": "3,000",
+   "value": "3000"
+  },
+  "lines[1].description": {
+   "raw": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM",
+   "value": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM"
+  },
+  "lines[1].hs_code": {
+   "raw": "6109 10 00",
+   "value": "61091000"
+  },
+  "lines[1].qty": {
+   "raw": "2,000",
+   "value": "2000"
+  },
+  "ref.supplier_gst_rate": {
+   "raw": "5%",
+   "value": "5"
+  },
+  "ref.supplier_invoice_date": {
+   "raw": "28/11/2026",
+   "value": "2026-11-28"
+  },
+  "ref.supplier_invoice_no": {
+   "raw": "SMK/2026/0457",
+   "value": "SMK/2026/0457"
+  },
+  "supplier.address": {
+   "raw": "Avinashi Road, Tiruppur, Tamil Nadu",
+   "value": "Avinashi Road, Tiruppur, Tamil Nadu"
+  },
+  "supplier.gstin": {
+   "raw": "33AAFFS5678K1Z2",
+   "value": "33AAFFS5678K1Z2"
+  },
+  "supplier.name": {
+   "raw": "Sri Murugan Knitting Mills",
+   "value": "Sri Murugan Knitting Mills"
+  },
+  "supplier.state": {
+   "raw": "Tamil Nadu",
+   "value": "Tamil Nadu"
+  }
+ }
+}

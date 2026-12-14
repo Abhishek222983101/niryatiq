@@ -1,0 +1,61 @@
+{
+ "file": "05-bkg.pdf",
+ "shipment": "CTRL-2",
+ "docType": "BKG",
+ "sha256": "a69a6a206d695a4be604d222671d4dc83c7b5d39cc02ca3880e643c6274f7e23",
+ "planted": [],
+ "facts": {
+  "ref.booking_no": {
+   "raw": "CF/TUT/2026/4911",
+   "value": "CF/TUT/2026/4911"
+  },
+  "ship.etd": {
+   "raw": "10 Jan 2027",
+   "value": "2027-01-10"
+  },
+  "ship.load": {
+   "raw": "FCL 1 x 40ft HC",
+   "value": "FCL"
+  },
+  "ship.mode": {
+   "raw": "SEA (ocean freight)",
+   "value": "SEA"
+  },
+  "ship.port_discharge": {
+   "raw": "Jebel Ali",
+   "value": "AEJEA"
+  },
+  "ship.port_loading": {
+   "raw": "V.O. Chidambaranar Port, Tuticorin",
+   "value": "INTUT"
+  },
+  "ship.si_cutoff": {
+   "raw": "05 Jan 2027 10:00 IST",
+   "value": "2027-01-05T10:00:00+05:30"
+  },
+  "ship.vessel": {
+   "raw": "MV Gulf Pearl",
+   "value": "MV Gulf Pearl"
+  },
+  "ship.voyage": {
+   "raw": "208E",
+   "value": "208E"
+  },
+  "totals.cbm": {
+   "raw": "7.800 CBM",
+   "value": "7.8"
+  },
+  "totals.gross_kg": {
+   "raw": "1,230.000 KGS",
+   "value": "1230"
+  },
+  "totals.package_type": {
+   "raw": "Cartons",
+   "value": "Cartons"
+  },
+  "totals.packages": {
+   "raw": "100",
+   "value": 100
+  }
+ }
+}

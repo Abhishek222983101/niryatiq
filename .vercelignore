@@ -1,0 +1,16 @@
+# Upload only what the build needs. ml/ is 7+ GB (venv, data, artifacts); the site reads only ml/reports.
+/ml/*
+!/ml/reports
+.next
+.next-*
+test-results
+playwright-report
+.env
+.env.*
+!.env.example
+*.log
+/graft
+docs/screens
+archive
+tmp-shots
+.claude

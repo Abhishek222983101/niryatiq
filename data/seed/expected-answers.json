@@ -1,0 +1,87 @@
+{
+ "asOf": "2026-12-13",
+ "answers": [
+  {
+   "id": "ask-1",
+   "question": "What did we ship to Japan last year?",
+   "askQuery": {
+    "metric": "count",
+    "filters": {
+     "country": "JP",
+     "relative": "last_year"
+    }
+   },
+   "expect": {
+    "kind": "count",
+    "value": 6,
+    "extra": {
+     "totalQty": 59890,
+     "totalValueMinor": 27990720
+    }
+   }
+  },
+  {
+   "id": "ask-2",
+   "question": "Show every shipment to Thames Street Apparel that had a weight problem",
+   "askQuery": {
+    "metric": "list",
+    "filters": {
+     "buyer": "Thames Street Apparel",
+     "ruleId": "WGT-002"
+    }
+   },
+   "expect": {
+    "kind": "list",
+    "value": [
+     "SHP-002",
+     "SHP-005",
+     "SHP-007"
+    ]
+   }
+  },
+  {
+   "id": "ask-3",
+   "question": "How many T-shirts did we ship to the UK this year?",
+   "askQuery": {
+    "metric": "sum_qty",
+    "filters": {
+     "country": "GB",
+     "hsPrefix": "6109",
+     "relative": "this_year"
+    }
+   },
+   "expect": {
+    "kind": "sum",
+    "value": 6600
+   }
+  },
+  {
+   "id": "ask-4",
+   "question": "What is the total value of our shipments to Germany?",
+   "askQuery": {
+    "metric": "sum_value",
+    "filters": {
+     "country": "DE"
+    }
+   },
+   "expect": {
+    "kind": "sum",
+    "value": 47018140
+   }
+  },
+  {
+   "id": "ask-5",
+   "question": "How many shipments have we sent to Germany?",
+   "askQuery": {
+    "metric": "count",
+    "filters": {
+     "country": "DE"
+    }
+   },
+   "expect": {
+    "kind": "count",
+    "value": 6
+   }
+  }
+ ]
+}

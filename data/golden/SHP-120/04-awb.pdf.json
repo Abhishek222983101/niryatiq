@@ -1,0 +1,53 @@
+{
+ "file": "04-awb.pdf",
+ "shipment": "SHP-120",
+ "docType": "BKG",
+ "sha256": "ef8c7aec577aa9f9d1aedb83b35921ed08d39d71d09cb848a097f2bbd0fa2652",
+ "planted": [],
+ "facts": {
+  "ref.booking_no": {
+   "raw": "AWB-176-55012340",
+   "value": "AWB-176-55012340"
+  },
+  "ship.etd": {
+   "raw": "24 Dec 2026",
+   "value": "2026-12-24"
+  },
+  "ship.mode": {
+   "raw": "AIR (air freight)",
+   "value": "AIR"
+  },
+  "ship.port_discharge": {
+   "raw": "Narita Airport, Tokyo",
+   "value": "JPNRT"
+  },
+  "ship.port_loading": {
+   "raw": "Chennai",
+   "value": "INMAA"
+  },
+  "ship.si_cutoff": {
+   "raw": "23 Dec 2026 14:00 IST",
+   "value": "2026-12-23T14:00:00+05:30"
+  },
+  "ship.voyage": {
+   "raw": "AI 306",
+   "value": "AI 306"
+  },
+  "totals.cbm": {
+   "raw": "2.400 CBM",
+   "value": "2.4"
+  },
+  "totals.gross_kg": {
+   "raw": "1,200.000 KGS",
+   "value": "1200"
+  },
+  "totals.package_type": {
+   "raw": "Cartons",
+   "value": "Cartons"
+  },
+  "totals.packages": {
+   "raw": "24",
+   "value": 24
+  }
+ }
+}

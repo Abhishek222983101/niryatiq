@@ -1,0 +1,230 @@
+{
+ "key": "d3a6a53f59d7f5990f5d7883ecf181713ca9e2c1441529b29a411ed0e804e704",
+ "meta": {
+  "source": "oracle",
+  "note": "answers SHP-118/09-chk.pdf from its golden label",
+  "model": "openai/gpt-oss-120b",
+  "schemaName": "extract_chk",
+  "at": "2026-12-13T06:11:00.500Z"
+ },
+ "response": {
+  "docTypeCheck": "CHK",
+  "fields": {
+   "exporter__name": {
+    "raw": "Ramesh Exports",
+    "tokens": [
+     "t16",
+     "t17"
+    ]
+   },
+   "exporter__iec": {
+    "raw": "AABCR1234M",
+    "tokens": [
+     "t22"
+    ]
+   },
+   "exporter__gstin": {
+    "raw": "33AABCR1234M1Z5",
+    "tokens": [
+     "t26"
+    ]
+   },
+   "exporter__ad_code": {
+    "raw": "05100041234567",
+    "tokens": [
+     "t31"
+    ]
+   },
+   "supplier__name": {
+    "raw": "Sri Murugan Knitting Mills",
+    "tokens": [
+     "t38",
+     "t39",
+     "t40",
+     "t41"
+    ]
+   },
+   "supplier__gstin": {
+    "raw": "33AAFFS5678K1Z2",
+    "tokens": [
+     "t49"
+    ]
+   },
+   "ref__invoice_no": {
+    "raw": "EXP/118",
+    "tokens": [
+     "t20"
+    ]
+   },
+   "ref__invoice_date": {
+    "raw": "10/12/2026",
+    "tokens": [
+     "t24"
+    ]
+   },
+   "totals__currency": {
+    "raw": "USD",
+    "tokens": [
+     "t28"
+    ]
+   },
+   "totals__packages": {
+    "raw": "100",
+    "tokens": [
+     "t72"
+    ]
+   },
+   "totals__package_type": {
+    "raw": "Cartons",
+    "tokens": [
+     "t104"
+    ]
+   },
+   "totals__gross_kg": {
+    "raw": "1,840.000 KGS",
+    "tokens": [
+     "t109",
+     "t110"
+    ]
+   },
+   "totals__net_kg": {
+    "raw": "1,450.000 KGS",
+    "tokens": [
+     "t113",
+     "t114"
+    ]
+   },
+   "totals__cbm": {
+    "raw": "9.600 CBM",
+    "tokens": [
+     "t116",
+     "t117"
+    ]
+   },
+   "ship__port_loading": {
+    "raw": "INTUT - Tuticorin",
+    "tokens": [
+     "t45",
+     "t46",
+     "t47"
+    ]
+   },
+   "ship__port_discharge": {
+    "raw": "GBFXT - Felixstowe",
+    "tokens": [
+     "t53",
+     "t54",
+     "t55"
+    ]
+   },
+   "ship__country_destination": {
+    "raw": "United Kingdom",
+    "tokens": [
+     "t59",
+     "t60"
+    ]
+   },
+   "comp__schemes": {
+    "raw": "Drawback (DBK)",
+    "tokens": [
+     "t105",
+     "t106"
+    ]
+   }
+  },
+  "lines": [
+   {
+    "hs_code": {
+     "raw": "61091000",
+     "tokens": [
+      "t70"
+     ]
+    },
+    "description": {
+     "raw": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+     "tokens": [
+      "t71",
+      "t72",
+      "t73",
+      "t74",
+      "t75",
+      "t80",
+      "t81",
+      "t82",
+      "t83"
+     ]
+    },
+    "qty": {
+     "raw": "3,000",
+     "tokens": [
+      "t76"
+     ]
+    },
+    "uqc": {
+     "raw": "KGS",
+     "tokens": [
+      "t77"
+     ]
+    },
+    "unit_price": {
+     "raw": "3.40",
+     "tokens": [
+      "t78"
+     ]
+    },
+    "amount": {
+     "raw": "10,200.00",
+     "tokens": [
+      "t79"
+     ]
+    }
+   },
+   {
+    "hs_code": {
+     "raw": "61091000",
+     "tokens": [
+      "t70"
+     ]
+    },
+    "description": {
+     "raw": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM",
+     "tokens": [
+      "t71",
+      "t72",
+      "t73",
+      "t74",
+      "t75",
+      "t80",
+      "t96",
+      "t97",
+      "t98"
+     ]
+    },
+    "qty": {
+     "raw": "2,000",
+     "tokens": [
+      "t91"
+     ]
+    },
+    "uqc": {
+     "raw": "KGS",
+     "tokens": [
+      "t77"
+     ]
+    },
+    "unit_price": {
+     "raw": "3.40",
+     "tokens": [
+      "t78"
+     ]
+    },
+    "amount": {
+     "raw": "6,800.00",
+     "tokens": [
+      "t94"
+     ]
+    }
+   }
+  ]
+ }
+}

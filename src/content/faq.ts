@@ -1,0 +1,9 @@
+/** Straight answers, 60 words or fewer each (LANDING-SPEC §3 row 12). Honest lines; no claim here that a report does not back. */
+export const FAQ: { q: string; a: string }[] = [
+  { q: "Is this just OCR?", a: "No. OCR turns pixels into words. NiryatIQ then works out what each value means, ties it to the exact spot it was printed, compares it with every other paper of the shipment, and says which one is right and why. The comparing and the rules are plain code, not a language model." },
+  { q: "Does it file with customs?", a: "No. It prepares the shipping-bill data and the pack, checks it, and hands it to your customs broker as one structured package. The broker files on ICEGATE. We do not touch ICEGATE, the GST portal or any bank." },
+  { q: "What if the AI reads a value wrong?", a: "A value we cannot point at on the source is marked ungrounded and is never verified by itself. Every value opens its source, and nothing is generated or sent until a person has accepted the facts. Where two readers disagree on a photo, both readings are shown." },
+  { q: "How does it plug into XportPRO?", a: "Through an API: REST with an OpenAPI file, signed webhooks, one script tag for a panel inside your own screens, and four read-only tools for agents. The screens at /app use only that API, which is the proof that XportPRO could do the same." },
+  { q: "Which numbers are verified?", a: "Measured results come only from report files, and /proof shows them. Incentive rates and a few rules have no official source checked yet; they carry a verified:false badge wherever they appear, and /trust lists every one." },
+  { q: "Where is my data?", a: "This is a demo on demo data. No real customer papers are stored. Files and facts sit in one Postgres database; readings run on Groq's free tier from recorded answers; the HS model runs on our own laptop GPU. There is nothing to sign in to." },
+];

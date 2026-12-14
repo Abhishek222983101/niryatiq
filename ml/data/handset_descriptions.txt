@@ -1,0 +1,150 @@
+H001|Knitted pure wool winter scarf 70x180 cm, ladies
+H002|Men's knitted polyester blazer jacket, slim fit, jersey fabric
+H003|Women's viscose rayon knitted panties, pack of 3
+H004|Knitted cotton kitchen apron with pocket, adult size
+H005|Knitted viscose staple fibre work apron for hospital staff
+H006|Rain jacket made of PU-coated knitted fabric
+H007|Knitted mulberry silk kitchen apron
+H008|Women's knitted polyester co-ord set, top and trouser, 2 pcs
+H009|Ladies cotton knitted tights, opaque
+H010|Men's knitted silk swim trunks
+H011|Handloom pure silk woven scarf, hand rolled hem
+H012|Khadi hand-spun women's two-piece kurta set, woven
+H013|Men's woven cotton suit set, jacket and trouser, 2 piece
+H014|Disposable non-woven SMS surgical gown, sterile
+H015|Women's woven polyester printed shirt blouse
+H016|Cotton woven chadar sheet shawl for pilgrims
+H017|Polyester woven shoulder pads for jackets
+H018|Detachable woven hood liner for jackets
+H019|Jute fabric tent canopy for exhibitions
+H020|Hand block printed cotton dress material suit piece, unstitched
+H021|Cotton woven pillow cover slips 18x28 inch
+H022|Knitted cotton jersey bed sheet set
+H023|Handloom cotton terry bath towel 70x140 cm
+H024|Dyed cotton woven saree fabric with gold zari border, 220 gsm
+H025|Combed cotton two-fold plied yarn, 95 to 120 Nm, on cones
+H026|Carded open-end cotton single yarn, 43 to 52 Nm, cones
+H027|Bleached cotton voile fabric, plain weave, 60 gsm
+H028|Printed cotton cambric woven fabric 130 gsm, plain weave
+H029|Woven fabric, polyester filament and cotton blend, 40 percent polyester, bleached
+H030|Greige woven fabric of 100% polypropylene filament yarn
+H031|Printed nylon high tenacity woven upholstery fabric
+H032|Printed woven fabric of acrylic staple fibre blended with wool
+H033|Yarn-dyed woven fabric, viscose staple blend with polyester filament
+H034|Rough uncut agate semi-precious stones, loose, for lapidary
+H035|Polished loose natural emeralds, cabochon cut, not set
+H036|Platinum ring with gemstones, finished jewellery
+H037|Platinum crucible for laboratory use
+H038|Cut and polished loose garnet gemstones, not mounted
+H039|Spinning frame spindle bolster assembly, spare for cotton spinning
+H040|Fabric coating and impregnating machine for textile rolls
+H041|Spare parts for rammer and tamping compactor machine
+H042|Passenger elevator lift, 8 persons, complete with car
+H043|Hot and cold combination steel rolling mill
+H044|Towable diesel reciprocating air compressor on wheels, 185 cfm
+H045|Rotavator blades, spare for tractor cultivation
+H046|Web offset printing press, reel-fed, for newspapers
+H047|Hand-operated large diameter knitting machine for woollens
+H048|Crankshaft for industrial sewing machine, steel
+H049|Horizontal band saw machine for cutting metal bars
+H050|Carton box folding and making machine for paperboard
+H051|DVD player, home video disc player with HDMI
+H052|Incandescent filament bulb 40W for households, low price
+H053|Laboratory electric resistance muffle furnace
+H054|Spare parts for traffic signal controller, lens housing
+H055|LCD display cell module without driver circuits for televisions
+H056|Rubber insulated aluminium winding wire for motor coils
+H057|Electromagnetic power relay, 230V AC coil, DIN rail
+H058|Replacement ear cushions and drivers for headphones
+H059|Three-phase slip ring induction motor 110 kW
+H060|Colour light signal for railway station
+H061|Large diameter SAW line pipe for oil and gas pipeline, API 5L
+H062|Cold drawn seamless alloy steel boiler tubes, round
+H063|Domestic LPG four-burner gas cooktop, steel
+H064|Mild steel storage tank 5000 litre, fabricated
+H065|Galvanised steel drop rods for roof structure
+H066|ERW steel line pipe for gas pipeline, longitudinally welded
+H067|Tinplate food cans for crimping, 5 litre
+H068|Antacid tablets in retail strips of 10, branded
+H069|Azithromycin 500 mg tablets, blister packs for retail
+H070|DPT combined vaccine vials for children's immunisation
+H071|Heparin sodium for pharmaceutical use, bulk
+H072|Bulk medicament formulation in drums, not for retail sale
+H073|Caprolactam flakes, nylon-6 grade
+H074|Hydroxycitronellal fragrance chemical
+H075|Ethyl benzene industrial solvent in tanker
+H076|R-22 refrigerant gas in cylinders
+H077|Fermented black tea bags, 250 g retail box
+H078|Chicory and coffee blend, instant coffee substitute
+H079|Ground mace spice powder in jars
+H080|Green tea leaves in 10 kg bulk bags
+H081|Celery seeds, cleaned, bagged
+H082|Parboiled basmati rice 1121, milled, 25 kg bags
+H083|Ragi finger millet grain for food use
+H084|Triticale grain, certified seed
+H085|Fresh radicchio chicory heads, chilled
+H086|Frozen mixed vegetables, peas carrot beans, 1 kg packs
+H087|Fresh gherkin cucumbers, chilled, 10 kg cartons
+H088|Fresh litchi fruit, boxed
+H089|Mixed dried fruits and nuts pack, cashew raisin almond
+H090|Fresh mulberries chilled, punnets
+H091|Fresh strawberries in punnets, air freight
+H092|Frozen whole bluefin tuna, gutted
+H093|Frozen headless vannamei shrimp, shell-on, 1 kg block
+H094|Dried salted bombil fish, sun dried
+H095|Dried shark fins, cut
+H096|Fresh chilled chicken leg quarters
+H097|Glucose syrup liquid with 30 percent fructose content
+H098|Raw cane sugar brown, ICUMSA 1200, bulk
+H099|Eggless mayonnaise and salad dressing jars
+H100|Ready to chew paan churna digestive mix
+H101|Herbal coconut hair oil 200 ml bottles
+H102|Capsicum oleoresin spice extract concentrate
+H103|Mentha arvensis essential oil, dementholised
+H104|Rigid laminated PVC sheets for furniture
+H105|Alkylphenol formaldehyde resin granules for rubber
+H106|Polyvinyl butyral interlayer film for laminated glass
+H107|PVC elbows and couplings for plumbing pipes
+H108|Cellulose acetate film sheets, plain, non-adhesive
+H109|Butyl rubber inner tube for motorcycle tyre
+H110|Vulcanised rubber elastic cord, uncovered
+H111|Tanned python snake skins, crust
+H112|Chamois leather for car cleaning
+H113|Padded leather cricket batting gloves
+H114|Hard-shell polycarbonate trolley suitcase
+H115|Plastic card holder wallet for pocket
+H116|Ladies PU leatherette handbag with shoulder strap
+H117|Handmade leather Kolhapuri chappals, open toe
+H118|Fabric slippers with textile uppers and cloth sole
+H119|Moulded PVC gumboots, waterproof, one-piece
+H120|Rubber ankle boots, moulded
+H121|Concrete cement building blocks 6 inch
+H122|Rockwool insulation slabs, bulk
+H123|Porcelain decorative wall plates
+H124|Ceramic fibre blanket for refractory insulation
+H125|Clay earthen kulhad cups for tea
+H126|Pressed glass signal lens blank for lantern
+H127|Toughened glass side window for trucks
+H128|Hot rolled 304 stainless steel sheet 2.5 mm, 1250 mm wide, cut lengths
+H129|Mild steel round billets, low carbon
+H130|Ferro phosphorus lumps for steelmaking
+H131|High carbon non-alloy steel ingots
+H132|Aluminium EC grade wire rod in coils
+H133|Aluminium low pressure LPG gas cylinder
+H134|Diesel SUV 2.2 litre passenger car, new
+H135|Camping caravan trailer, towable
+H136|Electric minibus for 10 or more passengers, battery powered
+H137|Electric moped scooter with pedals, battery
+H138|Motorcycle sidecar attachment, steel body
+H139|Applanation tonometer for measuring eye pressure
+H140|Automatic photographic film processing machine, roll
+H141|CR-39 plastic ophthalmic spectacle lenses, unmounted
+H142|Orthopaedic surgical bone chisels and osteotomes
+H143|LED illuminated name plate sign board
+H144|Metal furniture legs and fittings for tables
+H145|Wooden chair legs and backrests, spare
+H146|Fibreglass water slide ride for water park
+H147|Fluorspar lumps 90% CaF2 metallurgical grade
+H148|Pumice stone lumps for cosmetics and abrasives
+H149|Toluene industrial solvent, drum
+H150|Industrial gear oil lubricant with 85 percent mineral oil

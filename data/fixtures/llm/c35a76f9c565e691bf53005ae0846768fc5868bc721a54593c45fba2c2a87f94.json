@@ -1,0 +1,350 @@
+{
+ "key": "c35a76f9c565e691bf53005ae0846768fc5868bc721a54593c45fba2c2a87f94",
+ "meta": {
+  "source": "oracle",
+  "note": "answers SHP-118/02-ci.pdf from its golden label",
+  "model": "openai/gpt-oss-120b",
+  "schemaName": "extract_ci",
+  "at": "2026-12-13T06:10:58.967Z"
+ },
+ "response": {
+  "docTypeCheck": "CI",
+  "fields": {
+   "exporter__name": {
+    "raw": "Ramesh Exports",
+    "tokens": [
+     "t6",
+     "t7"
+    ]
+   },
+   "exporter__address": {
+    "raw": "14 Kumaran Road, Tiruppur 641601, Tamil Nadu, India",
+    "tokens": [
+     "t11",
+     "t12",
+     "t13",
+     "t14",
+     "t15",
+     "t16",
+     "t17",
+     "t18"
+    ]
+   },
+   "exporter__iec": {
+    "raw": "AABCR1234M",
+    "tokens": [
+     "t24"
+    ]
+   },
+   "exporter__gstin": {
+    "raw": "33AABCR1234M1Z5",
+    "tokens": [
+     "t26"
+    ]
+   },
+   "buyer__name": {
+    "raw": "Thames Street Apparel Ltd",
+    "tokens": [
+     "t43",
+     "t44",
+     "t45",
+     "t46"
+    ]
+   },
+   "buyer__address": {
+    "raw": "22 Commercial Road, London E1 1LN, United Kingdom",
+    "tokens": [
+     "t51",
+     "t52",
+     "t53",
+     "t54",
+     "t55",
+     "t56",
+     "t57",
+     "t58"
+    ]
+   },
+   "buyer__country": {
+    "raw": "United Kingdom",
+    "tokens": [
+     "t57",
+     "t58"
+    ]
+   },
+   "consignee__name": {
+    "raw": "Thames Street Apparel Ltd",
+    "tokens": [
+     "t43",
+     "t44",
+     "t45",
+     "t46"
+    ]
+   },
+   "consignee__address": {
+    "raw": "22 Commercial Road, London E1 1LN, United Kingdom",
+    "tokens": [
+     "t51",
+     "t52",
+     "t53",
+     "t54",
+     "t55",
+     "t56",
+     "t57",
+     "t58"
+    ]
+   },
+   "notify__name": {
+    "raw": "Thames Logistics UK Ltd",
+    "tokens": [
+     "t71",
+     "t72",
+     "t73",
+     "t74"
+    ]
+   },
+   "ref__invoice_no": {
+    "raw": "EXP/118",
+    "tokens": [
+     "t10"
+    ]
+   },
+   "ref__invoice_date": {
+    "raw": "10 Dec 2026",
+    "tokens": [
+     "t20",
+     "t21",
+     "t22"
+    ]
+   },
+   "ref__po_no": {
+    "raw": "TSA-PO-7781",
+    "tokens": [
+     "t29"
+    ]
+   },
+   "ref__po_date": {
+    "raw": "18 Nov 2026",
+    "tokens": [
+     "t31",
+     "t32",
+     "t33"
+    ]
+   },
+   "ref__lc_no": {
+    "raw": "ALB/LC/26/0912",
+    "tokens": [
+     "t36"
+    ]
+   },
+   "totals__qty": {
+    "raw": "5,000",
+    "tokens": [
+     "t157"
+    ]
+   },
+   "totals__amount": {
+    "raw": "16,600.00",
+    "tokens": [
+     "t158"
+    ]
+   },
+   "totals__currency": {
+    "raw": "USD",
+    "tokens": [
+     "t107"
+    ]
+   },
+   "totals__packages": {
+    "raw": "100 cartons",
+    "tokens": [
+     "t164",
+     "t165"
+    ]
+   },
+   "totals__gross_kg": {
+    "raw": "1,480.000 KGS",
+    "tokens": [
+     "t176",
+     "t177"
+    ]
+   },
+   "terms__incoterm": {
+    "raw": "FOB Tuticorin",
+    "tokens": [
+     "t83",
+     "t84"
+    ]
+   },
+   "terms__incoterm_place": {
+    "raw": "Tuticorin",
+    "tokens": [
+     "t80"
+    ]
+   },
+   "terms__payment": {
+    "raw": "By irrevocable Letter of Credit at sight",
+    "tokens": [
+     "t92",
+     "t93",
+     "t94",
+     "t95",
+     "t96",
+     "t97",
+     "t98"
+    ]
+   },
+   "ship__port_loading": {
+    "raw": "Tuticorin",
+    "tokens": [
+     "t80"
+    ]
+   },
+   "ship__port_discharge": {
+    "raw": "Felixstowe, United Kingdom",
+    "tokens": [
+     "t88",
+     "t89",
+     "t90"
+    ]
+   },
+   "ship__country_destination": {
+    "raw": "United Kingdom",
+    "tokens": [
+     "t57",
+     "t58"
+    ]
+   },
+   "comp__origin_country": {
+    "raw": "India",
+    "tokens": [
+     "t18"
+    ]
+   },
+   "comp__igst_mode": {
+    "raw": "Supply meant for export on payment of IGST",
+    "tokens": [
+     "t166",
+     "t167",
+     "t168",
+     "t169",
+     "t170",
+     "t171",
+     "t172",
+     "t173"
+    ]
+   },
+   "comp__lut_ref": {
+    "raw": null,
+    "tokens": []
+   }
+  },
+  "lines": [
+   {
+    "style_no": {
+     "raw": "TS-180-WHT",
+     "tokens": [
+      "t123"
+     ]
+    },
+    "description": {
+     "raw": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+     "tokens": [
+      "t124",
+      "t125",
+      "t126",
+      "t127",
+      "t128",
+      "t129",
+      "t135",
+      "t136",
+      "t137",
+      "t138"
+     ]
+    },
+    "hs_code": {
+     "raw": "6109.10.00",
+     "tokens": [
+      "t130"
+     ]
+    },
+    "qty": {
+     "raw": "3,000",
+     "tokens": [
+      "t131"
+     ]
+    },
+    "uqc": {
+     "raw": "PCS",
+     "tokens": [
+      "t132"
+     ]
+    },
+    "unit_price": {
+     "raw": "3.40",
+     "tokens": [
+      "t133"
+     ]
+    },
+    "amount": {
+     "raw": "10,200.00",
+     "tokens": [
+      "t134"
+     ]
+    }
+   },
+   {
+    "style_no": {
+     "raw": "TS-180-NVY",
+     "tokens": [
+      "t140"
+     ]
+    },
+    "description": {
+     "raw": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM",
+     "tokens": [
+      "t124",
+      "t125",
+      "t126",
+      "t127",
+      "t128",
+      "t129",
+      "t135",
+      "t153",
+      "t154",
+      "t155"
+     ]
+    },
+    "hs_code": {
+     "raw": "6109.10.00",
+     "tokens": [
+      "t130"
+     ]
+    },
+    "qty": {
+     "raw": "2,000",
+     "tokens": [
+      "t148"
+     ]
+    },
+    "uqc": {
+     "raw": "PCS",
+     "tokens": [
+      "t132"
+     ]
+    },
+    "unit_price": {
+     "raw": "3.20",
+     "tokens": [
+      "t150"
+     ]
+    },
+    "amount": {
+     "raw": "6,400.00",
+     "tokens": [
+      "t151"
+     ]
+    }
+   }
+  ]
+ }
+}

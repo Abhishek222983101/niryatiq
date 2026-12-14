@@ -1,0 +1,54 @@
+{
+ "ref": "SHP-119",
+ "control": false,
+ "planted": [
+  {
+   "id": "B1",
+   "rule": "DOC-003",
+   "severity": "blocker",
+   "docs": [
+    "02-ci.pdf"
+   ],
+   "factKeys": [
+    "comp.igst_mode"
+   ],
+   "note": "invoice carries no LUT / IGST endorsement"
+  },
+  {
+   "id": "B2",
+   "rule": "SCH-003",
+   "severity": "warning",
+   "docs": [
+    "05-bkg.pdf"
+   ],
+   "factKeys": [
+    "ship.etd"
+   ],
+   "note": "sailing 6 Jan 2027, so the LEO falls after 31 Dec 2026 when RoDTEP lapses (derived from dates, not a mutation)"
+  },
+  {
+   "id": "B3",
+   "rule": "CHA-001",
+   "severity": "blocker",
+   "docs": [
+    "06-chk.pdf"
+   ],
+   "factKeys": [
+    "lines[0].uqc"
+   ],
+   "note": "CHA checklist UQC KGS instead of NOS (13 Dec: SHP-119 gets its own CHA round)"
+  },
+  {
+   "id": "B4",
+   "rule": "SCH-001",
+   "severity": "blocker",
+   "docs": [
+    "06-chk.pdf"
+   ],
+   "factKeys": [
+    "comp.schemes"
+   ],
+   "note": "RoDTEP claim line missing on the CHA checklist"
+  }
+ ]
+}

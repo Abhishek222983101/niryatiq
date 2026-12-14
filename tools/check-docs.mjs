@@ -6,9 +6,9 @@ const root = process.env.CLAUDE_PROJECT_DIR || process.cwd();
 
 const required = [
   'docs/00-START-HERE.md',
-  'docs/01-BUSINESS/BUSINESS-CONTEXT.md',
+  'docs/03-SYSTEM/TRD.md',
   'docs/01-BUSINESS/DEEP-CONTEXT.md',
-  'docs/01-BUSINESS/DOMAIN-CHECKLIST.md',
+  'docs/03-SYSTEM/SPEC.md',
   'docs/02-PRODUCT/PRD.md',
   'docs/02-PRODUCT/WORKFLOWS.md',
   'docs/03-SYSTEM/SYSTEM-ARCHITECTURE.md',

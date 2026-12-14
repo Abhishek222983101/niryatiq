@@ -1,0 +1,142 @@
+{
+ "key": "36a239d9117cfee770ef022aab3f09be12f6eb709dd7a6b741a2c672df3b253d",
+ "meta": {
+  "source": "oracle",
+  "note": "answers CTRL-3/01-po.eml from its golden label",
+  "model": "openai/gpt-oss-120b",
+  "schemaName": "extract_po",
+  "at": "2026-12-13T06:11:00.998Z"
+ },
+ "response": {
+  "docTypeCheck": "PO",
+  "fields": {
+   "buyer__name": {
+    "raw": "Hudson Fasteners Inc",
+    "tokens": [
+     "t20",
+     "t21",
+     "t22"
+    ]
+   },
+   "buyer__address": {
+    "raw": "55 Water Street, New York NY 10041, United States",
+    "tokens": [
+     "t23",
+     "t24",
+     "t25",
+     "t26",
+     "t27",
+     "t28",
+     "t29",
+     "t30",
+     "t31"
+    ]
+   },
+   "buyer__country": {
+    "raw": "United States",
+    "tokens": [
+     "t30",
+     "t31"
+    ]
+   },
+   "ref__po_no": {
+    "raw": "HF-9902",
+    "tokens": [
+     "t15"
+    ]
+   },
+   "ref__po_date": {
+    "raw": "05-Nov-26",
+    "tokens": [
+     "t18"
+    ]
+   },
+   "totals__currency": {
+    "raw": "USD",
+    "tokens": [
+     "t48",
+     "t49"
+    ]
+   },
+   "terms__incoterm": {
+    "raw": "FCA Chennai Air",
+    "tokens": [
+     "t53",
+     "t54",
+     "t55"
+    ]
+   },
+   "terms__incoterm_place": {
+    "raw": "Chennai Air",
+    "tokens": [
+     "t54",
+     "t55"
+    ]
+   },
+   "terms__payment": {
+    "raw": "T/T in advance",
+    "tokens": [
+     "t57",
+     "t58",
+     "t59"
+    ]
+   },
+   "ship__port_loading": {
+    "raw": "Chennai",
+    "tokens": [
+     "t54"
+    ]
+   },
+   "ship__port_discharge": {
+    "raw": "New York",
+    "tokens": [
+     "t26",
+     "t27"
+    ]
+   }
+  },
+  "lines": [
+   {
+    "style_no": {
+     "raw": "BOLT-M10X50-A2",
+     "tokens": [
+      "t37"
+     ]
+    },
+    "description": {
+     "raw": "Stainless steel hex bolts M10x50, A2-70",
+     "tokens": [
+      "t38",
+      "t39",
+      "t40",
+      "t41",
+      "t42",
+      "t43",
+      "t44"
+     ]
+    },
+    "qty": {
+     "raw": "12,000",
+     "tokens": [
+      "t45",
+      "t46"
+     ]
+    },
+    "uqc": {
+     "raw": "pcs",
+     "tokens": [
+      "t47"
+     ]
+    },
+    "unit_price": {
+     "raw": "USD 0.14",
+     "tokens": [
+      "t48",
+      "t49",
+      "t50"
+     ]
+    }
+   }
+  ]
+ }
+}

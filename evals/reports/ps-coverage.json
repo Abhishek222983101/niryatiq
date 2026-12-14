@@ -1,0 +1,1233 @@
+{
+  "schema": "ps-coverage/v1",
+  "status": "final",
+  "generatedAt": "2026-12-13T02:01:37.619Z",
+  "command": "pnpm eval:coverage",
+  "source": "docs/07-FINALE/09-PS-LINE-BY-LINE.md + docs/02-PRODUCT/PRD.md §9",
+  "totals": {
+    "lines": 32,
+    "proven": 28,
+    "tested": 4,
+    "failing": 0,
+    "testsPassed": 688,
+    "testsFailed": 0,
+    "testFiles": 44,
+    "suitePassed": 920,
+    "suiteFailed": 0,
+    "suiteFiles": 64
+  },
+  "modules": {
+    "archivist": {
+      "passed": 48,
+      "failed": 0,
+      "files": 3
+    },
+    "clerk": {
+      "passed": 31,
+      "failed": 0,
+      "files": 7
+    },
+    "core": {
+      "passed": 58,
+      "failed": 0,
+      "files": 5
+    },
+    "canon": {
+      "passed": 275,
+      "failed": 0,
+      "files": 2
+    },
+    "db": {
+      "passed": 22,
+      "failed": 0,
+      "files": 2
+    },
+    "examiner": {
+      "passed": 72,
+      "failed": 0,
+      "files": 4
+    },
+    "dispatcher": {
+      "passed": 134,
+      "failed": 0,
+      "files": 10
+    },
+    "fixtures": {
+      "passed": 29,
+      "failed": 0,
+      "files": 2
+    },
+    "llm": {
+      "passed": 20,
+      "failed": 0,
+      "files": 1
+    },
+    "mailroom": {
+      "passed": 37,
+      "failed": 0,
+      "files": 6
+    },
+    "platform": {
+      "passed": 58,
+      "failed": 0,
+      "files": 6
+    },
+    "reader": {
+      "passed": 90,
+      "failed": 0,
+      "files": 11
+    },
+    "customs": {
+      "passed": 46,
+      "failed": 0,
+      "files": 5
+    }
+  },
+  "lines": [
+    {
+      "id": "E1.1",
+      "group": "outputs",
+      "ps": "AI-based extraction from PDF",
+      "built": "Digital PDFs read with the text layer and a box for every value.",
+      "see": "/app/s/SHP-118?tab=documents",
+      "status": "proven",
+      "passed": 24,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/reader/pdf.test.ts",
+          "passed": 6,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/reader/ground.test.ts",
+          "passed": 18,
+          "failed": 0
+        }
+      ],
+      "e2e": [],
+      "report": null,
+      "features": [
+        {
+          "id": "F-06",
+          "desc": "Digital PDF text with coordinates",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "E1.2",
+      "group": "outputs",
+      "ps": "…from Excel",
+      "built": "Packing lists read cell by cell: sheets, merged cells, carton ranges.",
+      "see": "/app/s/SHP-118?tab=documents",
+      "status": "proven",
+      "passed": 6,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/reader/xlsx.test.ts",
+          "passed": 6,
+          "failed": 0
+        }
+      ],
+      "e2e": [],
+      "report": null,
+      "features": [
+        {
+          "id": "F-07",
+          "desc": "Excel: sheets, merged cells, carton ranges",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "E1.3",
+      "group": "outputs",
+      "ps": "…from scanned documents",
+      "built": "A phone photo of the supplier bill is levelled and read, values boxed on the image.",
+      "see": "/app/s/SHP-118?tab=documents",
+      "status": "tested",
+      "passed": 5,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/reader/scan.test.ts",
+          "passed": 5,
+          "failed": 0
+        }
+      ],
+      "e2e": [],
+      "report": null,
+      "features": [
+        {
+          "id": "F-08",
+          "desc": "Scan: OCR + vision, disagreement shown",
+          "passes": false
+        }
+      ],
+      "note": "OCR gives the word boxes and the model reads the values; a value the OCR words do not contain is flagged and never trusted. Showing both readings side by side as a close match (FR-08) was cut at H+6, so F-08 stays open."
+    },
+    {
+      "id": "E1.4",
+      "group": "outputs",
+      "ps": "…and emails",
+      "built": "A forwarded buyer email becomes the order: body without quotes or signature, attachments split out.",
+      "see": "/app/inbox",
+      "status": "proven",
+      "passed": 12,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/reader/email.test.ts",
+          "passed": 5,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/mailroom/pipeline.test.ts",
+          "passed": 7,
+          "failed": 0
+        }
+      ],
+      "e2e": [],
+      "report": null,
+      "features": [
+        {
+          "id": "F-01",
+          "desc": "Email intake: body + attachments become documents",
+          "passes": true
+        },
+        {
+          "id": "F-09",
+          "desc": "Email body without quotes/signature, order lines",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "E2",
+      "group": "outputs",
+      "ps": "Automatic identification of buyer, seller, product, HS code, quantity, price, currency and shipment details",
+      "built": "All eight groups read into one record; buyer, consignee and notify party kept apart.",
+      "see": "/app/s/SHP-118",
+      "status": "proven",
+      "passed": 288,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/reader/entities.test.ts",
+          "passed": 13,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/canon/fields.test.ts",
+          "passed": 71,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/canon/normalise.test.ts",
+          "passed": 204,
+          "failed": 0
+        }
+      ],
+      "e2e": [],
+      "report": null,
+      "features": [
+        {
+          "id": "F-11",
+          "desc": "Normalised values with raw shown",
+          "passes": true
+        },
+        {
+          "id": "F-12",
+          "desc": "Eight entity groups identified",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "E3",
+      "group": "outputs",
+      "ps": "Intelligent comparison of PO, commercial invoices, packing lists and shipping instructions",
+      "built": "Every fact on every paper side by side, line items aligned across documents, one verdict per cell.",
+      "see": "/app/s/SHP-118",
+      "status": "proven",
+      "passed": 32,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/examiner/engine.test.ts",
+          "passed": 23,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/core/facts.test.ts",
+          "passed": 9,
+          "failed": 0
+        }
+      ],
+      "e2e": [
+        "tests/e2e/workspace.spec.ts"
+      ],
+      "report": null,
+      "features": [
+        {
+          "id": "F-13",
+          "desc": "Line alignment across PO/CI/PL/SI",
+          "passes": true
+        },
+        {
+          "id": "F-14",
+          "desc": "Verdict matrix (Match/Close/No match/Unavailable)",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "E4",
+      "group": "outputs",
+      "ps": "Identification of missing information and inconsistent quantities, weights, prices",
+      "built": "22 rules in four classes (missing, quantity, weight, price) and more; each planted mistake is caught.",
+      "see": "/app/s/SHP-118?tab=findings",
+      "status": "proven",
+      "passed": 34,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/examiner/rules.test.ts",
+          "passed": 34,
+          "failed": 0
+        }
+      ],
+      "e2e": [],
+      "report": "findings",
+      "features": [
+        {
+          "id": "F-15",
+          "desc": "Rule catalogue incl. missing/qty/weight/price",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "E5",
+      "group": "outputs",
+      "ps": "AI-powered correction suggestions",
+      "built": "Each problem says which paper is right and why, what it costs in rupees or days; one click accepts and the check re-runs.",
+      "see": "/app/s/SHP-118?tab=findings",
+      "status": "proven",
+      "passed": 15,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/examiner/decision.test.ts",
+          "passed": 13,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/examiner/concurrency.test.ts",
+          "passed": 2,
+          "failed": 0
+        }
+      ],
+      "e2e": [
+        "tests/e2e/hero.spec.ts"
+      ],
+      "report": null,
+      "features": [
+        {
+          "id": "F-16",
+          "desc": "Why it matters with Rs/delay + source",
+          "passes": true
+        },
+        {
+          "id": "F-17",
+          "desc": "Suggestion with authority + alternatives",
+          "passes": true
+        },
+        {
+          "id": "F-18",
+          "desc": "Accept/override/dismiss updates facts and re-checks < 2 s",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "E6",
+      "group": "outputs",
+      "ps": "Automatic generation of export documents from verified shipment information",
+      "built": "Locked while a blocker is open; then 10 documents from the one record, checked back with 0 differences.",
+      "see": "/app/s/SHP-118/pack",
+      "status": "proven",
+      "passed": 18,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/clerk/gate.test.ts",
+          "passed": 4,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/clerk/pack.test.ts",
+          "passed": 8,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/clerk/generate.test.ts",
+          "passed": 4,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/clerk/exchange.test.ts",
+          "passed": 2,
+          "failed": 0
+        }
+      ],
+      "e2e": [
+        "tests/e2e/hero.spec.ts"
+      ],
+      "report": null,
+      "features": [
+        {
+          "id": "F-24",
+          "desc": "Generation blocked while blockers are open",
+          "passes": true
+        },
+        {
+          "id": "F-25",
+          "desc": "Pack of >= 8 documents equal to the truth record",
+          "passes": true
+        },
+        {
+          "id": "F-26",
+          "desc": "Exchange package with manifest, hashes, evidence",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "E7.1",
+      "group": "outputs",
+      "ps": "An intelligent document repository",
+      "built": "Originals, every reading, findings, approvals and fact versions kept; the audit log is append-only.",
+      "see": "/app/s/SHP-118?tab=timeline",
+      "status": "proven",
+      "passed": 13,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/core/audit.test.ts",
+          "passed": 4,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/core/facts.test.ts",
+          "passed": 9,
+          "failed": 0
+        }
+      ],
+      "e2e": [],
+      "report": null,
+      "features": [
+        {
+          "id": "F-33",
+          "desc": "Repository: originals, versions, append-only audit",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "E7.2",
+      "group": "outputs",
+      "ps": "…with search",
+      "built": "Keyword, filters and meaning; questions in plain words become a checked query with the rows shown.",
+      "see": "/app/ask",
+      "status": "proven",
+      "passed": 36,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/archivist/search.test.ts",
+          "passed": 16,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/archivist/ask.test.ts",
+          "passed": 20,
+          "failed": 0
+        }
+      ],
+      "e2e": [
+        "tests/e2e/ask.spec.ts"
+      ],
+      "report": null,
+      "features": [
+        {
+          "id": "F-34",
+          "desc": "Search: keyword + filters + semantic",
+          "passes": true
+        },
+        {
+          "id": "F-35",
+          "desc": "Ask: question -> validated filter -> SQL -> answer",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "E7.3",
+      "group": "outputs",
+      "ps": "…and historical reference",
+      "built": "Past shipments to the same buyer pre-fill the new one and flag what looks unusual.",
+      "see": "/app?new=1",
+      "status": "proven",
+      "passed": 19,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/archivist/history.test.ts",
+          "passed": 12,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/fixtures/history.test.ts",
+          "passed": 7,
+          "failed": 0
+        }
+      ],
+      "e2e": [],
+      "report": null,
+      "features": [
+        {
+          "id": "F-36",
+          "desc": "History pre-fill + anomaly flags",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "R0",
+      "group": "problem",
+      "ps": "How might we develop",
+      "built": "Working and deployed: every step of the demo is clickable on the live site, not slides.",
+      "see": "/app?tour=1",
+      "status": "proven",
+      "passed": 0,
+      "failed": 0,
+      "tests": [],
+      "e2e": [
+        "tests/e2e/hero.spec.ts",
+        "tests/e2e/landing.spec.ts"
+      ],
+      "report": null,
+      "features": [
+        {
+          "id": "F-44",
+          "desc": "Live updates within 2 s",
+          "passes": true
+        },
+        {
+          "id": "F-45",
+          "desc": "Landing + /proof numbers only from reports",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "R1",
+      "group": "problem",
+      "ps": "AI-powered",
+      "built": "Models read messy papers and classify HS codes; code does every comparison and every sum.",
+      "see": "/proof#extraction",
+      "status": "proven",
+      "passed": 28,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/reader/llm.test.ts",
+          "passed": 13,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/reader/merge.test.ts",
+          "passed": 8,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/customs/hs.test.ts",
+          "passed": 7,
+          "failed": 0
+        }
+      ],
+      "e2e": [],
+      "report": "extraction",
+      "features": [
+        {
+          "id": "F-10",
+          "desc": "Extraction with evidence and grounding",
+          "passes": true
+        },
+        {
+          "id": "F-20",
+          "desc": "HS suggestion from niryat-hs-v1 with abstain + fallback",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "R2",
+      "group": "problem",
+      "ps": "assistant (the human decides)",
+      "built": "Nothing verified changes and nothing goes out without an approval; text inside documents never steers the AI.",
+      "see": "/app/s/SHP-118?tab=findings",
+      "status": "proven",
+      "passed": 28,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/core/approvals.test.ts",
+          "passed": 12,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/reader/injection.test.ts",
+          "passed": 4,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/dispatcher/actions.test.ts",
+          "passed": 12,
+          "failed": 0
+        }
+      ],
+      "e2e": [],
+      "report": null,
+      "features": [
+        {
+          "id": "F-19",
+          "desc": "No verified fact or outside action without approval",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "R3",
+      "group": "problem",
+      "ps": "that understands",
+      "built": "Values normalised with the raw text kept: “Nhava Sheva” is INNSA, 1,840.000 is 1840 kg.",
+      "see": "/app/s/SHP-118",
+      "status": "proven",
+      "passed": 212,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/canon/normalise.test.ts",
+          "passed": 204,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/mailroom/classify.test.ts",
+          "passed": 8,
+          "failed": 0
+        }
+      ],
+      "e2e": [],
+      "report": null,
+      "features": [
+        {
+          "id": "F-04",
+          "desc": "Document type with confidence; confirm below 0.70",
+          "passes": true
+        },
+        {
+          "id": "F-11",
+          "desc": "Normalised values with raw shown",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "R4",
+      "group": "problem",
+      "ps": "buyer orders",
+      "built": "The order usually arrives as an email body; it is read into order lines and filed to the shipment by PO number.",
+      "see": "/app/inbox",
+      "status": "proven",
+      "passed": 14,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/reader/email.test.ts",
+          "passed": 5,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/mailroom/file.test.ts",
+          "passed": 9,
+          "failed": 0
+        }
+      ],
+      "e2e": [],
+      "report": null,
+      "features": [
+        {
+          "id": "F-01",
+          "desc": "Email intake: body + attachments become documents",
+          "passes": true
+        },
+        {
+          "id": "F-05",
+          "desc": "File documents to a shipment by references",
+          "passes": true
+        },
+        {
+          "id": "F-09",
+          "desc": "Email body without quotes/signature, order lines",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "R5",
+      "group": "problem",
+      "ps": "invoices",
+      "built": "Commercial invoice, GST tax invoice and proforma read; the invoice number is tied across them (DOC-002).",
+      "see": "/app/s/SHP-118?tab=findings",
+      "status": "proven",
+      "passed": 34,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/examiner/rules.test.ts",
+          "passed": 34,
+          "failed": 0
+        }
+      ],
+      "e2e": [],
+      "report": null,
+      "features": [
+        {
+          "id": "F-15",
+          "desc": "Rule catalogue incl. missing/qty/weight/price",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "R6",
+      "group": "problem",
+      "ps": "packing lists",
+      "built": "Excel packing lists with merged cells and carton ranges, each value tied to its cell (H14).",
+      "see": "/app/s/SHP-118?tab=documents",
+      "status": "proven",
+      "passed": 6,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/reader/xlsx.test.ts",
+          "passed": 6,
+          "failed": 0
+        }
+      ],
+      "e2e": [
+        "tests/e2e/workspace.spec.ts"
+      ],
+      "report": null,
+      "features": [
+        {
+          "id": "F-07",
+          "desc": "Excel: sheets, merged cells, carton ranges",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "R7",
+      "group": "problem",
+      "ps": "supplier documents",
+      "built": "The supplier's bill is read and its GSTIN and invoice number carried to the shipment.",
+      "see": "/app/s/SHP-118?tab=documents",
+      "status": "tested",
+      "passed": 39,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/reader/scan.test.ts",
+          "passed": 5,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/examiner/rules.test.ts",
+          "passed": 34,
+          "failed": 0
+        }
+      ],
+      "e2e": [],
+      "report": null,
+      "features": [
+        {
+          "id": "F-08",
+          "desc": "Scan: OCR + vision, disagreement shown",
+          "passes": false
+        }
+      ],
+      "note": "Same as E1.3: values are checked against the OCR words; the side-by-side display of both readings was cut."
+    },
+    {
+      "id": "R8",
+      "group": "problem",
+      "ps": "other trade documents",
+      "built": "Letter of credit, booking confirmation, shipping instructions and the CHA's checklist are read and checked.",
+      "see": "/app/s/SHP-118?tab=documents",
+      "status": "tested",
+      "passed": 11,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/dispatcher/cha.test.ts",
+          "passed": 9,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/reader/e2e.test.ts",
+          "passed": 2,
+          "failed": 0
+        }
+      ],
+      "e2e": [
+        "tests/e2e/hero.spec.ts"
+      ],
+      "report": null,
+      "features": [
+        {
+          "id": "F-31",
+          "desc": "CHA checklist back-check + corrections action",
+          "passes": false
+        }
+      ],
+      "note": "Not signed off yet: F-31 CHA checklist back-check + corrections action."
+    },
+    {
+      "id": "R9",
+      "group": "problem",
+      "ps": "extracts relevant information",
+      "built": "Every value opens the page, cell or email line it came from.",
+      "see": "/app/s/SHP-118",
+      "status": "proven",
+      "passed": 18,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/reader/ground.test.ts",
+          "passed": 18,
+          "failed": 0
+        }
+      ],
+      "e2e": [
+        "tests/e2e/workspace.spec.ts"
+      ],
+      "report": null,
+      "features": [
+        {
+          "id": "F-43",
+          "desc": "Every fact opens its evidence",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "R10",
+      "group": "problem",
+      "ps": "identifies discrepancies",
+      "built": "The matrix compares every paper with the record; 22 rules with severity decide what blocks.",
+      "see": "/app/s/SHP-118",
+      "status": "proven",
+      "passed": 57,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/examiner/engine.test.ts",
+          "passed": 23,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/examiner/rules.test.ts",
+          "passed": 34,
+          "failed": 0
+        }
+      ],
+      "e2e": [],
+      "report": "findings",
+      "features": [
+        {
+          "id": "F-14",
+          "desc": "Verdict matrix (Match/Close/No match/Unavailable)",
+          "passes": true
+        },
+        {
+          "id": "F-15",
+          "desc": "Rule catalogue incl. missing/qty/weight/price",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "R11",
+      "group": "problem",
+      "ps": "intelligently assists",
+      "built": "Each problem in plain words: why it matters, in rupees or days, with the source of the rule.",
+      "see": "/app/s/SHP-118?tab=findings",
+      "status": "proven",
+      "passed": 42,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/examiner/rules.test.ts",
+          "passed": 34,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/customs/price.test.ts",
+          "passed": 8,
+          "failed": 0
+        }
+      ],
+      "e2e": [],
+      "report": null,
+      "features": [
+        {
+          "id": "F-16",
+          "desc": "Why it matters with Rs/delay + source",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "R12",
+      "group": "problem",
+      "ps": "exporters",
+      "built": "Starts where the exporter's work starts: the buyer's order and the supplier's bill, filed to the right shipment.",
+      "see": "/app",
+      "status": "proven",
+      "passed": 17,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/mailroom/file.test.ts",
+          "passed": 9,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/mailroom/inbox.test.ts",
+          "passed": 8,
+          "failed": 0
+        }
+      ],
+      "e2e": [],
+      "report": null,
+      "features": [
+        {
+          "id": "F-05",
+          "desc": "File documents to a shipment by references",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "R13",
+      "group": "problem",
+      "ps": "preparing accurate export documentation",
+      "built": "Documents are written from the verified record and read back: 199 values, 0 differences.",
+      "see": "/app/s/SHP-118/pack",
+      "status": "proven",
+      "passed": 12,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/clerk/pack.test.ts",
+          "passed": 8,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/clerk/generate.test.ts",
+          "passed": 4,
+          "failed": 0
+        }
+      ],
+      "e2e": [],
+      "report": null,
+      "features": [
+        {
+          "id": "F-25",
+          "desc": "Pack of >= 8 documents equal to the truth record",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "R14",
+      "group": "problem",
+      "ps": "including schemes and incentives",
+      "built": "RoDTEP, drawback, LUT and origin checks with an estimate; the shipping-bill declarations listed.",
+      "see": "/app/s/SHP-118/pack",
+      "status": "proven",
+      "passed": 24,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/customs/schemes.test.ts",
+          "passed": 11,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/customs/assess.test.ts",
+          "passed": 13,
+          "failed": 0
+        }
+      ],
+      "e2e": [],
+      "report": null,
+      "features": [
+        {
+          "id": "F-21",
+          "desc": "Scheme eligibility + estimate with verified flags",
+          "passes": true
+        },
+        {
+          "id": "F-22",
+          "desc": "Shipping-bill declarations listed",
+          "passes": true
+        },
+        {
+          "id": "F-23",
+          "desc": "RoDTEP 31 Dec 2026 LEO warning",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "R15",
+      "group": "problem",
+      "ps": "MSME exporters",
+      "built": "Drop the papers, see Go or No-Go on the same screen; a seven-step tour, no training.",
+      "see": "/app?tour=1",
+      "status": "tested",
+      "passed": 0,
+      "failed": 0,
+      "tests": [],
+      "e2e": [
+        "tests/e2e/first-use.spec.ts"
+      ],
+      "report": null,
+      "features": [
+        {
+          "id": "F-42",
+          "desc": "One-screen flow from drop to verdict",
+          "passes": false
+        }
+      ],
+      "note": "Not signed off yet: F-42 One-screen flow from drop to verdict."
+    },
+    {
+      "id": "R16–R17",
+      "group": "problem",
+      "ps": "the same shipment information is entered across different documents",
+      "built": "Enter once: one versioned record per shipment; every paper is compared with it and every output written from it.",
+      "see": "/app/s/SHP-118",
+      "status": "proven",
+      "passed": 22,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/core/facts.test.ts",
+          "passed": 9,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/examiner/decision.test.ts",
+          "passed": 13,
+          "failed": 0
+        }
+      ],
+      "e2e": [],
+      "report": null,
+      "features": [
+        {
+          "id": "F-14",
+          "desc": "Verdict matrix (Match/Close/No match/Unavailable)",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "R18",
+      "group": "problem",
+      "ps": "human errors, inconsistencies, delays and compliance issues",
+      "built": "Errors and mismatches as findings; every cut-off and legal date on the radar, escalating app → email → call.",
+      "see": "/app/radar",
+      "status": "proven",
+      "passed": 27,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/dispatcher/deadlines.test.ts",
+          "passed": 12,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/dispatcher/ladder.test.ts",
+          "passed": 15,
+          "failed": 0
+        }
+      ],
+      "e2e": [],
+      "report": null,
+      "features": [
+        {
+          "id": "F-28",
+          "desc": "Deadlines computed per shipment",
+          "passes": true
+        },
+        {
+          "id": "F-29",
+          "desc": "Escalation ladder app -> email -> call",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "R19",
+      "group": "problem",
+      "ps": "within XportPRO",
+      "built": "API-first: REST v1 with OpenAPI, signed webhooks, an embeddable panel and an MCP server; the app uses only the public API.",
+      "see": "/docs",
+      "status": "proven",
+      "passed": 44,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/platform/openapi.test.ts",
+          "passed": 7,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/platform/webhooks.test.ts",
+          "passed": 14,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/platform/mcp.test.ts",
+          "passed": 8,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/platform/auth.test.ts",
+          "passed": 10,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/platform/upload-idempotency.test.ts",
+          "passed": 5,
+          "failed": 0
+        }
+      ],
+      "e2e": [
+        "tests/e2e/panel.spec.ts"
+      ],
+      "report": null,
+      "features": [
+        {
+          "id": "F-37",
+          "desc": "REST API v1 + OpenAPI 3.1 + keys + idempotency",
+          "passes": true
+        },
+        {
+          "id": "F-38",
+          "desc": "Signed webhooks with retries",
+          "passes": true
+        },
+        {
+          "id": "F-39",
+          "desc": "<niryatiq-panel> web component",
+          "passes": true
+        },
+        {
+          "id": "F-40",
+          "desc": "Read-only MCP server",
+          "passes": true
+        },
+        {
+          "id": "F-41",
+          "desc": "Host shell uses only the public API",
+          "passes": true
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "R20",
+      "group": "problem",
+      "ps": "understand documents rather than simply store or generate them",
+      "built": "Every screen shows meaning, source and disagreement: a value opens its page, a problem says why and what it costs.",
+      "see": "/app/s/SHP-118",
+      "status": "proven",
+      "passed": 52,
+      "failed": 0,
+      "tests": [
+        {
+          "file": "tests/unit/reader/ground.test.ts",
+          "passed": 18,
+          "failed": 0
+        },
+        {
+          "file": "tests/unit/examiner/rules.test.ts",
+          "passed": 34,
+          "failed": 0
+        }
+      ],
+      "e2e": [
+        "tests/e2e/workspace.spec.ts"
+      ],
+      "report": null,
+      "features": [
+        {
+          "id": "F-16",
+          "desc": "Why it matters with Rs/delay + source",
+          "passes": true
+        },
+        {
+          "id": "F-43",
+          "desc": "Every fact opens its evidence",
+          "passes": true
+        }
+      ],
+      "note": null
+    }
+  ]
+}

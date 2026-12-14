@@ -1,0 +1,139 @@
+{
+ "file": "03-pl.xlsx",
+ "shipment": "SHP-120",
+ "docType": "PL",
+ "sha256": "54bacf197b23ea7829d4710362f798bc030a69e8c6ea1d12067fc53bd3f32908",
+ "planted": [
+  "C1"
+ ],
+ "facts": {
+  "buyer.name": {
+   "raw": "Hanami Trading KK",
+   "value": "Hanami Trading KK",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "B4"
+   }
+  },
+  "exporter.name": {
+   "raw": "Ramesh Exports",
+   "value": "Ramesh Exports",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "B3"
+   }
+  },
+  "lines[0].description": {
+   "raw": "Stainless steel hex bolts M8x40, A2-70",
+   "value": "Stainless steel hex bolts M8x40, A2-70",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "C11"
+   }
+  },
+  "lines[0].hs_code": {
+   "raw": "7318.15.00",
+   "value": "73181500",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "D11"
+   }
+  },
+  "lines[0].qty": {
+   "raw": "24,000 PCS",
+   "value": "24000",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "F11"
+   }
+  },
+  "lines[0].style_no": {
+   "raw": "BOLT-M8X40-A2",
+   "value": "BOLT-M8X40-A2",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "B11"
+   }
+  },
+  "lines[0].uqc": {
+   "raw": "PCS",
+   "value": "PCS",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "F11"
+   }
+  },
+  "ref.invoice_date": {
+   "raw": "18/12/2026",
+   "value": "2026-12-18",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "F4"
+   }
+  },
+  "ref.invoice_no": {
+   "raw": "EXP/120",
+   "value": "EXP/120",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "F3"
+   }
+  },
+  "totals.cbm": {
+   "raw": "2.400",
+   "value": "2.4",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "C19"
+   }
+  },
+  "totals.gross_kg": {
+   "raw": "1,200.000",
+   "value": "1200",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "H14"
+   }
+  },
+  "totals.net_kg": {
+   "raw": "1,210.000",
+   "value": "1210",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "G14"
+   }
+  },
+  "totals.package_type": {
+   "raw": "Cartons",
+   "value": "Cartons",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "C17"
+   }
+  },
+  "totals.packages": {
+   "raw": "24 cartons",
+   "value": 24,
+   "where": {
+    "sheet": "Packing List",
+    "ref": "C16"
+   }
+  },
+  "totals.pcs_per_package": {
+   "raw": "1000",
+   "value": "1000",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "C18"
+   }
+  },
+  "totals.qty": {
+   "raw": "24,000",
+   "value": "24000",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "F14"
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "file": "01-po.eml#attachment",
+ "shipment": "SHP-120",
+ "docType": "PO",
+ "sha256": "a846fab47584bbef4ec3ff238280bc0549f25b80f10707cae57e932688433b37",
+ "planted": [],
+ "facts": {
+  "buyer.address": {
+   "raw": "3-1 Marunouchi, Chiyoda-ku, Tokyo, Japan",
+   "value": "3-1 Marunouchi, Chiyoda-ku, Tokyo, Japan"
+  },
+  "buyer.country": {
+   "raw": "Japan",
+   "value": "JP"
+  },
+  "buyer.name": {
+   "raw": "Hanami Trading KK",
+   "value": "Hanami Trading KK"
+  },
+  "lines[0].description": {
+   "raw": "Stainless steel hex bolts M8x40, A2-70",
+   "value": "Stainless steel hex bolts M8x40, A2-70"
+  },
+  "lines[0].qty": {
+   "raw": "24,000",
+   "value": "24000"
+  },
+  "lines[0].style_no": {
+   "raw": "BOLT-M8X40-A2",
+   "value": "BOLT-M8X40-A2"
+  },
+  "lines[0].unit_price": {
+   "raw": "USD 0.085",
+   "value": "0.085"
+  },
+  "lines[0].uqc": {
+   "raw": "pcs",
+   "value": "PCS"
+  },
+  "ref.po_date": {
+   "raw": "03-Dec-26",
+   "value": "2026-12-03"
+  },
+  "ref.po_no": {
+   "raw": "HT-2026-088",
+   "value": "HT-2026-088"
+  },
+  "ship.port_discharge": {
+   "raw": "Narita",
+   "value": "JPNRT"
+  },
+  "ship.port_loading": {
+   "raw": "Chennai",
+   "value": "INMAA"
+  },
+  "terms.incoterm": {
+   "raw": "FCA Chennai Air",
+   "value": "FCA"
+  },
+  "terms.incoterm_place": {
+   "raw": "Chennai Air",
+   "value": "Chennai Air"
+  },
+  "terms.payment": {
+   "raw": "T/T 30 days after B/L date",
+   "value": "TT_AFTER"
+  },
+  "totals.currency": {
+   "raw": "USD",
+   "value": "USD"
+  }
+ }
+}

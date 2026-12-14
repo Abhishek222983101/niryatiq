@@ -8,5 +8,10 @@ export default defineConfig({
       "@": path.resolve(__dirname, "src"),
     },
   },
-  test: { include: ["tests/**/*.test.ts"], env: { LLM_MODE: "fixture" } },
+  test: {
+    include: ["tests/**/*.test.ts"],
+    // tests never touch .env or the network: fixed fake secrets, fixture LLM, PGlite (DB_DRIVER is implicit: tests build their own db)
+    env: { LLM_MODE: "fixture", NODE_ENV: "test", INTERNAL_SECRET: "test-secret-0123456789", DEMO_LIVE_PASSCODE: "test-pass", CALLS_ENABLED: "0", CALL_DRY_RUN: "1" },
+    testTimeout: 30_000,
+  },
 });

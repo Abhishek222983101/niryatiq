@@ -34,7 +34,7 @@ export function SiteFooter() {
       <div className="mx-auto grid w-full max-w-[1200px] gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:px-8">
         <div>
           <Link href="/" className="flex items-center gap-2.5 text-[17px] font-semibold tracking-[-0.02em]">
-            <Mark className="size-[22px] text-brand" /> NiryatIQ
+            <Mark className="size-[22px] text-signal" /> NiryatIQ
           </Link>
           <p className="mt-3 max-w-[34ch] text-[14px] leading-6 text-muted-ink">
             Export compliance and incentive answers for Indian exporters, with the official source on every line.

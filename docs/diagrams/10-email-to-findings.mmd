@@ -1,0 +1,24 @@
+sequenceDiagram
+  autonumber
+  participant G as Gmail (+niryatiq)
+  participant UI as Workspace (polling)
+  participant API as /api
+  participant Q as jobs
+  participant M as Mailroom
+  participant R as Reader
+  participant L as Groq
+  participant E as Examiner
+  UI->>API: POST /internal/mailroom/poll (every 20 s while open)
+  API->>Q: enqueue mailroom.poll
+  Q->>M: poll → new message (Message-ID unseen)
+  M->>M: store .eml, split body + 3 attachments, classify (signals)
+  M->>Q: reader.parse × 4 (filed to SHP-118 by PO no.)
+  Q->>R: parse (pdf/xlsx/email) → DocText tokens
+  R->>L: extract (fixture or live), token ids cited
+  L-->>R: JSON fields
+  R->>R: ground · normalise · confidence → observations
+  R->>Q: examiner.check (debounced 3 s)
+  Q->>E: align · verdicts · rules · suggestions
+  E-->>API: audit events (finding.created ×5, shipment.no_go)
+  UI->>API: GET /shipments/SHP-118/events?after=n
+  API-->>UI: new events → desk, matrix, readiness update

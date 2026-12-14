@@ -1,0 +1,110 @@
+{
+ "key": "579ea17ac2adb3202b060a21e6b99fc4dae576629690cfe0c71f498200126ae4",
+ "meta": {
+  "source": "oracle",
+  "note": "answers SHP-119/05-bkg.pdf from its golden label",
+  "model": "openai/gpt-oss-120b",
+  "schemaName": "extract_bkg",
+  "at": "2026-12-13T06:11:00.673Z"
+ },
+ "response": {
+  "docTypeCheck": "BKG",
+  "fields": {
+   "ref__booking_no": {
+    "raw": "CF/MAA/2026/6120",
+    "tokens": [
+     "t18"
+    ]
+   },
+   "ship__vessel": {
+    "raw": "MV Hanseatic Star",
+    "tokens": [
+     "t31",
+     "t32",
+     "t33"
+    ]
+   },
+   "ship__voyage": {
+    "raw": "012E",
+    "tokens": [
+     "t34",
+     "t35"
+    ]
+   },
+   "ship__etd": {
+    "raw": "06 Jan 2027",
+    "tokens": [
+     "t47",
+     "t48",
+     "t49"
+    ]
+   },
+   "ship__si_cutoff": {
+    "raw": "30 Dec 2026 12:00 IST",
+    "tokens": [
+     "t52",
+     "t53",
+     "t54",
+     "t55",
+     "t56"
+    ]
+   },
+   "ship__mode": {
+    "raw": "SEA (ocean freight)",
+    "tokens": [
+     "t21",
+     "t22",
+     "t23"
+    ]
+   },
+   "ship__load": {
+    "raw": "LCL consolidation",
+    "tokens": [
+     "t24",
+     "t25"
+    ]
+   },
+   "ship__port_loading": {
+    "raw": "Chennai",
+    "tokens": [
+     "t39"
+    ]
+   },
+   "ship__port_discharge": {
+    "raw": "Port of Hamburg",
+    "tokens": [
+     "t43",
+     "t44",
+     "t45"
+    ]
+   },
+   "totals__packages": {
+    "raw": "20",
+    "tokens": [
+     "t58"
+    ]
+   },
+   "totals__package_type": {
+    "raw": "Cartons",
+    "tokens": [
+     "t59"
+    ]
+   },
+   "totals__gross_kg": {
+    "raw": "280.000 KGS",
+    "tokens": [
+     "t61",
+     "t62"
+    ]
+   },
+   "totals__cbm": {
+    "raw": "1.800 CBM",
+    "tokens": [
+     "t63",
+     "t64"
+    ]
+   }
+  },
+  "lines": []
+ }
+}

@@ -1,0 +1,143 @@
+[
+ {
+  "id": "L01",
+  "scene": "story",
+  "text": "Meet Ramesh. He runs a small garment unit in Tiruppur, [break] and last week, a buyer in London asked him for five thousand cotton T-shirts.",
+  "check": "Meet Ramesh. He runs a small garment unit in Tiruppur, [break] and last week, a buyer in London asked him for five thousand cotton T-shirts."
+ },
+ {
+  "id": "L02",
+  "scene": "story",
+  "text": "Great news, right? [break] Except now he's stuck. Which documents? Which rules? And how much money can he actually claim back?",
+  "check": "Great news, right? [break] Except now he's stuck. Which documents? Which rules? And how much money can he actually claim back?"
+ },
+ {
+  "id": "L03",
+  "scene": "chaos",
+  "text": "The answers are scattered across portals and PDFs, [break] and this year alone, the rules changed four times.",
+  "check": "The answers are scattered across portals and PDFs, [break] and this year alone, the rules changed four times."
+ },
+ {
+  "id": "L04",
+  "scene": "numbers",
+  "text": "And he's not alone. Only about one percent of India's small businesses export at all.",
+  "check": "And he's not alone. Only about one percent of India's small businesses export at all."
+ },
+ {
+  "id": "L05",
+  "scene": "ps",
+  "text": "That's exactly what Logi-thon's problem statement two asks for: an AI assistant for export documentation, compliance and incentives.",
+  "check": "That's exactly what LogiTHON's problem statement two asks for: an AI assistant for export documentation, compliance and incentives."
+ },
+ {
+  "id": "L06",
+  "scene": "logo",
+  "text": "[confident] So, we built Niryat I-Q.",
+  "check": "So, we built Niryat IQ.",
+  "caption": "So, we built NiryatIQ."
+ },
+ {
+  "id": "L07",
+  "scene": "landing",
+  "text": "Describe your shipment in one sentence, in English or Hindi, and you get a readiness pack. Every document, rule and rupee, each with its official source.",
+  "check": "Describe your shipment in one sentence, in English or Hindi, and you get a readiness pack. Every document, rule and rupee, each with its official source."
+ },
+ {
+  "id": "L08",
+  "scene": "method",
+  "text": "Here's how it thinks. Search finds the closest HS codes, and the AI picks one, but only from that list.",
+  "check": "Here's how it thinks. Search finds the closest HS codes, and the AI picks one, but only from that list."
+ },
+ {
+  "id": "L09",
+  "scene": "method",
+  "text": "Not sure? It asks instead of guessing. Then a rules engine, not the AI, decides documents, risks and incentives, [break] and a verifier drops anything without a source.",
+  "check": "Not sure? It asks instead of guessing. Then a rules engine, not the AI, decides documents, risks and incentives, [break] and a verifier drops anything without a source."
+ },
+ {
+  "id": "L10",
+  "scene": "principle",
+  "text": "AI for language. [break] Rules for law.",
+  "check": "AI for language. [break] Rules for law."
+ },
+ {
+  "id": "L11",
+  "scene": "stack",
+  "text": "It's built with Next.js, gpt-oss models on Groq, json-logic rules, and zod.",
+  "check": "It's built with Next.js, gpt-oss models on Groq, json-logic rules, and zod."
+ },
+ {
+  "id": "L12",
+  "scene": "d-start",
+  "text": "Let's see it live. Ramesh types his product in Hindi, picks the UK, and adds his value and quantity.",
+  "check": "Let's see it live. Ramesh types his product in Hindi, picks the UK, and adds his value and quantity."
+ },
+ {
+  "id": "L13",
+  "scene": "d-hs",
+  "text": "It understands cotton knitted T-shirts, and suggests the exact HS code, with reasons and a confidence score.",
+  "check": "It understands cotton knitted T-shirts, and suggests the exact HS code, with reasons and a confidence score."
+ },
+ {
+  "id": "L14",
+  "scene": "d-pack",
+  "text": "Then his pack builds itself. Twelve documents, the compliance flags, and about ninety-eight thousand rupees in incentives.",
+  "check": "Then his pack builds itself. Twelve documents, the compliance flags, and about ninety-eight thousand rupees in incentives."
+ },
+ {
+  "id": "L15",
+  "scene": "d-money",
+  "text": "It even spots two schemes he can't claim together, [break] and that the UK trade deal takes his buyer's duty down to zero.",
+  "check": "It even spots two schemes he can't claim together, [break] and that the UK trade deal takes his buyer's duty down to zero."
+ },
+ {
+  "id": "L16",
+  "scene": "d-source",
+  "text": "And every line has a source. [break] Click it, and you land on the official page.",
+  "check": "And every line has a source. [break] Click it, and you land on the official page."
+ },
+ {
+  "id": "L17",
+  "scene": "d-hindi",
+  "text": "He can switch the whole summary to Hindi, or just listen to it.",
+  "check": "He can switch the whole summary to Hindi, or just listen to it."
+ },
+ {
+  "id": "L18",
+  "scene": "d-priya",
+  "text": "Now Priya. She ships steel bolts to Germany, so her pack flags the EU carbon tax and the rule changes that hit her.",
+  "check": "Now Priya. She ships steel bolts to Germany, so her pack flags the EU carbon tax and the rule changes that hit her."
+ },
+ {
+  "id": "L19",
+  "scene": "d-docs",
+  "text": "And before customs, it checks the invoice against the packing list, [break] and catches three mistakes: the HS code, the quantity and the weights.",
+  "check": "And before customs, it checks the invoice against the packing list, and catches three mistakes: the HS code, the quantity and the weights."
+ },
+ {
+  "id": "L20",
+  "scene": "d-ask",
+  "text": "Ask it about the GDP of Brazil, [break] and it says it has no source. No guessing.",
+  "check": "Ask it about the GDP of Brazil, [break] and it says it has no source. No guessing."
+ },
+ {
+  "id": "L21",
+  "scene": "eval",
+  "text": "We tested all of it. Twenty-five of twenty-five products classified right, rupee amounts exact, and sixty-four browser tests passing.",
+  "check": "We tested all of it. Twenty-five of twenty-five products classified right, rupee amounts exact, and sixty-four browser tests passing."
+ },
+ {
+  "id": "L22",
+  "scene": "future",
+  "text": "Next, we're adding the full tariff, live rule crawlers, more Indian languages, and a handoff into forwarder tools like Logi Sys.",
+  "check": "Next, we're adding the full tariff, live rule crawlers, more Indian languages, and a handoff into forwarder tools like Logi Sys.",
+  "caption": "Next, we're adding the full tariff, live rule crawlers, more Indian languages, and a handoff into forwarder tools like Logi-Sys."
+ },
+ {
+  "id": "L23",
+  "scene": "close",
+  "text": "Niryat I-Q. [break] Ship right, claim everything, in your language. We're team Paradigm. Thank you.",
+  "check": "Niryat IQ. Ship right, claim everything, in your language. We're team Paradigm. Thank you.",
+  "caption": "NiryatIQ. Ship right, claim everything, in your language. We're Team Paradigm. Thank you."
+ }
+]

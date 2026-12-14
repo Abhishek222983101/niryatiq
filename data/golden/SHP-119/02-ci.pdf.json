@@ -1,0 +1,139 @@
+{
+ "file": "02-ci.pdf",
+ "shipment": "SHP-119",
+ "docType": "CI",
+ "sha256": "25b6a80cb838f5057155a4fd30b8e081b40a4a12edc99a94f8958fcb4495a1ca",
+ "planted": [
+  "B1"
+ ],
+ "facts": {
+  "buyer.address": {
+   "raw": "Speicherstadt 12, 20457 Hamburg, Germany",
+   "value": "Speicherstadt 12, 20457 Hamburg, Germany"
+  },
+  "buyer.country": {
+   "raw": "Germany",
+   "value": "DE"
+  },
+  "buyer.name": {
+   "raw": "Rheinwerk Systeme GmbH",
+   "value": "Rheinwerk Systeme GmbH"
+  },
+  "comp.origin_country": {
+   "raw": "India",
+   "value": "IN"
+  },
+  "consignee.address": {
+   "raw": "Speicherstadt 12, 20457 Hamburg, Germany",
+   "value": "Speicherstadt 12, 20457 Hamburg, Germany"
+  },
+  "consignee.name": {
+   "raw": "Rheinwerk Systeme GmbH",
+   "value": "Rheinwerk Systeme GmbH"
+  },
+  "exporter.address": {
+   "raw": "14 Kumaran Road, Tiruppur 641601, Tamil Nadu, India",
+   "value": "14 Kumaran Road, Tiruppur 641601, Tamil Nadu, India"
+  },
+  "exporter.gstin": {
+   "raw": "33AABCR1234M1Z5",
+   "value": "33AABCR1234M1Z5"
+  },
+  "exporter.iec": {
+   "raw": "AABCR1234M",
+   "value": "AABCR1234M"
+  },
+  "exporter.name": {
+   "raw": "Ramesh Exports",
+   "value": "Ramesh Exports"
+  },
+  "lines[0].amount": {
+   "raw": "62,000.00",
+   "value": 6200000
+  },
+  "lines[0].description": {
+   "raw": "Industrial fanless mini PC, Intel N100, 8 GB",
+   "value": "Industrial fanless mini PC, Intel N100, 8 GB"
+  },
+  "lines[0].hs_code": {
+   "raw": "8471.41.10",
+   "value": "84714110"
+  },
+  "lines[0].qty": {
+   "raw": "200",
+   "value": "200"
+  },
+  "lines[0].style_no": {
+   "raw": "MPC-N100-8G",
+   "value": "MPC-N100-8G"
+  },
+  "lines[0].unit_price": {
+   "raw": "310.00",
+   "value": "310"
+  },
+  "lines[0].uqc": {
+   "raw": "NOS",
+   "value": "NOS"
+  },
+  "ref.invoice_date": {
+   "raw": "22 Dec 2026",
+   "value": "2026-12-22"
+  },
+  "ref.invoice_no": {
+   "raw": "EXP/119",
+   "value": "EXP/119"
+  },
+  "ref.po_date": {
+   "raw": "01 Dec 2026",
+   "value": "2026-12-01"
+  },
+  "ref.po_no": {
+   "raw": "RS-PO-4410",
+   "value": "RS-PO-4410"
+  },
+  "ship.country_destination": {
+   "raw": "Germany",
+   "value": "DE"
+  },
+  "ship.port_discharge": {
+   "raw": "Hamburg, Germany",
+   "value": "DEHAM"
+  },
+  "ship.port_loading": {
+   "raw": "Chennai",
+   "value": "INMAA"
+  },
+  "terms.incoterm": {
+   "raw": "CIF Hamburg",
+   "value": "CIF"
+  },
+  "terms.incoterm_place": {
+   "raw": "Hamburg",
+   "value": "Hamburg"
+  },
+  "terms.payment": {
+   "raw": "100% T/T in advance",
+   "value": "TT_ADVANCE"
+  },
+  "totals.amount": {
+   "raw": "62,000.00",
+   "value": 6200000
+  },
+  "totals.currency": {
+   "raw": "USD",
+   "value": "USD"
+  },
+  "totals.gross_kg": {
+   "raw": "280.000 KGS",
+   "value": "280"
+  },
+  "totals.packages": {
+   "raw": "20 cartons",
+   "value": 20
+  },
+  "totals.qty": {
+   "raw": "200",
+   "value": "200"
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "file": "04-si.pdf",
+ "shipment": "CTRL-1",
+ "docType": "SI",
+ "sha256": "d32b2f92bc5c7109adae55532ce65fdee6d0151c7ffbd7a732d8ed47f9f6f7da",
+ "planted": [],
+ "facts": {
+  "consignee.address": {
+   "raw": "9 Kings Road, London SW3 4RP, United Kingdom",
+   "value": "9 Kings Road, London SW3 4RP, United Kingdom"
+  },
+  "consignee.name": {
+   "raw": "KENSINGTON BASICS LIMITED",
+   "value": "KENSINGTON BASICS LIMITED"
+  },
+  "exporter.name": {
+   "raw": "Ramesh Exports",
+   "value": "Ramesh Exports"
+  },
+  "lines[0].description": {
+   "raw": "Men's cotton pique polo shirt, black, 200 GSM",
+   "value": "Men's cotton pique polo shirt, black, 200 GSM"
+  },
+  "lines[0].hs_code": {
+   "raw": "6105.10.00",
+   "value": "61051000"
+  },
+  "lines[1].description": {
+   "raw": "Men's cotton pique polo shirt, grey, 200 GSM",
+   "value": "Men's cotton pique polo shirt, grey, 200 GSM"
+  },
+  "lines[1].hs_code": {
+   "raw": "6105.10.00",
+   "value": "61051000"
+  },
+  "ref.booking_no": {
+   "raw": "CF/TUT/2026/4802",
+   "value": "CF/TUT/2026/4802"
+  },
+  "ref.invoice_no": {
+   "raw": "EXP/101",
+   "value": "EXP/101"
+  },
+  "ship.etd": {
+   "raw": "18 Jan 2027",
+   "value": "2027-01-18"
+  },
+  "ship.load": {
+   "raw": "FCL (full container load)",
+   "value": "FCL"
+  },
+  "ship.mode": {
+   "raw": "Sea freight",
+   "value": "SEA"
+  },
+  "ship.port_discharge": {
+   "raw": "Southampton",
+   "value": "GBSOU"
+  },
+  "ship.port_loading": {
+   "raw": "Tuticorin",
+   "value": "INTUT"
+  },
+  "ship.si_cutoff": {
+   "raw": "12 Jan 2027 10:00 IST",
+   "value": "2027-01-12T10:00:00+05:30"
+  },
+  "ship.vessel": {
+   "raw": "MV Southern Cross",
+   "value": "MV Southern Cross"
+  },
+  "ship.voyage": {
+   "raw": "311W",
+   "value": "311W"
+  },
+  "totals.cbm": {
+   "raw": "6.200 CBM",
+   "value": "6.2"
+  },
+  "totals.gross_kg": {
+   "raw": "1,020.000 KGS",
+   "value": "1020"
+  },
+  "totals.package_type": {
+   "raw": "Cartons",
+   "value": "Cartons"
+  },
+  "totals.packages": {
+   "raw": "60",
+   "value": 60
+  }
+ }
+}

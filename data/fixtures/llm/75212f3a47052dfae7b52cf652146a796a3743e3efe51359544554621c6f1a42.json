@@ -1,0 +1,165 @@
+{
+ "key": "75212f3a47052dfae7b52cf652146a796a3743e3efe51359544554621c6f1a42",
+ "meta": {
+  "source": "oracle",
+  "note": "answers SHP-119/06-chk.pdf from its golden label",
+  "model": "openai/gpt-oss-120b",
+  "schemaName": "extract_chk",
+  "at": "2026-12-13T06:08:18.224Z"
+ },
+ "response": {
+  "docTypeCheck": "CHK",
+  "fields": {
+   "exporter__name": {
+    "raw": "Ramesh Exports",
+    "tokens": [
+     "t16",
+     "t17"
+    ]
+   },
+   "exporter__iec": {
+    "raw": "AABCR1234M",
+    "tokens": [
+     "t22"
+    ]
+   },
+   "exporter__gstin": {
+    "raw": "33AABCR1234M1Z5",
+    "tokens": [
+     "t26"
+    ]
+   },
+   "exporter__ad_code": {
+    "raw": "05100041234567",
+    "tokens": [
+     "t31"
+    ]
+   },
+   "supplier__name": {
+    "raw": null,
+    "tokens": []
+   },
+   "supplier__gstin": {
+    "raw": null,
+    "tokens": []
+   },
+   "ref__invoice_no": {
+    "raw": "EXP/119",
+    "tokens": [
+     "t20"
+    ]
+   },
+   "ref__invoice_date": {
+    "raw": "22/12/2026",
+    "tokens": [
+     "t24"
+    ]
+   },
+   "totals__currency": {
+    "raw": "USD",
+    "tokens": [
+     "t28"
+    ]
+   },
+   "totals__packages": {
+    "raw": "20",
+    "tokens": [
+     "t58"
+    ]
+   },
+   "totals__package_type": {
+    "raw": "Cartons",
+    "tokens": [
+     "t59"
+    ]
+   },
+   "totals__gross_kg": {
+    "raw": "280.000 KGS",
+    "tokens": [
+     "t64",
+     "t65"
+    ]
+   },
+   "totals__net_kg": {
+    "raw": "240.000 KGS",
+    "tokens": [
+     "t68",
+     "t69"
+    ]
+   },
+   "totals__cbm": {
+    "raw": "1.800 CBM",
+    "tokens": [
+     "t71",
+     "t72"
+    ]
+   },
+   "ship__port_loading": {
+    "raw": null,
+    "tokens": []
+   },
+   "ship__port_discharge": {
+    "raw": null,
+    "tokens": []
+   },
+   "ship__country_destination": {
+    "raw": null,
+    "tokens": []
+   },
+   "comp__schemes": {
+    "raw": "Drawback (DBK)",
+    "tokens": [
+     "t60",
+     "t61"
+    ]
+   }
+  },
+  "lines": [
+   {
+    "hs_code": {
+     "raw": "84714110",
+     "tokens": [
+      "t41"
+     ]
+    },
+    "description": {
+     "raw": "Industrial fanless mini PC, Intel N100, 8 GB",
+     "tokens": [
+      "t42",
+      "t43",
+      "t44",
+      "t45",
+      "t46",
+      "t51",
+      "t52",
+      "t53"
+     ]
+    },
+    "qty": {
+     "raw": "200",
+     "tokens": [
+      "t47"
+     ]
+    },
+    "uqc": {
+     "raw": "KGS",
+     "tokens": [
+      "t48"
+     ]
+    },
+    "unit_price": {
+     "raw": "310.00",
+     "tokens": [
+      "t49"
+     ]
+    },
+    "amount": {
+     "raw": "62,000.00",
+     "tokens": [
+      "t50"
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "file": "01-po.eml",
+ "shipment": "CTRL-1",
+ "docType": "PO",
+ "sha256": "dc9dacdce8c8c50d081513078af6c52c02fb80de01289b7e650495a0c1e19bf6",
+ "planted": [],
+ "facts": {
+  "buyer.address": {
+   "raw": "9 Kings Road, London SW3 4RP, United Kingdom",
+   "value": "9 Kings Road, London SW3 4RP, United Kingdom"
+  },
+  "buyer.country": {
+   "raw": "United Kingdom",
+   "value": "GB"
+  },
+  "buyer.name": {
+   "raw": "Kensington Basics Ltd",
+   "value": "Kensington Basics Ltd"
+  },
+  "lines[0].description": {
+   "raw": "Men's cotton pique polo shirt, black, 200 GSM",
+   "value": "Men's cotton pique polo shirt, black, 200 GSM"
+  },
+  "lines[0].qty": {
+   "raw": "1,200",
+   "value": "1200"
+  },
+  "lines[0].style_no": {
+   "raw": "PL-200-BLK",
+   "value": "PL-200-BLK"
+  },
+  "lines[0].unit_price": {
+   "raw": "USD 4.10",
+   "value": "4.1"
+  },
+  "lines[0].uqc": {
+   "raw": "pcs",
+   "value": "PCS"
+  },
+  "lines[1].description": {
+   "raw": "Men's cotton pique polo shirt, grey, 200 GSM",
+   "value": "Men's cotton pique polo shirt, grey, 200 GSM"
+  },
+  "lines[1].qty": {
+   "raw": "1,200",
+   "value": "1200"
+  },
+  "lines[1].style_no": {
+   "raw": "PL-200-GRY",
+   "value": "PL-200-GRY"
+  },
+  "lines[1].unit_price": {
+   "raw": "USD 4.10",
+   "value": "4.1"
+  },
+  "lines[1].uqc": {
+   "raw": "pcs",
+   "value": "PCS"
+  },
+  "ref.po_date": {
+   "raw": "20-Oct-26",
+   "value": "2026-10-20"
+  },
+  "ref.po_no": {
+   "raw": "KB-5521",
+   "value": "KB-5521"
+  },
+  "ship.port_discharge": {
+   "raw": "Southampton",
+   "value": "GBSOU"
+  },
+  "ship.port_loading": {
+   "raw": "Tuticorin",
+   "value": "INTUT"
+  },
+  "terms.incoterm": {
+   "raw": "FOB Tuticorin",
+   "value": "FOB"
+  },
+  "terms.incoterm_place": {
+   "raw": "Tuticorin",
+   "value": "Tuticorin"
+  },
+  "terms.payment": {
+   "raw": "T/T 30 days after B/L date",
+   "value": "TT_AFTER"
+  },
+  "totals.currency": {
+   "raw": "USD",
+   "value": "USD"
+  }
+ }
+}

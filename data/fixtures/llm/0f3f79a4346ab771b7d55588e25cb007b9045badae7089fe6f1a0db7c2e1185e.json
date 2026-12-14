@@ -1,0 +1,133 @@
+{
+ "key": "0f3f79a4346ab771b7d55588e25cb007b9045badae7089fe6f1a0db7c2e1185e",
+ "meta": {
+  "source": "oracle",
+  "note": "answers SHP-119/01-po.pdf from its golden label",
+  "model": "openai/gpt-oss-120b",
+  "schemaName": "extract_po",
+  "at": "2026-12-13T06:11:00.532Z"
+ },
+ "response": {
+  "docTypeCheck": "PO",
+  "fields": {
+   "buyer__name": {
+    "raw": "Rheinwerk Systeme GmbH",
+    "tokens": [
+     "t1",
+     "t2",
+     "t3"
+    ]
+   },
+   "buyer__address": {
+    "raw": "Speicherstadt 12, 20457 Hamburg, Germany",
+    "tokens": [
+     "t4",
+     "t5",
+     "t6",
+     "t7",
+     "t8"
+    ]
+   },
+   "buyer__country": {
+    "raw": "Germany",
+    "tokens": [
+     "t8"
+    ]
+   },
+   "ref__po_no": {
+    "raw": "RS-PO-4410",
+    "tokens": [
+     "t17"
+    ]
+   },
+   "ref__po_date": {
+    "raw": "01-Dec-26",
+    "tokens": [
+     "t21"
+    ]
+   },
+   "totals__currency": {
+    "raw": "USD",
+    "tokens": [
+     "t47"
+    ]
+   },
+   "terms__incoterm": {
+    "raw": "CIF Hamburg",
+    "tokens": [
+     "t52",
+     "t53"
+    ]
+   },
+   "terms__incoterm_place": {
+    "raw": "Hamburg",
+    "tokens": [
+     "t7"
+    ]
+   },
+   "terms__payment": {
+    "raw": "100% T/T in advance",
+    "tokens": [
+     "t59",
+     "t60",
+     "t61",
+     "t62"
+    ]
+   },
+   "ship__port_loading": {
+    "raw": "Chennai",
+    "tokens": [
+     "t57"
+    ]
+   },
+   "ship__port_discharge": {
+    "raw": "Hamburg",
+    "tokens": [
+     "t7"
+    ]
+   }
+  },
+  "lines": [
+   {
+    "style_no": {
+     "raw": "MPC-N100-8G",
+     "tokens": [
+      "t36"
+     ]
+    },
+    "description": {
+     "raw": "Industrial fanless mini PC, Intel N100, 8 GB",
+     "tokens": [
+      "t37",
+      "t38",
+      "t39",
+      "t40",
+      "t41",
+      "t42",
+      "t43",
+      "t44"
+     ]
+    },
+    "qty": {
+     "raw": "200",
+     "tokens": [
+      "t45"
+     ]
+    },
+    "uqc": {
+     "raw": "nos",
+     "tokens": [
+      "t46"
+     ]
+    },
+    "unit_price": {
+     "raw": "USD 310.00",
+     "tokens": [
+      "t47",
+      "t48"
+     ]
+    }
+   }
+  ]
+ }
+}

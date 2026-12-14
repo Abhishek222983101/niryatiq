@@ -1,0 +1,70 @@
+{
+ "_note": "e-Sanchit document type codes. No verified source yet (Q-F07): code stays null and every row is verified:false. The Exchange package carries these as suggestions for the CHA, never as filed values.",
+ "types": {
+  "PO": {
+   "code": null,
+   "label": "Purchase order",
+   "verified": false
+  },
+  "PI": {
+   "code": null,
+   "label": "Proforma invoice",
+   "verified": false
+  },
+  "CI": {
+   "code": null,
+   "label": "Commercial invoice",
+   "verified": false
+  },
+  "PL": {
+   "code": null,
+   "label": "Packing list",
+   "verified": false
+  },
+  "SI": {
+   "code": null,
+   "label": "Shipping instructions",
+   "verified": false
+  },
+  "GSTINV": {
+   "code": null,
+   "label": "GST tax invoice",
+   "verified": false
+  },
+  "SUPINV": {
+   "code": null,
+   "label": "Supplier invoice",
+   "verified": false
+  },
+  "LC": {
+   "code": null,
+   "label": "Letter of credit",
+   "verified": false
+  },
+  "BKG": {
+   "code": null,
+   "label": "Booking confirmation",
+   "verified": false
+  },
+  "CHK": {
+   "code": null,
+   "label": "CHA checklist",
+   "verified": false
+  },
+  "BL": {
+   "code": null,
+   "label": "Bill of lading",
+   "verified": false
+  },
+  "COO": {
+   "code": null,
+   "label": "Certificate of origin",
+   "verified": false
+  },
+  "INS": {
+   "code": null,
+   "label": "Insurance certificate",
+   "verified": false
+  }
+ }
+}

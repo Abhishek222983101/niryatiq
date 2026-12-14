@@ -7,17 +7,94 @@
   },
   "permissions": {
     "allow": [
-      "Read(docs/**)", "Edit(docs/**)", "Write(docs/**)",
-      "Edit(AGENTS.md)", "Edit(CLAUDE.md)",
-      "Bash(graft ask:*)", "Bash(graft skeleton:*)", "Bash(graft callers:*)", "Bash(graft build:*)",
-      "Bash(pnpm test:*)", "Bash(pnpm vitest:*)", "Bash(pnpm lint:*)", "Bash(pnpm build)",
-      "Bash(node tools/shoot.mjs:*)", "Bash(rg:*)", "Bash(jq:*)"
+      "Read(docs/**)",
+      "Edit(docs/**)",
+      "Write(docs/**)",
+      "Edit(AGENTS.md)",
+      "Edit(CLAUDE.md)",
+      "Bash(graft ask:*)",
+      "Bash(graft skeleton:*)",
+      "Bash(graft callers:*)",
+      "Bash(graft build:*)",
+      "Bash(pnpm test:*)",
+      "Bash(pnpm vitest:*)",
+      "Bash(pnpm lint:*)",
+      "Bash(pnpm build)",
+      "Bash(node tools/shoot.mjs:*)",
+      "Bash(rg:*)",
+      "Bash(jq:*)",
+      "Bash(pnpm typecheck)",
+      "Bash(pnpm e2e:*)",
+      "Bash(pnpm eval:*)",
+      "Bash(pnpm db:*)",
+      "Bash(pnpm fixtures:*)",
+      "Bash(pnpm check:*)",
+      "Bash(pnpm build:panel)",
+      "Bash(npx impeccable detect:*)",
+      "Bash(graft map:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(uv run:*)",
+      "Bash(node tools/check-docs.mjs)",
+      "Bash(node tools/export-mmd.mjs)",
+      "Read(src/**)",
+      "Read(ml/**)",
+      "Read(data/**)",
+      "Read(tests/**)",
+      "Read(.claude/**)"
     ],
-    "deny": ["Read(.env)", "Read(.env.*)", "Read(.secrets/**)"]
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(.secrets/**)",
+      "Read(ml/.venv/**)",
+      "Bash(git push:*)"
+    ]
   },
   "hooks": {
-    "SessionStart": [{ "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/session-start.mjs"], "timeout": 15, "statusMessage": "Loading project notebook" }] }],
-    "UserPromptSubmit": [{ "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/log-prompt.mjs"], "timeout": 15 }] }],
-    "Stop": [{ "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/stop-check.mjs"], "timeout": 15 }] }]
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/session-start.mjs"
+            ],
+            "timeout": 15,
+            "statusMessage": "Loading project notebook"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/log-prompt.mjs"
+            ],
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/stop-check.mjs"
+            ],
+            "timeout": 15
+          }
+        ]
+      }
+    ]
   }
 }

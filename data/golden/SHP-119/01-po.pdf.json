@@ -1,0 +1,73 @@
+{
+ "file": "01-po.pdf",
+ "shipment": "SHP-119",
+ "docType": "PO",
+ "sha256": "34b08a5690f304520d726e2e49d520767ba955d82a225d91e8392ddcbbf82296",
+ "planted": [],
+ "facts": {
+  "buyer.address": {
+   "raw": "Speicherstadt 12, 20457 Hamburg, Germany",
+   "value": "Speicherstadt 12, 20457 Hamburg, Germany"
+  },
+  "buyer.country": {
+   "raw": "Germany",
+   "value": "DE"
+  },
+  "buyer.name": {
+   "raw": "Rheinwerk Systeme GmbH",
+   "value": "Rheinwerk Systeme GmbH"
+  },
+  "lines[0].description": {
+   "raw": "Industrial fanless mini PC, Intel N100, 8 GB",
+   "value": "Industrial fanless mini PC, Intel N100, 8 GB"
+  },
+  "lines[0].qty": {
+   "raw": "200",
+   "value": "200"
+  },
+  "lines[0].style_no": {
+   "raw": "MPC-N100-8G",
+   "value": "MPC-N100-8G"
+  },
+  "lines[0].unit_price": {
+   "raw": "USD 310.00",
+   "value": "310"
+  },
+  "lines[0].uqc": {
+   "raw": "nos",
+   "value": "NOS"
+  },
+  "ref.po_date": {
+   "raw": "01-Dec-26",
+   "value": "2026-12-01"
+  },
+  "ref.po_no": {
+   "raw": "RS-PO-4410",
+   "value": "RS-PO-4410"
+  },
+  "ship.port_discharge": {
+   "raw": "Hamburg",
+   "value": "DEHAM"
+  },
+  "ship.port_loading": {
+   "raw": "Chennai",
+   "value": "INMAA"
+  },
+  "terms.incoterm": {
+   "raw": "CIF Hamburg",
+   "value": "CIF"
+  },
+  "terms.incoterm_place": {
+   "raw": "Hamburg",
+   "value": "Hamburg"
+  },
+  "terms.payment": {
+   "raw": "100% T/T in advance",
+   "value": "TT_ADVANCE"
+  },
+  "totals.currency": {
+   "raw": "USD",
+   "value": "USD"
+  }
+ }
+}

@@ -1,0 +1,22 @@
+gantt
+  dateFormat HH:mm
+  axisFormat H+%H
+  section T1 core
+  P0 bootstrap            :a0, 00:00, 1h
+  P1 data spine           :a1, after a0, 90m
+  P2 fixtures + canned    :a2, after a1, 90m
+  P3 mailroom+reader      :a3, after a2, 210m
+  P4 examiner             :a4, after a3, 180m
+  I1 UI on real API       :i1, after a4, 1h
+  I2 full hero            :i2, 14:00, 2h
+  P12 harden+deploy (I3)  :a12, 17:00, 4h
+  section T2 surface
+  P7.1 tokens kit shell   :b1, 01:00, 90m
+  P7.2-7.7 workspace UI   :b7, 02:30, 9h
+  P11 landing+proof       :b11, 12:00, 4h
+  section T3 engines
+  P5.1-5.5 ML + sidecar   :c1, 00:00, 7h
+  P5.6 customs + P6 clerk :c6, after c1, 3h
+  P8 dispatcher+voice     :c8, after c6, 150m
+  P9 archivist            :c9, after c8, 90m
+  P10 platform            :c10, after c9, 90m

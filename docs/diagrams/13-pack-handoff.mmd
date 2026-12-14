@@ -1,0 +1,14 @@
+sequenceDiagram
+  autonumber
+  participant U as Ramesh
+  participant C as Clerk
+  participant D as Dispatcher
+  participant S as SMTP
+  U->>C: Generate pack
+  C->>C: gate: blockers? (409 + list if any)
+  C->>C: render 8 docs from facts · check:pack · store
+  C->>C: Exchange zip: manifest + SB JSON + codes + evidence + PDFs
+  C->>D: action handoff_exchange (summary for the handoff sheet)
+  U->>D: Approve on the handoff sheet
+  D->>S: email Kumar Clearing (+cha) with the package link
+  D-->>U: timeline "Handed off · facts locked · v1"

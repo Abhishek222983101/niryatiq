@@ -1,0 +1,376 @@
+{
+  "_rules": "Only the 'passes' field may be edited, and only to true after the named tests ran green. Never delete or rename entries.",
+  "features": [
+    {
+      "id": "F-01",
+      "fr": "FR-01",
+      "phase": "P3",
+      "desc": "Email intake: body + attachments become documents",
+      "verify": "see PRD section 9 row for FR-01; BUILD-PLAN P3",
+      "passes": true
+    },
+    {
+      "id": "F-02",
+      "fr": "FR-02",
+      "phase": "P3",
+      "desc": "Upload with SHA-256 dedupe",
+      "verify": "see PRD section 9 row for FR-02; BUILD-PLAN P3",
+      "passes": true
+    },
+    {
+      "id": "F-03",
+      "fr": "FR-03",
+      "phase": "P8",
+      "desc": "WhatsApp media intake",
+      "verify": "see PRD section 9 row for FR-03; BUILD-PLAN P8",
+      "passes": false
+    },
+    {
+      "id": "F-04",
+      "fr": "FR-04",
+      "phase": "P3",
+      "desc": "Document type with confidence; confirm below 0.70",
+      "verify": "see PRD section 9 row for FR-04; BUILD-PLAN P3",
+      "passes": true
+    },
+    {
+      "id": "F-05",
+      "fr": "FR-05",
+      "phase": "P3",
+      "desc": "File documents to a shipment by references",
+      "verify": "see PRD section 9 row for FR-05; BUILD-PLAN P3",
+      "passes": true
+    },
+    {
+      "id": "F-06",
+      "fr": "FR-06",
+      "phase": "P3",
+      "desc": "Digital PDF text with coordinates",
+      "verify": "see PRD section 9 row for FR-06; BUILD-PLAN P3",
+      "passes": true
+    },
+    {
+      "id": "F-07",
+      "fr": "FR-07",
+      "phase": "P3",
+      "desc": "Excel: sheets, merged cells, carton ranges",
+      "verify": "see PRD section 9 row for FR-07; BUILD-PLAN P3",
+      "passes": true
+    },
+    {
+      "id": "F-08",
+      "fr": "FR-08",
+      "phase": "P3",
+      "desc": "Scan: OCR + vision, disagreement shown",
+      "verify": "see PRD section 9 row for FR-08; BUILD-PLAN P3",
+      "passes": false
+    },
+    {
+      "id": "F-09",
+      "fr": "FR-09",
+      "phase": "P3",
+      "desc": "Email body without quotes/signature, order lines",
+      "verify": "see PRD section 9 row for FR-09; BUILD-PLAN P3",
+      "passes": true
+    },
+    {
+      "id": "F-10",
+      "fr": "FR-10",
+      "phase": "P3",
+      "desc": "Extraction with evidence and grounding",
+      "verify": "see PRD section 9 row for FR-10; BUILD-PLAN P3",
+      "passes": true,
+      "evidence": "13 Dec T1: reader/ground.test.ts (10), reader/injection.test.ts, reader/entities.test.ts green in `pnpm eval:coverage` (669/669); ungrounded values are flagged and never auto-verified. Accuracy on real model answers still waits for H-5 (extraction report pending)."
+    },
+    {
+      "id": "F-11",
+      "fr": "FR-11",
+      "phase": "P1",
+      "desc": "Normalised values with raw shown",
+      "verify": "see PRD section 9 row for FR-11; BUILD-PLAN P1",
+      "passes": true
+    },
+    {
+      "id": "F-12",
+      "fr": "FR-12",
+      "phase": "P3",
+      "desc": "Eight entity groups identified",
+      "verify": "see PRD section 9 row for FR-12; BUILD-PLAN P3",
+      "passes": true,
+      "evidence": "13 Dec T1: reader/entities.test.ts 13/13: all eight groups on the hero CI correct, grounded and located; new FR-12 case: buyer, consignee and notify stay three facts on the hero SI."
+    },
+    {
+      "id": "F-13",
+      "fr": "FR-13",
+      "phase": "P4",
+      "desc": "Line alignment across PO/CI/PL/SI",
+      "verify": "see PRD section 9 row for FR-13; BUILD-PLAN P4",
+      "passes": true
+    },
+    {
+      "id": "F-14",
+      "fr": "FR-14",
+      "phase": "P4",
+      "desc": "Verdict matrix (Match/Close/No match/Unavailable)",
+      "verify": "see PRD section 9 row for FR-14; BUILD-PLAN P4",
+      "passes": true
+    },
+    {
+      "id": "F-15",
+      "fr": "FR-15",
+      "phase": "P4",
+      "desc": "Rule catalogue incl. missing/qty/weight/price",
+      "verify": "see PRD section 9 row for FR-15; BUILD-PLAN P4",
+      "passes": true
+    },
+    {
+      "id": "F-16",
+      "fr": "FR-16",
+      "phase": "P4",
+      "desc": "Why it matters with Rs/delay + source",
+      "verify": "see PRD section 9 row for FR-16; BUILD-PLAN P4",
+      "passes": true
+    },
+    {
+      "id": "F-17",
+      "fr": "FR-17",
+      "phase": "P4",
+      "desc": "Suggestion with authority + alternatives",
+      "verify": "see PRD section 9 row for FR-17; BUILD-PLAN P4",
+      "passes": true
+    },
+    {
+      "id": "F-18",
+      "fr": "FR-18",
+      "phase": "P4",
+      "desc": "Accept/override/dismiss updates facts and re-checks < 2 s",
+      "verify": "see PRD section 9 row for FR-18; BUILD-PLAN P4",
+      "passes": true
+    },
+    {
+      "id": "F-19",
+      "fr": "FR-19",
+      "phase": "P4",
+      "desc": "No verified fact or outside action without approval",
+      "verify": "see PRD section 9 row for FR-19; BUILD-PLAN P4",
+      "passes": true,
+      "evidence": "13 Dec T1: core/facts.test.ts (a proposal never overwrites a verified value; locked facts refuse change), core/approvals.test.ts (only an approved action executes, once), clerk/handoff.test.ts (email only after approval, allow-list)."
+    },
+    {
+      "id": "F-20",
+      "fr": "FR-20",
+      "phase": "P5",
+      "desc": "HS suggestion from niryat-hs-v1 with abstain + fallback",
+      "verify": "see PRD section 9 row for FR-20; BUILD-PLAN P5",
+      "passes": true,
+      "evidence": "customs/hs.test.ts + sidecar-contract.test.ts; ml/tests (13 Dec)"
+    },
+    {
+      "id": "F-21",
+      "fr": "FR-21",
+      "phase": "P5",
+      "desc": "Scheme eligibility + estimate with verified flags",
+      "verify": "see PRD section 9 row for FR-21; BUILD-PLAN P5",
+      "passes": true,
+      "evidence": "customs/schemes.test.ts, assess.test.ts (13 Dec)"
+    },
+    {
+      "id": "F-22",
+      "fr": "FR-22",
+      "phase": "P5",
+      "desc": "Shipping-bill declarations listed",
+      "verify": "see PRD section 9 row for FR-22; BUILD-PLAN P5",
+      "passes": true,
+      "evidence": "customs/schemes.test.ts (declarations) (13 Dec)"
+    },
+    {
+      "id": "F-23",
+      "fr": "FR-23",
+      "phase": "P5",
+      "desc": "RoDTEP 31 Dec 2026 LEO warning",
+      "verify": "see PRD section 9 row for FR-23; BUILD-PLAN P5",
+      "passes": true,
+      "evidence": "customs/assess.test.ts (SCH-003 on the SHP-119 shape) (13 Dec)"
+    },
+    {
+      "id": "F-24",
+      "fr": "FR-24",
+      "phase": "P6",
+      "desc": "Generation blocked while blockers are open",
+      "verify": "see PRD section 9 row for FR-24; BUILD-PLAN P6",
+      "passes": true,
+      "evidence": "clerk/gate.test.ts, routes.test.ts (13 Dec)"
+    },
+    {
+      "id": "F-25",
+      "fr": "FR-25",
+      "phase": "P6",
+      "desc": "Pack of >= 8 documents equal to the truth record",
+      "verify": "see PRD section 9 row for FR-25; BUILD-PLAN P6",
+      "passes": true,
+      "evidence": "clerk/pack.test.ts, generate.test.ts, tools/check-pack.ts (10 documents, 0 differences) (13 Dec)"
+    },
+    {
+      "id": "F-26",
+      "fr": "FR-26",
+      "phase": "P6",
+      "desc": "Exchange package with manifest, hashes, evidence",
+      "verify": "see PRD section 9 row for FR-26; BUILD-PLAN P6",
+      "passes": true,
+      "evidence": "clerk/exchange.test.ts, schema.test.ts (13 Dec)"
+    },
+    {
+      "id": "F-27",
+      "fr": "FR-27",
+      "phase": "P6",
+      "desc": "Handoff sheet then approve to send",
+      "verify": "see PRD section 9 row for FR-27; BUILD-PLAN P6",
+      "passes": false
+    },
+    {
+      "id": "F-28",
+      "fr": "FR-28",
+      "phase": "P8",
+      "desc": "Deadlines computed per shipment",
+      "verify": "see PRD section 9 row for FR-28; BUILD-PLAN P8",
+      "passes": true
+    },
+    {
+      "id": "F-29",
+      "fr": "FR-29",
+      "phase": "P8",
+      "desc": "Escalation ladder app -> email -> call",
+      "verify": "see PRD section 9 row for FR-29; BUILD-PLAN P8",
+      "passes": true
+    },
+    {
+      "id": "F-30",
+      "fr": "FR-30",
+      "phase": "P8",
+      "desc": "Phone approval of one action (Hinglish, captions, single use)",
+      "verify": "see PRD section 9 row for FR-30; BUILD-PLAN P8",
+      "passes": false
+    },
+    {
+      "id": "F-31",
+      "fr": "FR-31",
+      "phase": "P8",
+      "desc": "CHA checklist back-check + corrections action",
+      "verify": "see PRD section 9 row for FR-31; BUILD-PLAN P8",
+      "passes": false
+    },
+    {
+      "id": "F-32",
+      "fr": "FR-32",
+      "phase": "P8",
+      "desc": "Email only to the allow-list, logged",
+      "verify": "see PRD section 9 row for FR-32; BUILD-PLAN P8",
+      "passes": true
+    },
+    {
+      "id": "F-33",
+      "fr": "FR-33",
+      "phase": "P1",
+      "desc": "Repository: originals, versions, append-only audit",
+      "verify": "see PRD section 9 row for FR-33; BUILD-PLAN P1",
+      "passes": true,
+      "evidence": "13 Dec T1: core/audit.test.ts (append-only at the database), core/facts.test.ts (every version kept, restore writes a new version), platform/upload-idempotency.test.ts (originals kept by SHA-256)."
+    },
+    {
+      "id": "F-34",
+      "fr": "FR-34",
+      "phase": "P9",
+      "desc": "Search: keyword + filters + semantic",
+      "verify": "see PRD section 9 row for FR-34; BUILD-PLAN P9",
+      "passes": true
+    },
+    {
+      "id": "F-35",
+      "fr": "FR-35",
+      "phase": "P9",
+      "desc": "Ask: question -> validated filter -> SQL -> answer",
+      "verify": "see PRD section 9 row for FR-35; BUILD-PLAN P9",
+      "passes": true
+    },
+    {
+      "id": "F-36",
+      "fr": "FR-36",
+      "phase": "P9",
+      "desc": "History pre-fill + anomaly flags",
+      "verify": "see PRD section 9 row for FR-36; BUILD-PLAN P9",
+      "passes": true
+    },
+    {
+      "id": "F-37",
+      "fr": "FR-37",
+      "phase": "P10",
+      "desc": "REST API v1 + OpenAPI 3.1 + keys + idempotency",
+      "verify": "see PRD section 9 row for FR-37; BUILD-PLAN P10",
+      "passes": true
+    },
+    {
+      "id": "F-38",
+      "fr": "FR-38",
+      "phase": "P10",
+      "desc": "Signed webhooks with retries",
+      "verify": "see PRD section 9 row for FR-38; BUILD-PLAN P10",
+      "passes": true
+    },
+    {
+      "id": "F-39",
+      "fr": "FR-39",
+      "phase": "P10",
+      "desc": "<niryatiq-panel> web component",
+      "verify": "see PRD section 9 row for FR-39; BUILD-PLAN P10",
+      "passes": true
+    },
+    {
+      "id": "F-40",
+      "fr": "FR-40",
+      "phase": "P10",
+      "desc": "Read-only MCP server",
+      "verify": "see PRD section 9 row for FR-40; BUILD-PLAN P10",
+      "passes": true
+    },
+    {
+      "id": "F-41",
+      "fr": "FR-41",
+      "phase": "P7",
+      "desc": "Host shell uses only the public API",
+      "verify": "see PRD section 9 row for FR-41; BUILD-PLAN P7",
+      "passes": true
+    },
+    {
+      "id": "F-42",
+      "fr": "FR-42",
+      "phase": "P7",
+      "desc": "One-screen flow from drop to verdict",
+      "verify": "see PRD section 9 row for FR-42; BUILD-PLAN P7",
+      "passes": false
+    },
+    {
+      "id": "F-43",
+      "fr": "FR-43",
+      "phase": "P7",
+      "desc": "Every fact opens its evidence",
+      "verify": "see PRD section 9 row for FR-43; BUILD-PLAN P7",
+      "passes": true
+    },
+    {
+      "id": "F-44",
+      "fr": "FR-44",
+      "phase": "P7",
+      "desc": "Live updates within 2 s",
+      "verify": "see PRD section 9 row for FR-44; BUILD-PLAN P7",
+      "passes": true
+    },
+    {
+      "id": "F-45",
+      "fr": "FR-45",
+      "phase": "P11",
+      "desc": "Landing + /proof numbers only from reports",
+      "verify": "see PRD section 9 row for FR-45; BUILD-PLAN P11",
+      "passes": true
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+flowchart LR
+  subgraph IN["Channels"]
+    EM["Gmail inbox<br/>+niryatiq"]
+    WA["WhatsApp<br/>(Twilio sandbox)"]
+    UP["Upload<br/>(host shell / panel / API)"]
+  end
+
+  subgraph NQ["NiryatIQ service (Next.js 16 on Vercel)"]
+    direction LR
+    MR["Mailroom<br/>split · classify · file"]
+    RD["Reader<br/>PDF · Excel · scan · email<br/>tokens → LLM → grounding → normalise"]
+    EX["Examiner<br/>align lines · verdicts · rules<br/>authority · suggestions · ₹"]
+    CD["Customs desk<br/>HS model · schemes<br/>SB declarations · estimate"]
+    CL["Clerk<br/>gate · pack · Exchange zip"]
+    DP["Dispatcher<br/>deadlines · ladder · actions"]
+    AR["Archivist<br/>index · search · Ask · history"]
+    TR[("Truth record<br/>facts · observations · evidence<br/>findings · approvals · audit")]
+    Q[["Job queue<br/>(Postgres, SKIP LOCKED)"]]
+    API["Public surface<br/>REST v1 · OpenAPI · webhooks<br/>MCP · &lt;niryatiq-panel&gt;"]
+  end
+
+  subgraph EXT["Services"]
+    GQ["Groq<br/>gpt-oss-120b · qwen3.8 vision"]
+    HS["niryat-hs-v1 sidecar<br/>(laptop GPU via tunnel)"]
+    TW["Twilio Voice<br/>Hinglish call"]
+    SM["Gmail SMTP<br/>allow-list"]
+    NE[("Neon Postgres<br/>pgvector · FTS")]
+  end
+
+  subgraph OUT["People and downstream"]
+    OWN["Ramesh (owner)<br/>phone · app"]
+    SHELL["Host shell /app<br/>(XportPRO-style, API only)"]
+    CHA["Kumar Clearing (CHA)<br/>Logi-Sys / AI Workbench side"]
+  end
+
+  EM --> MR
+  WA --> MR
+  UP --> API --> MR
+  MR --> Q
+  Q --> RD --> EX --> CD
+  CD --> EX
+  EX --> DP
+  EX -->|Go| CL
+  RD -. LLM .-> GQ
+  CD -. classify .-> HS
+  AR -. embed .-> HS
+  MR & RD & EX & CD & CL & DP & AR --- TR
+  TR --- NE
+  DP -->|call| TW --> OWN
+  DP -->|email| SM
+  CL -->|Exchange package| SM --> CHA
+  CHA -->|checklist back| EM
+  SHELL <-->|REST + events| API
+  API --- TR
+  AR --- TR

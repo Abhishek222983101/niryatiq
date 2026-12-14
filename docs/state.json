@@ -1,12 +1,24 @@
 {
-  "project_name": "NiryatIQ (LogiTHON 3.0 PS2)",
+  "project_name": "NiryatIQ (LogiTHON 3.0 finale, PS 2)",
   "onboarded": true,
-  "stage": "P0-P8 built and deployed; 7.5 and 8.4 open",
-  "current_focus": "Owner: record pitch video, verify rates (Q-05)",
-  "next_question": "Verify illustrative incentive rates (Q-05)",
-  "open_questions": 7,
-  "assumptions": 2,
+  "stage": "P0-P2 done (T1); P3 next",
+  "current_focus": "P3",
+  "brief": null,
+  "terminals": {
+    "t1": "P3-P4, I1 (P0-P2 done 13 Dec)",
+    "t2": "P7 + P11 done (UI). /embed mounts the panel. Landing CPU reduced (dev build, 29–34 % busy vs 8–11 % on app pages). Real-API run blocked by DB state (D-F128); waiting on T1 reseed.",
+    "t3": "P5.1-P5.5 in progress"
+  },
+  "blocked_on_owner": [
+    "H-5 'record' (after P3.5)",
+    "H-12 'fans max' (T3, before GPU training)"
+  ],
+  "next_question": "T1/T3: acknowledge the gap-closure note in LANE-NOTES before building",
+  "clock": "H+~6 (T1)",
+  "open_questions": 14,
   "handoff_ready": false,
-  "last_session": "2026-11-30",
-  "last_updated": "2026-11-30"
+  "last_session": "2026-12-13",
+  "last_updated": "2026-12-13",
+  "notes": [],
+  "handoff": "docs/04-DELIVERY/handoff/T2-SESSION.md"
 }

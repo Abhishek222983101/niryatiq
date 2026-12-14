@@ -1,0 +1,9 @@
+flowchart TB
+  Owner(["Exporter office<br/>Ramesh · Priya"]) -->|forwards mail, uploads, approves| NQ["NiryatIQ"]
+  Buyer(["Buyer"]) -->|PO email| NQ
+  Supplier(["Supplier / factory"]) -->|bill photo| NQ
+  NQ -->|Exchange package, corrections| CHA(["CHA (Logi-Sys side)"])
+  CHA -->|checklist back| NQ
+  XP["XportPRO (host)"] <-->|REST · webhooks · panel| NQ
+  Agents["Any AI agent"] -->|MCP read-only| NQ
+  NQ --> Groq[("Groq")] & Twilio[("Twilio")] & Gmail[("Gmail")] & Neon[("Neon")]

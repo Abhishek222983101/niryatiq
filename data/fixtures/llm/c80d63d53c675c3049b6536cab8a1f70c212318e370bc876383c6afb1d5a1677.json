@@ -1,0 +1,102 @@
+{
+ "key": "c80d63d53c675c3049b6536cab8a1f70c212318e370bc876383c6afb1d5a1677",
+ "meta": {
+  "source": "oracle",
+  "note": "answers CTRL-3/05-awb.pdf from its golden label",
+  "model": "openai/gpt-oss-120b",
+  "schemaName": "extract_bkg",
+  "at": "2026-12-13T06:11:01.056Z"
+ },
+ "response": {
+  "docTypeCheck": "BKG",
+  "fields": {
+   "ref__booking_no": {
+    "raw": "AWB-098-33102210",
+    "tokens": [
+     "t18"
+    ]
+   },
+   "ship__vessel": {
+    "raw": null,
+    "tokens": []
+   },
+   "ship__voyage": {
+    "raw": "AI 144",
+    "tokens": [
+     "t25",
+     "t26"
+    ]
+   },
+   "ship__etd": {
+    "raw": "08 Jan 2027",
+    "tokens": [
+     "t38",
+     "t39",
+     "t40"
+    ]
+   },
+   "ship__si_cutoff": {
+    "raw": "07 Jan 2027 14:00 IST",
+    "tokens": [
+     "t44",
+     "t45",
+     "t46",
+     "t47",
+     "t48"
+    ]
+   },
+   "ship__mode": {
+    "raw": "AIR (air freight)",
+    "tokens": [
+     "t19",
+     "t20",
+     "t21"
+    ]
+   },
+   "ship__load": {
+    "raw": null,
+    "tokens": []
+   },
+   "ship__port_loading": {
+    "raw": "Chennai",
+    "tokens": [
+     "t30"
+    ]
+   },
+   "ship__port_discharge": {
+    "raw": "New York",
+    "tokens": [
+     "t34",
+     "t35"
+    ]
+   },
+   "totals__packages": {
+    "raw": "12",
+    "tokens": [
+     "t50"
+    ]
+   },
+   "totals__package_type": {
+    "raw": "Cartons",
+    "tokens": [
+     "t51"
+    ]
+   },
+   "totals__gross_kg": {
+    "raw": "980.000 KGS",
+    "tokens": [
+     "t54",
+     "t55"
+    ]
+   },
+   "totals__cbm": {
+    "raw": "1.900 CBM",
+    "tokens": [
+     "t57",
+     "t58"
+    ]
+   }
+  },
+  "lines": []
+ }
+}

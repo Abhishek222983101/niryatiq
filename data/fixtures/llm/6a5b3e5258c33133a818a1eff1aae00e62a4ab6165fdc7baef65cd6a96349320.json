@@ -1,0 +1,115 @@
+{
+ "key": "6a5b3e5258c33133a818a1eff1aae00e62a4ab6165fdc7baef65cd6a96349320",
+ "meta": {
+  "source": "oracle",
+  "note": "answers SHP-119/03-pl.xlsx from its golden label",
+  "model": "openai/gpt-oss-120b",
+  "schemaName": "extract_pl",
+  "at": "2026-12-13T06:11:00.603Z"
+ },
+ "response": {
+  "docTypeCheck": "PL",
+  "fields": {
+   "exporter__name": {
+    "raw": "Ramesh Exports",
+    "tokens": [
+     "c:Packing List!B3"
+    ]
+   },
+   "buyer__name": {
+    "raw": "Rheinwerk Systeme GmbH",
+    "tokens": [
+     "c:Packing List!B4"
+    ]
+   },
+   "ref__invoice_no": {
+    "raw": "EXP/119",
+    "tokens": [
+     "c:Packing List!F3"
+    ]
+   },
+   "ref__invoice_date": {
+    "raw": "22/12/2026",
+    "tokens": [
+     "c:Packing List!F4"
+    ]
+   },
+   "totals__qty": {
+    "raw": "200",
+    "tokens": [
+     "c:Packing List!F14"
+    ]
+   },
+   "totals__packages": {
+    "raw": "20 cartons",
+    "tokens": [
+     "c:Packing List!C16"
+    ]
+   },
+   "totals__package_type": {
+    "raw": "Cartons",
+    "tokens": [
+     "c:Packing List!C17"
+    ]
+   },
+   "totals__pcs_per_package": {
+    "raw": "10",
+    "tokens": [
+     "c:Packing List!E11"
+    ]
+   },
+   "totals__gross_kg": {
+    "raw": "280.000",
+    "tokens": [
+     "c:Packing List!H11"
+    ]
+   },
+   "totals__net_kg": {
+    "raw": "240.000",
+    "tokens": [
+     "c:Packing List!G11"
+    ]
+   },
+   "totals__cbm": {
+    "raw": "1.800",
+    "tokens": [
+     "c:Packing List!C19"
+    ]
+   }
+  },
+  "lines": [
+   {
+    "style_no": {
+     "raw": "MPC-N100-8G",
+     "tokens": [
+      "c:Packing List!B11"
+     ]
+    },
+    "description": {
+     "raw": "Industrial fanless mini PC, Intel N100, 8 GB",
+     "tokens": [
+      "c:Packing List!C11"
+     ]
+    },
+    "hs_code": {
+     "raw": "8471.41.10",
+     "tokens": [
+      "c:Packing List!D11"
+     ]
+    },
+    "qty": {
+     "raw": "200 NOS",
+     "tokens": [
+      "c:Packing List!F11"
+     ]
+    },
+    "uqc": {
+     "raw": "NOS",
+     "tokens": [
+      "c:Packing List!A5"
+     ]
+    }
+   }
+  ]
+ }
+}

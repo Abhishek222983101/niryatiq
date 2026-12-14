@@ -1,0 +1,15 @@
+sequenceDiagram
+  autonumber
+  participant R as Reader
+  participant T as tesseract.js
+  participant V as Groq vision
+  R->>R: sharp: orient, deskew, grayscale, ≤2000 px
+  R->>T: words + boxes + conf
+  R->>V: page image + field schema
+  V-->>R: values (no coordinates trusted)
+  R->>R: ground vision values on OCR tokens
+  alt agree
+    R->>R: confidence ↑ (readers: ocr+vision)
+  else disagree (e.g. 1,610 vs 1,810)
+    R->>R: keep higher-confidence value, store alt, verdict close → "Which is right?" chip
+  end

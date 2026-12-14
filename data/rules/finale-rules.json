@@ -1,0 +1,408 @@
+{
+ "_note": "Metadata for the Examiner's rules (SPEC §6.3). Logic lives in src/lib/agents/examiner/rules/*.ts (impl 'ts'); severity, message template, impact formulas and source come from here. A formula ending in ? is added only when an LC is part of the shipment; 'a|b' means a if LC else b. Nothing is verified:true unless it is arithmetic or consistency.",
+ "rules": [
+  {
+   "id": "QTY-001",
+   "family": "Quantity",
+   "severity": "blocker",
+   "impl": "ts",
+   "message": "Quantity{for}: {docA} says {a}, {docB} says {b}.",
+   "impact": [
+    "lc_discrepancy|customs_query"
+   ],
+   "source": {
+    "label": "UCP 600 Art. 14(d) and 30",
+    "verified": false
+   },
+   "appliesTo": [
+    "PO",
+    "LC",
+    "CI",
+    "PL",
+    "SI"
+   ]
+  },
+  {
+   "id": "QTY-002",
+   "family": "Quantity",
+   "severity": "blocker",
+   "impl": "ts",
+   "message": "The lines add up to {sum} but the total says {total} on the {doc}.",
+   "impact": [
+    "customs_query"
+   ],
+   "source": {
+    "label": "Arithmetic",
+    "verified": true
+   },
+   "appliesTo": [
+    "CI",
+    "PL"
+   ]
+  },
+  {
+   "id": "QTY-003",
+   "family": "Quantity",
+   "severity": "warning",
+   "impl": "ts",
+   "message": "{pk} cartons × {ppp} = {calc}, not {qty}.",
+   "impact": [],
+   "source": {
+    "label": "Arithmetic",
+    "verified": true
+   },
+   "appliesTo": [
+    "PL"
+   ]
+  },
+  {
+   "id": "QTY-004",
+   "family": "Quantity",
+   "severity": "blocker",
+   "impl": "ts",
+   "message": "This is a partial shipment ({shipped} of {ordered}) and the LC does not allow partial shipments.",
+   "impact": [
+    "lc_refusal"
+   ],
+   "source": {
+    "label": "UCP 600 Art. 31",
+    "verified": false
+   },
+   "appliesTo": [
+    "LC",
+    "CI",
+    "PL"
+   ]
+  },
+  {
+   "id": "WGT-001",
+   "family": "Weight",
+   "severity": "blocker",
+   "impl": "ts",
+   "message": "Gross weight is less than net weight on the {doc}.",
+   "impact": [
+    "customs_query"
+   ],
+   "source": {
+    "label": "Physics",
+    "verified": true
+   },
+   "appliesTo": [
+    "PL",
+    "CI",
+    "SI",
+    "BKG"
+   ]
+  },
+  {
+   "id": "WGT-002",
+   "family": "Weight",
+   "severity": "blocker",
+   "impl": "ts",
+   "message": "{what}: {docA} {a} kg, {docB} {b} kg.{hint}",
+   "impact": [
+    "customs_query",
+    "lc_discrepancy?"
+   ],
+   "source": {
+    "label": "Consistency across documents",
+    "verified": true
+   },
+   "appliesTo": [
+    "PL",
+    "CI",
+    "SI",
+    "BKG"
+   ]
+  },
+  {
+   "id": "WGT-003",
+   "family": "Weight",
+   "severity": "warning",
+   "impl": "ts",
+   "message": "The carton rows add up to {sum} kg, but the {what} total says {total} kg on the {doc}.",
+   "impact": [],
+   "source": {
+    "label": "Arithmetic",
+    "verified": true
+   },
+   "appliesTo": [
+    "PL"
+   ]
+  },
+  {
+   "id": "PRC-001",
+   "family": "Price",
+   "severity": "blocker",
+   "impl": "ts",
+   "message": "Unit price{for}: {docA} {a}, {docB} {b}.",
+   "impact": [
+    "lc_discrepancy",
+    "valuation_query"
+   ],
+   "source": {
+    "label": "UCP 600 Art. 18",
+    "verified": false
+   },
+   "appliesTo": [
+    "PO",
+    "PI",
+    "LC",
+    "CI"
+   ]
+  },
+  {
+   "id": "PRC-002",
+   "family": "Price",
+   "severity": "blocker",
+   "impl": "ts",
+   "message": "{qty} × {price} = {calc}, but the {doc} shows {amount}.",
+   "impact": [
+    "customs_query"
+   ],
+   "source": {
+    "label": "Arithmetic",
+    "verified": true
+   },
+   "appliesTo": [
+    "CI"
+   ]
+  },
+  {
+   "id": "PRC-003",
+   "family": "Price",
+   "severity": "blocker",
+   "impl": "ts",
+   "message": "Currency: {docA} {a}, {docB} {b}.",
+   "impact": [
+    "lc_discrepancy"
+   ],
+   "source": {
+    "label": "Consistency across documents",
+    "verified": true
+   },
+   "appliesTo": [
+    "PO",
+    "LC",
+    "CI"
+   ]
+  },
+  {
+   "id": "HSC-001",
+   "family": "HS code",
+   "severity": "blocker",
+   "impl": "ts",
+   "message": "HS code{for}: {docA} {a}, {docB} {b}. Customs, the GST invoice and incentives all use it.",
+   "impact": [
+    "scheme_at_risk"
+   ],
+   "source": {
+    "label": "Consistency across documents",
+    "verified": true
+   },
+   "appliesTo": [
+    "CI",
+    "PL",
+    "SI"
+   ]
+  },
+  {
+   "id": "HSC-002",
+   "family": "HS code",
+   "severity": "blocker",
+   "impl": "ts",
+   "message": "{code} is not a valid 8-digit ITC-HS code.",
+   "impact": [
+    "customs_query"
+   ],
+   "source": {
+    "label": "ITC-HS schedule (data/hs/itchs8.json)",
+    "verified": false
+   },
+   "appliesTo": [
+    "CI",
+    "PL",
+    "SI"
+   ]
+  },
+  {
+   "id": "PTY-001",
+   "family": "Parties",
+   "severity": "warning",
+   "impl": "ts",
+   "message": "{what} differs: {docA} says \"{a}\", {docB} says \"{b}\".",
+   "impact": [
+    "lc_discrepancy?"
+   ],
+   "source": {
+    "label": "UCP 600 Art. 14(j)",
+    "verified": false
+   },
+   "appliesTo": [
+    "PO",
+    "CI",
+    "PL",
+    "LC",
+    "SI"
+   ]
+  },
+  {
+   "id": "PTY-002",
+   "family": "Parties",
+   "severity": "blocker",
+   "impl": "ts",
+   "message": "{field} is missing or malformed on the {doc}.",
+   "impact": [
+    "customs_query"
+   ],
+   "source": {
+    "label": "Format check",
+    "verified": true
+   },
+   "appliesTo": [
+    "CI",
+    "GSTINV"
+   ]
+  },
+  {
+   "id": "PTY-003",
+   "family": "Parties",
+   "severity": "warning",
+   "impl": "ts",
+   "message": "The supplier's GSTIN is needed for the manufacturer details on the shipping bill.",
+   "impact": [],
+   "source": {
+    "label": "Shipping bill manufacturer details",
+    "verified": false
+   },
+   "appliesTo": [
+    "SUPINV"
+   ]
+  },
+  {
+   "id": "SHP-001",
+   "family": "Shipment",
+   "severity": "warning",
+   "impl": "ts",
+   "message": "{what}: {docA} says {a}, {docB} says {b}.",
+   "impact": [
+    "lc_discrepancy?"
+   ],
+   "source": {
+    "label": "UCP 600 Art. 20",
+    "verified": false
+   },
+   "appliesTo": [
+    "PO",
+    "CI",
+    "SI",
+    "BKG",
+    "LC"
+   ]
+  },
+  {
+   "id": "SHP-002",
+   "family": "Shipment",
+   "severity": "warning",
+   "impl": "ts",
+   "message": "Incoterm: {docA} says {a}, {docB} says {b}.",
+   "impact": [
+    "valuation_query"
+   ],
+   "source": {
+    "label": "Incoterms 2020",
+    "verified": true
+   },
+   "appliesTo": [
+    "PO",
+    "CI",
+    "LC"
+   ]
+  },
+  {
+   "id": "SHP-003",
+   "family": "Shipment",
+   "severity": "blocker",
+   "impl": "ts",
+   "message": "{msg}",
+   "impact": [
+    "lc_refusal"
+   ],
+   "source": {
+    "label": "UCP 600 Art. 14(c)",
+    "verified": false
+   },
+   "appliesTo": [
+    "LC",
+    "BKG",
+    "SI"
+   ]
+  },
+  {
+   "id": "DOC-001",
+   "family": "Documents",
+   "severity": "warning",
+   "impl": "ts",
+   "message": "{fields} {is} missing on the {doc}.",
+   "impact": [],
+   "source": {
+    "label": "Fact registry (required fields per document)",
+    "verified": true
+   },
+   "appliesTo": []
+  },
+  {
+   "id": "DOC-002",
+   "family": "Documents",
+   "severity": "blocker",
+   "impl": "ts",
+   "message": "The invoice number on the GST invoice ({b}) differs from the commercial invoice ({a}). The IGST refund fails with error SB005 when they differ.",
+   "impact": [
+    "igst_refund_at_risk"
+   ],
+   "source": {
+    "label": "ICEGATE IGST refund error SB005",
+    "verified": false
+   },
+   "appliesTo": [
+    "CI",
+    "GSTINV"
+   ]
+  },
+  {
+   "id": "DOC-003",
+   "family": "Documents",
+   "severity": "blocker",
+   "impl": "ts",
+   "message": "The invoice must say it is supplied under LUT.",
+   "impact": [
+    "customs_query"
+   ],
+   "source": {
+    "label": "IGST export under LUT",
+    "verified": false
+   },
+   "appliesTo": [
+    "CI",
+    "GSTINV"
+   ]
+  },
+  {
+   "id": "SUP-001",
+   "family": "Supplier",
+   "severity": "warning",
+   "impl": "ts",
+   "message": "Concessional 0.1 % supply: export within 90 days of {date} ({days} days left).",
+   "impact": [
+    "gst_differential"
+   ],
+   "source": {
+    "label": "Notification 40/2017-CT (Rate)",
+    "verified": false
+   },
+   "appliesTo": [
+    "SUPINV"
+   ]
+  }
+ ]
+}

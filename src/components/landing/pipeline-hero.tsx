@@ -105,6 +105,8 @@ export interface RevopsPipelineHeroProps {
   /** URL for the header demo action. */
   bookDemoHref?: string;
   /** Main hero display heading. */
+  /** The landing draws its own headline block (with the ASCII port); show only the live diagram. */
+  hideCopy?: boolean;
   headline?: string;
   /** Concise supporting sentence below the heading. */
   subtitle?: string;
@@ -189,11 +191,11 @@ function SparkleGlyph({ className }: { className?: string }) {
     >
       <path
         d="M8.5 2.5L9.9 6.6L14 8L9.9 9.4L8.5 13.5L7.1 9.4L3 8L7.1 6.6L8.5 2.5Z"
-        className="fill-emerald-600"
+        className="fill-signal"
       />
       <path
         d="M15 11.5L15.8 13.7L18 14.5L15.8 15.3L15 17.5L14.2 15.3L12 14.5L14.2 13.7L15 11.5Z"
-        className="fill-emerald-500"
+        className="fill-signal/70"
       />
     </svg>
   );
@@ -271,19 +273,19 @@ function SegmentIcon() {
         d="M6.5 9.2A6.5 6.5 0 0 1 17.6 7"
         strokeWidth="2.1"
         strokeLinecap="round"
-        className="stroke-emerald-500"
+        className="stroke-signal"
       />
       <path
         d="M5 12h14"
         strokeWidth="2.1"
         strokeLinecap="round"
-        className="stroke-emerald-500"
+        className="stroke-signal"
       />
       <path
         d="M17.5 14.8A6.5 6.5 0 0 1 6.4 17"
         strokeWidth="2.1"
         strokeLinecap="round"
-        className="stroke-emerald-500"
+        className="stroke-signal"
       />
     </svg>
   );
@@ -333,9 +335,9 @@ function SlackIcon() {
       <rect x="9.3" y="4" width="2.2" height="5.5" rx="1.1" className="fill-sky-500" />
       <circle cx="6.8" cy="8.4" r="1.1" className="fill-sky-500" />
       <rect x="4" y="9.3" width="5.5" height="2.2" rx="1.1" className="fill-sky-500" />
-      <rect x="12.5" y="4" width="2.2" height="5.5" rx="1.1" className="fill-emerald-500" />
-      <circle cx="17.2" cy="8.4" r="1.1" className="fill-emerald-500" />
-      <rect x="14.5" y="9.3" width="5.5" height="2.2" rx="1.1" className="fill-emerald-500" />
+      <rect x="12.5" y="4" width="2.2" height="5.5" rx="1.1" className="fill-signal/70" />
+      <circle cx="17.2" cy="8.4" r="1.1" className="fill-signal/70" />
+      <rect x="14.5" y="9.3" width="5.5" height="2.2" rx="1.1" className="fill-signal/70" />
       <rect x="12.5" y="14.5" width="2.2" height="5.5" rx="1.1" className="fill-amber-400" />
       <circle cx="17.2" cy="15.6" r="1.1" className="fill-amber-400" />
       <rect x="14.5" y="12.5" width="5.5" height="2.2" rx="1.1" className="fill-amber-400" />
@@ -400,10 +402,10 @@ function ContactAvatar({
 }
 
 const DEFAULT_NAV_LINKS: NavLinkItem[] = [
-  { label: "Solution", href: "#solution" },
-  { label: "Signal AI", href: "#signal-ai", hasSparkle: true },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Careers", href: "#careers" },
+  { label: "How it works", href: "#how" },
+  { label: "Developers", href: "#developers" },
+  { label: "Proof", href: "#proof" },
+  { label: "Trust", href: "/trust" },
 ];
 
 const DEFAULT_SOURCES: PipelineNode[] = [
@@ -506,7 +508,7 @@ const DEFAULT_PRESETS: QueryPreset[] = [
         avatar: (
           <ContactAvatar
             bgClass="fill-amber-100 dark:fill-amber-950"
-            shirtClass="fill-emerald-600"
+            shirtClass="fill-signal"
             hairClass="fill-slate-800"
           />
         ),
@@ -546,7 +548,7 @@ const DEFAULT_PRESETS: QueryPreset[] = [
         avatar: (
           <ContactAvatar
             bgClass="fill-violet-100 dark:fill-violet-950"
-            shirtClass="fill-teal-600"
+            shirtClass="fill-stamp"
             hairClass="fill-slate-800"
           />
         ),
@@ -559,7 +561,7 @@ const DEFAULT_PRESETS: QueryPreset[] = [
         dimmed: true,
         avatar: (
           <ContactAvatar
-            bgClass="fill-emerald-100 dark:fill-emerald-950"
+            bgClass="fill-brand-soft"
             shirtClass="fill-amber-700"
             hairClass="fill-slate-900"
           />
@@ -613,7 +615,7 @@ const DEFAULT_PRESETS: QueryPreset[] = [
         lastSeen: "88% seats",
         avatar: (
           <ContactAvatar
-            bgClass="fill-emerald-100 dark:fill-emerald-950"
+            bgClass="fill-brand-soft"
             shirtClass="fill-slate-800"
             hairClass="fill-slate-900"
           />
@@ -628,7 +630,7 @@ const DEFAULT_PRESETS: QueryPreset[] = [
         avatar: (
           <ContactAvatar
             bgClass="fill-indigo-100 dark:fill-indigo-950"
-            shirtClass="fill-emerald-700"
+            shirtClass="fill-stamp"
             hairClass="fill-slate-800"
           />
         ),
@@ -682,8 +684,8 @@ const DEFAULT_PRESETS: QueryPreset[] = [
         lastSeen: "16d quiet",
         avatar: (
           <ContactAvatar
-            bgClass="fill-emerald-100 dark:fill-emerald-950"
-            shirtClass="fill-teal-700"
+            bgClass="fill-brand-soft"
+            shirtClass="fill-brand-hover"
             hairClass="fill-slate-800"
           />
         ),
@@ -977,7 +979,7 @@ function PipelineTrack({
             repeat: Infinity,
             ease: "linear",
           }}
-          className="stroke-emerald-600/55"
+          className="stroke-signal/70"
         />
       )}
     </g>
@@ -995,6 +997,7 @@ export function RevopsPipelineHero({
   signInHref = TWENTY_FIRST_REFERRAL_URL,
   bookDemoLabel = "Book a demo",
   bookDemoHref = TWENTY_FIRST_REFERRAL_URL,
+  hideCopy = false,
   headline = "Data pipelines built for RevOps",
   subtitle = "Connect sources, query live accounts, and sync updates to every tool.",
   ctaLabel = "Book a demo",
@@ -1245,6 +1248,7 @@ export function RevopsPipelineHero({
         )}
 
         {/* Hero Copy and Primary CTA */}
+        {!hideCopy && (
         <div className="relative z-10 mx-auto max-w-4xl px-4 pt-8 text-center sm:px-6 lg:pt-10">
           {eyebrow && <div className="mb-5 flex justify-center">{eyebrow}</div>}
           <h1 className="font-display mx-auto max-w-3xl text-[44px] leading-[1.02] text-foreground text-balance sm:text-6xl lg:text-[76px] lg:leading-[0.98]">
@@ -1259,20 +1263,21 @@ export function RevopsPipelineHero({
               target={isExternalHref(ctaHref) ? "_blank" : undefined}
               rel={isExternalHref(ctaHref) ? "noopener noreferrer" : undefined}
               onClick={handleDemoAction}
-              className="inline-flex items-center justify-center rounded-[3px] bg-primary px-5 py-2.5 text-xs font-medium text-primary-foreground shadow-sm sm:h-11 transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:text-sm"
+              className="inline-flex items-center justify-center rounded-[3px] bg-signal px-6 py-2.5 text-sm font-medium text-white shadow-sm sm:h-12 transition-colors hover:bg-signal/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:text-sm"
             >
               {ctaLabel}
             </a>
             {secondaryCtaLabel && secondaryCtaHref && (
               <a
                 href={secondaryCtaHref}
-                className="ml-2 inline-flex items-center justify-center rounded-[3px] border border-border bg-card px-5 py-2.5 text-xs font-medium text-foreground shadow-xs transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm"
+                className="ml-2 inline-flex items-center justify-center rounded-[3px] border border-border bg-card px-6 py-2.5 text-sm font-medium sm:h-12 text-foreground shadow-xs transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm"
               >
                 {secondaryCtaLabel}
               </a>
             )}
           </div>
         </div>
+        )}
 
         {/* Desktop Interactive SVG Pipeline Diagram */}
         <div
@@ -1453,7 +1458,7 @@ export function RevopsPipelineHero({
                   onClick={() => setPresetMenuOpen((open) => !open)}
                   aria-haspopup="listbox"
                   aria-expanded={presetMenuOpen}
-                  aria-label="Choose query preset"
+                  aria-label={`${safePresets.findIndex((p) => p.id === activePreset.id) + 1}/${safePresets.length} choose query preset`}
                   className="inline-flex h-6 shrink-0 items-center gap-1 rounded-md border border-border/80 bg-muted/60 px-1.5 text-[11px] font-medium text-muted-foreground tabular-nums transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <span>
@@ -1509,7 +1514,7 @@ export function RevopsPipelineHero({
                 aria-live="polite"
                 className="absolute -bottom-11 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-border bg-card px-3 py-1 text-[11px] font-medium text-foreground shadow-sm"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                <span className="h-1.5 w-1.5 rounded-full bg-good" aria-hidden="true" />
                 <span>{focusedNode.name}</span>
                 <span className="text-muted-foreground">{focusedNode.category}</span>
                 <span className="text-muted-foreground tabular-nums">{focusedNode.status}</span>
@@ -1598,6 +1603,7 @@ export function RevopsPipelineHero({
             <div className="flex items-center justify-between gap-2 rounded-xl border border-border bg-background px-3 py-2.5 shadow-sm">
               <button
                 type="button"
+                data-testid="hero-mobile-cycle"
                 onClick={handleCyclePreset}
                 className="flex min-w-0 flex-1 items-center gap-2 rounded-md text-left text-xs text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >

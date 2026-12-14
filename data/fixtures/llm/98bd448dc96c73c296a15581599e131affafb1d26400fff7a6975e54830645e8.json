@@ -1,0 +1,115 @@
+{
+ "key": "98bd448dc96c73c296a15581599e131affafb1d26400fff7a6975e54830645e8",
+ "meta": {
+  "source": "oracle",
+  "note": "answers CTRL-2/05-bkg.pdf from its golden label",
+  "model": "openai/gpt-oss-120b",
+  "schemaName": "extract_bkg",
+  "at": "2026-12-13T06:11:00.993Z"
+ },
+ "response": {
+  "docTypeCheck": "BKG",
+  "fields": {
+   "ref__booking_no": {
+    "raw": "CF/TUT/2026/4911",
+    "tokens": [
+     "t18"
+    ]
+   },
+   "ship__vessel": {
+    "raw": "MV Gulf Pearl",
+    "tokens": [
+     "t34",
+     "t35",
+     "t36"
+    ]
+   },
+   "ship__voyage": {
+    "raw": "208E",
+    "tokens": [
+     "t37",
+     "t38"
+    ]
+   },
+   "ship__etd": {
+    "raw": "10 Jan 2027",
+    "tokens": [
+     "t52",
+     "t53",
+     "t54"
+    ]
+   },
+   "ship__si_cutoff": {
+    "raw": "05 Jan 2027 10:00 IST",
+    "tokens": [
+     "t57",
+     "t58",
+     "t59",
+     "t60",
+     "t61"
+    ]
+   },
+   "ship__mode": {
+    "raw": "SEA (ocean freight)",
+    "tokens": [
+     "t21",
+     "t22",
+     "t23"
+    ]
+   },
+   "ship__load": {
+    "raw": "FCL 1 x 40ft HC",
+    "tokens": [
+     "t24",
+     "t25",
+     "t26",
+     "t27",
+     "t28"
+    ]
+   },
+   "ship__port_loading": {
+    "raw": "V.O. Chidambaranar Port, Tuticorin",
+    "tokens": [
+     "t42",
+     "t43",
+     "t44",
+     "t45"
+    ]
+   },
+   "ship__port_discharge": {
+    "raw": "Jebel Ali",
+    "tokens": [
+     "t49",
+     "t50"
+    ]
+   },
+   "totals__packages": {
+    "raw": "100",
+    "tokens": [
+     "t63"
+    ]
+   },
+   "totals__package_type": {
+    "raw": "Cartons",
+    "tokens": [
+     "t64"
+    ]
+   },
+   "totals__gross_kg": {
+    "raw": "1,230.000 KGS",
+    "tokens": [
+     "t66",
+     "t67"
+    ]
+   },
+   "totals__cbm": {
+    "raw": "7.800 CBM",
+    "tokens": [
+     "t68",
+     "t69"
+    ]
+   }
+  },
+  "lines": []
+ }
+}

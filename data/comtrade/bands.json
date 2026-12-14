@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-12-12T19:45:16Z",
+  "source": "UN Comtrade public preview API, India (699) exports, HS 2022-2024, USD per net kg",
+  "bands": {
+    "610910": {
+      "basis": "unit",
+      "p5": 0.8758,
+      "p50": 2.3979,
+      "p95": 5.9051,
+      "logMedian": 0.874601,
+      "logScaledMad": 0.428589,
+      "n": 530,
+      "years": [
+        2022,
+        2023,
+        2024
+      ],
+      "fallback": null
+    },
+    "847141": {
+      "basis": "unit",
+      "p5": 45.6451,
+      "p50": 907.559,
+      "p95": 8430.7317,
+      "logMedian": 6.810748,
+      "logScaledMad": 1.292686,
+      "n": 112,
+      "years": [
+        2022,
+        2023,
+        2024
+      ],
+      "fallback": null
+    },
+    "731815": {
+      "basis": "kg",
+      "p5": 1.443,
+      "p50": 2.7868,
+      "p95": 11.6043,
+      "logMedian": 1.024877,
+      "logScaledMad": 0.543153,
+      "n": 443,
+      "years": [
+        2022,
+        2023,
+        2024
+      ],
+      "fallback": null
+    }
+  }
+}

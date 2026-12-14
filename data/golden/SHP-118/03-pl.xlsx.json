@@ -1,0 +1,180 @@
+{
+ "file": "03-pl.xlsx",
+ "shipment": "SHP-118",
+ "docType": "PL",
+ "sha256": "882f0a0fac4464a9d606fd79d5fd2f37272d3082ed0f1b3bc81ffa51b2f08916",
+ "planted": [
+  "A1",
+  "A3"
+ ],
+ "facts": {
+  "buyer.name": {
+   "raw": "Thames Street Apparel Ltd",
+   "value": "Thames Street Apparel Ltd",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "B4"
+   }
+  },
+  "exporter.name": {
+   "raw": "Ramesh Exports",
+   "value": "Ramesh Exports",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "B3"
+   }
+  },
+  "lines[0].description": {
+   "raw": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+   "value": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "C11"
+   }
+  },
+  "lines[0].hs_code": {
+   "raw": "6109.90.00",
+   "value": "61099000",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "D11"
+   }
+  },
+  "lines[0].qty": {
+   "raw": "3,000 PCS",
+   "value": "3000",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "F11"
+   }
+  },
+  "lines[0].style_no": {
+   "raw": "TS-180-WHT",
+   "value": "TS-180-WHT",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "B11"
+   }
+  },
+  "lines[0].uqc": {
+   "raw": "PCS",
+   "value": "PCS",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "F11"
+   }
+  },
+  "lines[1].description": {
+   "raw": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM",
+   "value": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "C12"
+   }
+  },
+  "lines[1].hs_code": {
+   "raw": "6109.90.00",
+   "value": "61099000",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "D12"
+   }
+  },
+  "lines[1].qty": {
+   "raw": "2,000 PCS",
+   "value": "2000",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "F12"
+   }
+  },
+  "lines[1].style_no": {
+   "raw": "TS-180-NVY",
+   "value": "TS-180-NVY",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "B12"
+   }
+  },
+  "lines[1].uqc": {
+   "raw": "PCS",
+   "value": "PCS",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "F12"
+   }
+  },
+  "ref.invoice_date": {
+   "raw": "10/12/2026",
+   "value": "2026-12-10",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "F4"
+   }
+  },
+  "ref.invoice_no": {
+   "raw": "EXP/118",
+   "value": "EXP/118",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "F3"
+   }
+  },
+  "totals.cbm": {
+   "raw": "9.600",
+   "value": "9.6",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "C19"
+   }
+  },
+  "totals.gross_kg": {
+   "raw": "1,840.000",
+   "value": "1840",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "H14"
+   }
+  },
+  "totals.net_kg": {
+   "raw": "1,450.000",
+   "value": "1450",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "G14"
+   }
+  },
+  "totals.package_type": {
+   "raw": "Cartons",
+   "value": "Cartons",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "C17"
+   }
+  },
+  "totals.packages": {
+   "raw": "100 cartons",
+   "value": 100,
+   "where": {
+    "sheet": "Packing List",
+    "ref": "C16"
+   }
+  },
+  "totals.pcs_per_package": {
+   "raw": "50",
+   "value": "50",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "C18"
+   }
+  },
+  "totals.qty": {
+   "raw": "4,800",
+   "value": "4800",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "F14"
+   }
+  }
+ }
+}

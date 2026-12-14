@@ -1,0 +1,147 @@
+{
+ "key": "a413f9a26ea1816859d64e5ea4a6137a5c61abaf94d9071f397d380511f39aff",
+ "meta": {
+  "source": "oracle",
+  "note": "answers CTRL-1/03-pl.xlsx from its golden label",
+  "model": "openai/gpt-oss-120b",
+  "schemaName": "extract_pl",
+  "at": "2026-12-13T06:11:00.867Z"
+ },
+ "response": {
+  "docTypeCheck": "PL",
+  "fields": {
+   "exporter__name": {
+    "raw": "Ramesh Exports",
+    "tokens": [
+     "c:Packing List!B3"
+    ]
+   },
+   "buyer__name": {
+    "raw": "Kensington Basics Ltd",
+    "tokens": [
+     "c:Packing List!B4"
+    ]
+   },
+   "ref__invoice_no": {
+    "raw": "EXP/101",
+    "tokens": [
+     "c:Packing List!F3"
+    ]
+   },
+   "ref__invoice_date": {
+    "raw": "12/11/2026",
+    "tokens": [
+     "c:Packing List!F4"
+    ]
+   },
+   "totals__qty": {
+    "raw": "2,400",
+    "tokens": [
+     "c:Packing List!F14"
+    ]
+   },
+   "totals__packages": {
+    "raw": "60 cartons",
+    "tokens": [
+     "c:Packing List!C16"
+    ]
+   },
+   "totals__package_type": {
+    "raw": "Cartons",
+    "tokens": [
+     "c:Packing List!C17"
+    ]
+   },
+   "totals__pcs_per_package": {
+    "raw": "40",
+    "tokens": [
+     "c:Packing List!E11"
+    ]
+   },
+   "totals__gross_kg": {
+    "raw": "1,020.000",
+    "tokens": [
+     "c:Packing List!H14"
+    ]
+   },
+   "totals__net_kg": {
+    "raw": "816.000",
+    "tokens": [
+     "c:Packing List!G14"
+    ]
+   },
+   "totals__cbm": {
+    "raw": "6.200",
+    "tokens": [
+     "c:Packing List!C19"
+    ]
+   }
+  },
+  "lines": [
+   {
+    "style_no": {
+     "raw": "PL-200-BLK",
+     "tokens": [
+      "c:Packing List!B11"
+     ]
+    },
+    "description": {
+     "raw": "Men's cotton pique polo shirt, black, 200 GSM",
+     "tokens": [
+      "c:Packing List!C11"
+     ]
+    },
+    "hs_code": {
+     "raw": "6105.10.00",
+     "tokens": [
+      "c:Packing List!D11"
+     ]
+    },
+    "qty": {
+     "raw": "1,200 PCS",
+     "tokens": [
+      "c:Packing List!F11"
+     ]
+    },
+    "uqc": {
+     "raw": "PCS",
+     "tokens": [
+      "c:Packing List!E10"
+     ]
+    }
+   },
+   {
+    "style_no": {
+     "raw": "PL-200-GRY",
+     "tokens": [
+      "c:Packing List!B12"
+     ]
+    },
+    "description": {
+     "raw": "Men's cotton pique polo shirt, grey, 200 GSM",
+     "tokens": [
+      "c:Packing List!C12"
+     ]
+    },
+    "hs_code": {
+     "raw": "6105.10.00",
+     "tokens": [
+      "c:Packing List!D11"
+     ]
+    },
+    "qty": {
+     "raw": "1,200 PCS",
+     "tokens": [
+      "c:Packing List!F11"
+     ]
+    },
+    "uqc": {
+     "raw": "PCS",
+     "tokens": [
+      "c:Packing List!E10"
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -11,3 +11,5 @@ async function main() {
   }
 }
 main().catch((e) => { console.error(e); process.exit(1); });
+
+export {}; // a module, not a global script: its main() must not clash with other tools

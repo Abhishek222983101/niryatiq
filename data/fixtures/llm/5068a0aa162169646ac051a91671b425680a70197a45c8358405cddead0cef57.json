@@ -1,0 +1,66 @@
+{
+ "key": "5068a0aa162169646ac051a91671b425680a70197a45c8358405cddead0cef57",
+ "meta": {
+  "source": "oracle",
+  "note": "answers SHP-120/01-po.eml from its golden label",
+  "model": "openai/gpt-oss-120b",
+  "schemaName": "extract_po",
+  "at": "2026-12-13T06:11:00.727Z"
+ },
+ "response": {
+  "docTypeCheck": "PO",
+  "fields": {
+   "buyer__name": {
+    "raw": null,
+    "tokens": []
+   },
+   "buyer__address": {
+    "raw": null,
+    "tokens": []
+   },
+   "buyer__country": {
+    "raw": null,
+    "tokens": []
+   },
+   "ref__po_no": {
+    "raw": "HT-2026-088",
+    "tokens": [
+     "t8"
+    ]
+   },
+   "ref__po_date": {
+    "raw": "03 Dec 2026",
+    "tokens": [
+     "t10",
+     "t11",
+     "t12"
+    ]
+   },
+   "totals__currency": {
+    "raw": null,
+    "tokens": []
+   },
+   "terms__incoterm": {
+    "raw": null,
+    "tokens": []
+   },
+   "terms__incoterm_place": {
+    "raw": null,
+    "tokens": []
+   },
+   "terms__payment": {
+    "raw": null,
+    "tokens": []
+   },
+   "ship__port_loading": {
+    "raw": null,
+    "tokens": []
+   },
+   "ship__port_discharge": {
+    "raw": null,
+    "tokens": []
+   }
+  },
+  "lines": []
+ }
+}

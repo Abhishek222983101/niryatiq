@@ -1,0 +1,61 @@
+{
+ "file": "07-bkg.pdf",
+ "shipment": "SHP-118",
+ "docType": "BKG",
+ "sha256": "3707ddb502640fea76c7d8467b8e06ce15aca08950a6a52977ae6b37c546573b",
+ "planted": [],
+ "facts": {
+  "ref.booking_no": {
+   "raw": "CF/TUT/2026/5531",
+   "value": "CF/TUT/2026/5531"
+  },
+  "ship.etd": {
+   "raw": "20 Dec 2026",
+   "value": "2026-12-20"
+  },
+  "ship.load": {
+   "raw": "FCL 1 x 40ft HC",
+   "value": "FCL"
+  },
+  "ship.mode": {
+   "raw": "SEA (ocean freight)",
+   "value": "SEA"
+  },
+  "ship.port_discharge": {
+   "raw": "Port of Felixstowe",
+   "value": "GBFXT"
+  },
+  "ship.port_loading": {
+   "raw": "V.O. Chidambaranar Port, Tuticorin",
+   "value": "INTUT"
+  },
+  "ship.si_cutoff": {
+   "raw": "13 Dec 2026 10:00 IST",
+   "value": "2026-12-13T10:00:00+05:30"
+  },
+  "ship.vessel": {
+   "raw": "MV Kaveri Star",
+   "value": "MV Kaveri Star"
+  },
+  "ship.voyage": {
+   "raw": "650W",
+   "value": "650W"
+  },
+  "totals.cbm": {
+   "raw": "9.600 CBM",
+   "value": "9.6"
+  },
+  "totals.gross_kg": {
+   "raw": "1,840.000 KGS",
+   "value": "1840"
+  },
+  "totals.package_type": {
+   "raw": "Cartons",
+   "value": "Cartons"
+  },
+  "totals.packages": {
+   "raw": "100",
+   "value": 100
+  }
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "key": "8c3fd0f8a4d2c24ed7d198e00a7614cb5dd60af9c435d801bb3b3aab874ef7f0",
+ "meta": {
+  "source": "oracle",
+  "note": "answers SHP-118/05-gstinv.pdf from its golden label",
+  "model": "openai/gpt-oss-120b",
+  "schemaName": "extract_gstinv",
+  "at": "2026-12-13T06:10:59.077Z"
+ },
+ "response": {
+  "docTypeCheck": "GSTINV",
+  "fields": {
+   "exporter__name": {
+    "raw": null,
+    "tokens": []
+   },
+   "exporter__gstin": {
+    "raw": "33AABCR1234M1Z5",
+    "tokens": [
+     "t12"
+    ]
+   },
+   "ref__gst_invoice_no": {
+    "raw": "118",
+    "tokens": [
+     "t24"
+    ]
+   },
+   "totals__amount": {
+    "raw": "17,000.00",
+    "tokens": [
+     "t84"
+    ]
+   },
+   "totals__currency": {
+    "raw": null,
+    "tokens": []
+   },
+   "comp__igst_mode": {
+    "raw": "Supply meant for export on payment of IGST",
+    "tokens": [
+     "t101",
+     "t102",
+     "t103",
+     "t104",
+     "t105",
+     "t106",
+     "t107",
+     "t108"
+    ]
+   },
+   "comp__lut_ref": {
+    "raw": null,
+    "tokens": []
+   }
+  },
+  "lines": [
+   {
+    "description": {
+     "raw": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+     "tokens": [
+      "t50",
+      "t51",
+      "t52",
+      "t53",
+      "t54",
+      "t55",
+      "t56",
+      "t57",
+      "t58"
+     ]
+    },
+    "hs_code": {
+     "raw": "6109 10 00",
+     "tokens": [
+      "t59",
+      "t60",
+      "t61"
+     ]
+    },
+    "qty": {
+     "raw": "3,000",
+     "tokens": [
+      "t62"
+     ]
+    },
+    "amount": {
+     "raw": "10,200.00",
+     "tokens": [
+      "t63"
+     ]
+    }
+   },
+   {
+    "description": {
+     "raw": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM",
+     "tokens": [
+      "t64",
+      "t65",
+      "t66",
+      "t67",
+      "t68",
+      "t69",
+      "t70",
+      "t71",
+      "t72"
+     ]
+    },
+    "hs_code": {
+     "raw": "6109 10 00",
+     "tokens": [
+      "t59",
+      "t60",
+      "t61"
+     ]
+    },
+    "qty": {
+     "raw": "2,000",
+     "tokens": [
+      "t76"
+     ]
+    },
+    "amount": {
+     "raw": "6,800.00",
+     "tokens": [
+      "t77"
+     ]
+    }
+   }
+  ]
+ }
+}

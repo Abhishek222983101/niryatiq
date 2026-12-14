@@ -1,0 +1,135 @@
+{
+ "key": "de01a3ab64abdfe6cbbba6e249b6d916ec6912268872ceef368b160f04022695",
+ "meta": {
+  "source": "oracle",
+  "note": "answers SHP-120/01-po.eml#attachment from its golden label",
+  "model": "openai/gpt-oss-120b",
+  "schemaName": "extract_po",
+  "at": "2026-12-13T06:11:00.748Z"
+ },
+ "response": {
+  "docTypeCheck": "PO",
+  "fields": {
+   "buyer__name": {
+    "raw": "Hanami Trading KK",
+    "tokens": [
+     "t1",
+     "t2",
+     "t3"
+    ]
+   },
+   "buyer__address": {
+    "raw": "3-1 Marunouchi, Chiyoda-ku, Tokyo, Japan",
+    "tokens": [
+     "t4",
+     "t5",
+     "t6",
+     "t7",
+     "t8"
+    ]
+   },
+   "buyer__country": {
+    "raw": "Japan",
+    "tokens": [
+     "t8"
+    ]
+   },
+   "ref__po_no": {
+    "raw": "HT-2026-088",
+    "tokens": [
+     "t17"
+    ]
+   },
+   "ref__po_date": {
+    "raw": "03-Dec-26",
+    "tokens": [
+     "t21"
+    ]
+   },
+   "totals__currency": {
+    "raw": "USD",
+    "tokens": [
+     "t45"
+    ]
+   },
+   "terms__incoterm": {
+    "raw": "FCA Chennai Air",
+    "tokens": [
+     "t50",
+     "t51",
+     "t52"
+    ]
+   },
+   "terms__incoterm_place": {
+    "raw": "Chennai Air",
+    "tokens": [
+     "t51",
+     "t52"
+    ]
+   },
+   "terms__payment": {
+    "raw": "T/T 30 days after B/L date",
+    "tokens": [
+     "t58",
+     "t59",
+     "t60",
+     "t61",
+     "t62",
+     "t63"
+    ]
+   },
+   "ship__port_loading": {
+    "raw": "Chennai",
+    "tokens": [
+     "t51"
+    ]
+   },
+   "ship__port_discharge": {
+    "raw": "Narita",
+    "tokens": [
+     "t67"
+    ]
+   }
+  },
+  "lines": [
+   {
+    "style_no": {
+     "raw": "BOLT-M8X40-A2",
+     "tokens": [
+      "t36"
+     ]
+    },
+    "description": {
+     "raw": "Stainless steel hex bolts M8x40, A2-70",
+     "tokens": [
+      "t37",
+      "t38",
+      "t39",
+      "t40",
+      "t41",
+      "t42"
+     ]
+    },
+    "qty": {
+     "raw": "24,000",
+     "tokens": [
+      "t43"
+     ]
+    },
+    "uqc": {
+     "raw": "pcs",
+     "tokens": [
+      "t44"
+     ]
+    },
+    "unit_price": {
+     "raw": "USD 0.085",
+     "tokens": [
+      "t45",
+      "t46"
+     ]
+    }
+   }
+  ]
+ }
+}

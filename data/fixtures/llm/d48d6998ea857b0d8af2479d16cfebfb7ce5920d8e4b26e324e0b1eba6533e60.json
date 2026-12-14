@@ -1,0 +1,175 @@
+{
+ "key": "d48d6998ea857b0d8af2479d16cfebfb7ce5920d8e4b26e324e0b1eba6533e60",
+ "meta": {
+  "source": "oracle",
+  "note": "answers SHP-119/06-chk.pdf from its golden label",
+  "model": "openai/gpt-oss-120b",
+  "schemaName": "extract_chk",
+  "at": "2026-12-13T06:11:00.717Z"
+ },
+ "response": {
+  "docTypeCheck": "CHK",
+  "fields": {
+   "exporter__name": {
+    "raw": "Ramesh Exports",
+    "tokens": [
+     "t16",
+     "t17"
+    ]
+   },
+   "exporter__iec": {
+    "raw": "AABCR1234M",
+    "tokens": [
+     "t22"
+    ]
+   },
+   "exporter__gstin": {
+    "raw": "33AABCR1234M1Z5",
+    "tokens": [
+     "t26"
+    ]
+   },
+   "exporter__ad_code": {
+    "raw": "05100041234567",
+    "tokens": [
+     "t31"
+    ]
+   },
+   "supplier__name": {
+    "raw": null,
+    "tokens": []
+   },
+   "supplier__gstin": {
+    "raw": null,
+    "tokens": []
+   },
+   "ref__invoice_no": {
+    "raw": "EXP/119",
+    "tokens": [
+     "t20"
+    ]
+   },
+   "ref__invoice_date": {
+    "raw": "22/12/2026",
+    "tokens": [
+     "t24"
+    ]
+   },
+   "totals__currency": {
+    "raw": "USD",
+    "tokens": [
+     "t28"
+    ]
+   },
+   "totals__packages": {
+    "raw": "20",
+    "tokens": [
+     "t77"
+    ]
+   },
+   "totals__package_type": {
+    "raw": "Cartons",
+    "tokens": [
+     "t78"
+    ]
+   },
+   "totals__gross_kg": {
+    "raw": "280.000 KGS",
+    "tokens": [
+     "t83",
+     "t84"
+    ]
+   },
+   "totals__net_kg": {
+    "raw": "240.000 KGS",
+    "tokens": [
+     "t87",
+     "t88"
+    ]
+   },
+   "totals__cbm": {
+    "raw": "1.800 CBM",
+    "tokens": [
+     "t90",
+     "t91"
+    ]
+   },
+   "ship__port_loading": {
+    "raw": "INMAA - Chennai",
+    "tokens": [
+     "t38",
+     "t39",
+     "t40"
+    ]
+   },
+   "ship__port_discharge": {
+    "raw": "DEHAM - Hamburg",
+    "tokens": [
+     "t44",
+     "t45",
+     "t46"
+    ]
+   },
+   "ship__country_destination": {
+    "raw": "Germany",
+    "tokens": [
+     "t50"
+    ]
+   },
+   "comp__schemes": {
+    "raw": "Drawback (DBK)",
+    "tokens": [
+     "t79",
+     "t80"
+    ]
+   }
+  },
+  "lines": [
+   {
+    "hs_code": {
+     "raw": "84714110",
+     "tokens": [
+      "t60"
+     ]
+    },
+    "description": {
+     "raw": "Industrial fanless mini PC, Intel N100, 8 GB",
+     "tokens": [
+      "t61",
+      "t62",
+      "t63",
+      "t64",
+      "t65",
+      "t70",
+      "t71",
+      "t72"
+     ]
+    },
+    "qty": {
+     "raw": "200",
+     "tokens": [
+      "t66"
+     ]
+    },
+    "uqc": {
+     "raw": "KGS",
+     "tokens": [
+      "t67"
+     ]
+    },
+    "unit_price": {
+     "raw": "310.00",
+     "tokens": [
+      "t68"
+     ]
+    },
+    "amount": {
+     "raw": "62,000.00",
+     "tokens": [
+      "t69"
+     ]
+    }
+   }
+  ]
+ }
+}

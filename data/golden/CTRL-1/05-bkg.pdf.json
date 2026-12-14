@@ -1,0 +1,61 @@
+{
+ "file": "05-bkg.pdf",
+ "shipment": "CTRL-1",
+ "docType": "BKG",
+ "sha256": "98ae52b8a8e001578a042b7a27db9f8294a585684efc147f2bef9fd2ad590744",
+ "planted": [],
+ "facts": {
+  "ref.booking_no": {
+   "raw": "CF/TUT/2026/4802",
+   "value": "CF/TUT/2026/4802"
+  },
+  "ship.etd": {
+   "raw": "18 Jan 2027",
+   "value": "2027-01-18"
+  },
+  "ship.load": {
+   "raw": "FCL 1 x 40ft HC",
+   "value": "FCL"
+  },
+  "ship.mode": {
+   "raw": "SEA (ocean freight)",
+   "value": "SEA"
+  },
+  "ship.port_discharge": {
+   "raw": "Southampton",
+   "value": "GBSOU"
+  },
+  "ship.port_loading": {
+   "raw": "V.O. Chidambaranar Port, Tuticorin",
+   "value": "INTUT"
+  },
+  "ship.si_cutoff": {
+   "raw": "12 Jan 2027 10:00 IST",
+   "value": "2027-01-12T10:00:00+05:30"
+  },
+  "ship.vessel": {
+   "raw": "MV Southern Cross",
+   "value": "MV Southern Cross"
+  },
+  "ship.voyage": {
+   "raw": "311W",
+   "value": "311W"
+  },
+  "totals.cbm": {
+   "raw": "6.200 CBM",
+   "value": "6.2"
+  },
+  "totals.gross_kg": {
+   "raw": "1,020.000 KGS",
+   "value": "1020"
+  },
+  "totals.package_type": {
+   "raw": "Cartons",
+   "value": "Cartons"
+  },
+  "totals.packages": {
+   "raw": "60",
+   "value": 60
+  }
+ }
+}

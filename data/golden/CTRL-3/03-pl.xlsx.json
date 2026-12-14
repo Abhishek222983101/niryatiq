@@ -1,0 +1,137 @@
+{
+ "file": "03-pl.xlsx",
+ "shipment": "CTRL-3",
+ "docType": "PL",
+ "sha256": "e7469d65347206abaab20c9dd3ce81ea63878b40226f4df0842da65fb09f74e5",
+ "planted": [],
+ "facts": {
+  "buyer.name": {
+   "raw": "Hudson Fasteners Inc",
+   "value": "Hudson Fasteners Inc",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "B4"
+   }
+  },
+  "exporter.name": {
+   "raw": "Ramesh Exports",
+   "value": "Ramesh Exports",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "B3"
+   }
+  },
+  "lines[0].description": {
+   "raw": "Stainless steel hex bolts M10x50, A2-70",
+   "value": "Stainless steel hex bolts M10x50, A2-70",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "C11"
+   }
+  },
+  "lines[0].hs_code": {
+   "raw": "7318.15.00",
+   "value": "73181500",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "D11"
+   }
+  },
+  "lines[0].qty": {
+   "raw": "12,000 PCS",
+   "value": "12000",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "F11"
+   }
+  },
+  "lines[0].style_no": {
+   "raw": "BOLT-M10X50-A2",
+   "value": "BOLT-M10X50-A2",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "B11"
+   }
+  },
+  "lines[0].uqc": {
+   "raw": "PCS",
+   "value": "PCS",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "F11"
+   }
+  },
+  "ref.invoice_date": {
+   "raw": "01/12/2026",
+   "value": "2026-12-01",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "F4"
+   }
+  },
+  "ref.invoice_no": {
+   "raw": "EXP/103",
+   "value": "EXP/103",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "F3"
+   }
+  },
+  "totals.cbm": {
+   "raw": "1.900",
+   "value": "1.9",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "C19"
+   }
+  },
+  "totals.gross_kg": {
+   "raw": "980.000",
+   "value": "980",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "H14"
+   }
+  },
+  "totals.net_kg": {
+   "raw": "930.000",
+   "value": "930",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "G14"
+   }
+  },
+  "totals.package_type": {
+   "raw": "Cartons",
+   "value": "Cartons",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "C17"
+   }
+  },
+  "totals.packages": {
+   "raw": "12 cartons",
+   "value": 12,
+   "where": {
+    "sheet": "Packing List",
+    "ref": "C16"
+   }
+  },
+  "totals.pcs_per_package": {
+   "raw": "1000",
+   "value": "1000",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "C18"
+   }
+  },
+  "totals.qty": {
+   "raw": "12,000",
+   "value": "12000",
+   "where": {
+    "sheet": "Packing List",
+    "ref": "F14"
+   }
+  }
+ }
+}

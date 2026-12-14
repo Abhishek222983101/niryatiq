@@ -1,0 +1,1580 @@
+{
+ "seed": 42,
+ "asOf": "2026-12-13",
+ "shipments": [
+  {
+   "ref": "SHP-001",
+   "buyerKey": "thames",
+   "buyerName": "Thames Street Apparel Ltd",
+   "country": "GB",
+   "exportDate": "2025-01-22",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INTUT",
+   "pod": "GBFXT",
+   "incoterm": "FOB",
+   "place": "Tuticorin",
+   "payment": "LC",
+   "invoiceNo": "EXP/001",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "TS-180-NVY",
+     "description": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM",
+     "hs8": "61091000",
+     "qty": 5400,
+     "uqc": "PCS",
+     "price": "3.43"
+    }
+   ],
+   "totals": {
+    "qty": 5400,
+    "amountMinor": 1852200,
+    "packages": 108,
+    "pcsPerPackage": 50,
+    "grossKg": "1955.528",
+    "netKg": "1566.000"
+   },
+   "findings": [],
+   "title": "5,400 T-shirts to Felixstowe",
+   "summary": "SHP-001: Thames Street Apparel Ltd (United Kingdom), exported 2025-01-22, sea FCL Tuticorin to Felixstowe. 5,400 PCS Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM (HS 6109.10) at USD 3.43. Total USD 18,522.00, gross 1,955.528 kg."
+  },
+  {
+   "ref": "SHP-002",
+   "buyerKey": "thames",
+   "buyerName": "Thames Street Apparel Ltd",
+   "country": "GB",
+   "exportDate": "2025-03-14",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INTUT",
+   "pod": "GBFXT",
+   "incoterm": "FOB",
+   "place": "Tuticorin",
+   "payment": "LC",
+   "invoiceNo": "EXP/002",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "TS-180-WHT",
+     "description": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+     "hs8": "61091000",
+     "qty": 4500,
+     "uqc": "PCS",
+     "price": "3.47"
+    }
+   ],
+   "totals": {
+    "qty": 4500,
+    "amountMinor": 1561500,
+    "packages": 90,
+    "pcsPerPackage": 50,
+    "grossKg": "1649.019",
+    "netKg": "1305.000"
+   },
+   "findings": [
+    {
+     "ruleId": "WGT-002",
+     "severity": "blocker",
+     "message": "Gross weight differs: invoice 1,319.2152 kg vs packing list 1,649.019 kg."
+    }
+   ],
+   "title": "4,500 T-shirts to Felixstowe",
+   "summary": "SHP-002: Thames Street Apparel Ltd (United Kingdom), exported 2025-03-14, sea FCL Tuticorin to Felixstowe. 4,500 PCS Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM (HS 6109.10) at USD 3.47. Total USD 15,615.00, gross 1,649.019 kg. Issues found: WGT-002."
+  },
+  {
+   "ref": "SHP-003",
+   "buyerKey": "thames",
+   "buyerName": "Thames Street Apparel Ltd",
+   "country": "GB",
+   "exportDate": "2025-05-09",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INTUT",
+   "pod": "GBFXT",
+   "incoterm": "FOB",
+   "place": "Tuticorin",
+   "payment": "LC",
+   "invoiceNo": "EXP/003",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "TS-180-WHT",
+     "description": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+     "hs8": "61091000",
+     "qty": 5550,
+     "uqc": "PCS",
+     "price": "3.45"
+    },
+    {
+     "style": "TS-180-NVY",
+     "description": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM",
+     "hs8": "61091000",
+     "qty": 3250,
+     "uqc": "PCS",
+     "price": "3.33"
+    }
+   ],
+   "totals": {
+    "qty": 8800,
+    "amountMinor": 2997000,
+    "packages": 176,
+    "pcsPerPackage": 50,
+    "grossKg": "3228.373",
+    "netKg": "2552.000"
+   },
+   "findings": [],
+   "title": "8,800 T-shirts to Felixstowe",
+   "summary": "SHP-003: Thames Street Apparel Ltd (United Kingdom), exported 2025-05-09, sea FCL Tuticorin to Felixstowe. 5,550 PCS Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM (HS 6109.10) at USD 3.45; 3,250 PCS Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM (HS 6109.10) at USD 3.33. Total USD 29,970.00, gross 3,228.373 kg."
+  },
+  {
+   "ref": "SHP-004",
+   "buyerKey": "thames",
+   "buyerName": "Thames Street Apparel Ltd",
+   "country": "GB",
+   "exportDate": "2025-07-18",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INTUT",
+   "pod": "GBFXT",
+   "incoterm": "FOB",
+   "place": "Tuticorin",
+   "payment": "LC",
+   "invoiceNo": "EXP/004",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "HD-320-GRY",
+     "description": "Men's cotton fleece pullover hoodie, grey, 320 GSM",
+     "hs8": "61102000",
+     "qty": 1000,
+     "uqc": "PCS",
+     "price": "8.88"
+    }
+   ],
+   "totals": {
+    "qty": 1000,
+    "amountMinor": 888000,
+    "packages": 40,
+    "pcsPerPackage": 25,
+    "grossKg": "705.027",
+    "netKg": "550.000"
+   },
+   "findings": [],
+   "title": "1,000 hoodies to Felixstowe",
+   "summary": "SHP-004: Thames Street Apparel Ltd (United Kingdom), exported 2025-07-18, sea FCL Tuticorin to Felixstowe. 1,000 PCS Men's cotton fleece pullover hoodie, grey, 320 GSM (HS 6110.20) at USD 8.88. Total USD 8,880.00, gross 705.027 kg."
+  },
+  {
+   "ref": "SHP-005",
+   "buyerKey": "thames",
+   "buyerName": "Thames Street Apparel Ltd",
+   "country": "GB",
+   "exportDate": "2025-09-12",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INTUT",
+   "pod": "GBFXT",
+   "incoterm": "FOB",
+   "place": "Tuticorin",
+   "payment": "LC",
+   "invoiceNo": "EXP/005",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "TS-180-WHT",
+     "description": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+     "hs8": "61091000",
+     "qty": 4350,
+     "uqc": "PCS",
+     "price": "3.30"
+    },
+    {
+     "style": "TS-180-NVY",
+     "description": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM",
+     "hs8": "61091000",
+     "qty": 3050,
+     "uqc": "PCS",
+     "price": "3.31"
+    }
+   ],
+   "totals": {
+    "qty": 7400,
+    "amountMinor": 2445050,
+    "packages": 185,
+    "pcsPerPackage": 40,
+    "grossKg": "2680.964",
+    "netKg": "2146.000"
+   },
+   "findings": [
+    {
+     "ruleId": "WGT-002",
+     "severity": "blocker",
+     "message": "Gross weight differs: invoice 2,144.7712 kg vs packing list 2,680.964 kg."
+    }
+   ],
+   "title": "7,400 T-shirts to Felixstowe",
+   "summary": "SHP-005: Thames Street Apparel Ltd (United Kingdom), exported 2025-09-12, sea FCL Tuticorin to Felixstowe. 4,350 PCS Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM (HS 6109.10) at USD 3.30; 3,050 PCS Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM (HS 6109.10) at USD 3.31. Total USD 24,450.50, gross 2,680.964 kg. Issues found: WGT-002."
+  },
+  {
+   "ref": "SHP-006",
+   "buyerKey": "thames",
+   "buyerName": "Thames Street Apparel Ltd",
+   "country": "GB",
+   "exportDate": "2025-11-07",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INTUT",
+   "pod": "GBFXT",
+   "incoterm": "FOB",
+   "place": "Tuticorin",
+   "payment": "LC",
+   "invoiceNo": "EXP/006",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "TS-180-NVY",
+     "description": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM",
+     "hs8": "61091000",
+     "qty": 2100,
+     "uqc": "PCS",
+     "price": "3.33"
+    }
+   ],
+   "totals": {
+    "qty": 2100,
+    "amountMinor": 699300,
+    "packages": 42,
+    "pcsPerPackage": 50,
+    "grossKg": "780.820",
+    "netKg": "609.000"
+   },
+   "findings": [],
+   "title": "2,100 T-shirts to Felixstowe",
+   "summary": "SHP-006: Thames Street Apparel Ltd (United Kingdom), exported 2025-11-07, sea FCL Tuticorin to Felixstowe. 2,100 PCS Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM (HS 6109.10) at USD 3.33. Total USD 6,993.00, gross 780.82 kg."
+  },
+  {
+   "ref": "SHP-007",
+   "buyerKey": "thames",
+   "buyerName": "Thames Street Apparel Ltd",
+   "country": "GB",
+   "exportDate": "2026-02-20",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INTUT",
+   "pod": "GBFXT",
+   "incoterm": "FOB",
+   "place": "Tuticorin",
+   "payment": "LC",
+   "invoiceNo": "EXP/007",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "HD-320-GRY",
+     "description": "Men's cotton fleece pullover hoodie, grey, 320 GSM",
+     "hs8": "61102000",
+     "qty": 2625,
+     "uqc": "PCS",
+     "price": "8.80"
+    }
+   ],
+   "totals": {
+    "qty": 2625,
+    "amountMinor": 2310000,
+    "packages": 105,
+    "pcsPerPackage": 25,
+    "grossKg": "1822.727",
+    "netKg": "1443.750"
+   },
+   "findings": [
+    {
+     "ruleId": "WGT-002",
+     "severity": "blocker",
+     "message": "Gross weight differs: invoice 1,458.1816000000001 kg vs packing list 1,822.727 kg."
+    }
+   ],
+   "title": "2,625 hoodies to Felixstowe",
+   "summary": "SHP-007: Thames Street Apparel Ltd (United Kingdom), exported 2026-02-20, sea FCL Tuticorin to Felixstowe. 2,625 PCS Men's cotton fleece pullover hoodie, grey, 320 GSM (HS 6110.20) at USD 8.80. Total USD 23,100.00, gross 1,822.727 kg. Issues found: WGT-002."
+  },
+  {
+   "ref": "SHP-008",
+   "buyerKey": "thames",
+   "buyerName": "Thames Street Apparel Ltd",
+   "country": "GB",
+   "exportDate": "2026-05-15",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INTUT",
+   "pod": "GBFXT",
+   "incoterm": "FOB",
+   "place": "Tuticorin",
+   "payment": "LC",
+   "invoiceNo": "EXP/008",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "TS-180-WHT",
+     "description": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+     "hs8": "61091000",
+     "qty": 2200,
+     "uqc": "PCS",
+     "price": "3.41"
+    },
+    {
+     "style": "TS-180-NVY",
+     "description": "Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM",
+     "hs8": "61091000",
+     "qty": 4400,
+     "uqc": "PCS",
+     "price": "3.34"
+    }
+   ],
+   "totals": {
+    "qty": 6600,
+    "amountMinor": 2219800,
+    "packages": 132,
+    "pcsPerPackage": 50,
+    "grossKg": "2435.153",
+    "netKg": "1914.000"
+   },
+   "findings": [],
+   "title": "6,600 T-shirts to Felixstowe",
+   "summary": "SHP-008: Thames Street Apparel Ltd (United Kingdom), exported 2026-05-15, sea FCL Tuticorin to Felixstowe. 2,200 PCS Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM (HS 6109.10) at USD 3.41; 4,400 PCS Men's 100% cotton knitted crew-neck T-shirt, navy, 180 GSM (HS 6109.10) at USD 3.34. Total USD 22,198.00, gross 2,435.153 kg."
+  },
+  {
+   "ref": "SHP-009",
+   "buyerKey": "hanami",
+   "buyerName": "Hanami Trading KK",
+   "country": "JP",
+   "exportDate": "2025-02-06",
+   "mode": "AIR",
+   "pol": "INMAA",
+   "pod": "JPNRT",
+   "incoterm": "FCA",
+   "place": "Chennai Air",
+   "payment": "TT_AFTER",
+   "invoiceNo": "EXP/009",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "BOLT-M8X40-A2",
+     "description": "Stainless steel hex bolts M8x40, A2-70",
+     "hs8": "73181500",
+     "qty": 15000,
+     "uqc": "PCS",
+     "price": "0.08"
+    }
+   ],
+   "totals": {
+    "qty": 15000,
+    "amountMinor": 120000,
+    "packages": 15,
+    "pcsPerPackage": 1000,
+    "grossKg": "923.714",
+    "netKg": "720.000"
+   },
+   "findings": [],
+   "title": "15,000 bolts to Narita",
+   "summary": "SHP-009: Hanami Trading KK (Japan), exported 2025-02-06, air Chennai to Narita. 15,000 PCS Stainless steel hex bolts M8x40, A2-70 (HS 7318.15) at USD 0.08. Total USD 1,200.00, gross 923.714 kg."
+  },
+  {
+   "ref": "SHP-010",
+   "buyerKey": "hanami",
+   "buyerName": "Hanami Trading KK",
+   "country": "JP",
+   "exportDate": "2025-04-03",
+   "mode": "AIR",
+   "pol": "INMAA",
+   "pod": "JPNRT",
+   "incoterm": "FCA",
+   "place": "Chennai Air",
+   "payment": "TT_AFTER",
+   "invoiceNo": "EXP/010",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "MPC-N100-8G",
+     "description": "Industrial fanless mini PC, Intel N100, 8 GB",
+     "hs8": "84714110",
+     "qty": 190,
+     "uqc": "NOS",
+     "price": "306.14"
+    }
+   ],
+   "totals": {
+    "qty": 190,
+    "amountMinor": 5816660,
+    "packages": 19,
+    "pcsPerPackage": 10,
+    "grossKg": "283.572",
+    "netKg": "228.000"
+   },
+   "findings": [],
+   "title": "190 mini PCs to Narita",
+   "summary": "SHP-010: Hanami Trading KK (Japan), exported 2025-04-03, air Chennai to Narita. 190 NOS Industrial fanless mini PC, Intel N100, 8 GB (HS 8471.41) at USD 306.14. Total USD 58,166.60, gross 283.572 kg."
+  },
+  {
+   "ref": "SHP-011",
+   "buyerKey": "hanami",
+   "buyerName": "Hanami Trading KK",
+   "country": "JP",
+   "exportDate": "2025-06-12",
+   "mode": "AIR",
+   "pol": "INMAA",
+   "pod": "JPNRT",
+   "incoterm": "FCA",
+   "place": "Chennai Air",
+   "payment": "TT_AFTER",
+   "invoiceNo": "EXP/011",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "BOLT-M8X40-A2",
+     "description": "Stainless steel hex bolts M8x40, A2-70",
+     "hs8": "73181500",
+     "qty": 27000,
+     "uqc": "PCS",
+     "price": "0.08"
+    }
+   ],
+   "totals": {
+    "qty": 27000,
+    "amountMinor": 216000,
+    "packages": 27,
+    "pcsPerPackage": 1000,
+    "grossKg": "1612.740",
+    "netKg": "1296.000"
+   },
+   "findings": [],
+   "title": "27,000 bolts to Narita",
+   "summary": "SHP-011: Hanami Trading KK (Japan), exported 2025-06-12, air Chennai to Narita. 27,000 PCS Stainless steel hex bolts M8x40, A2-70 (HS 7318.15) at USD 0.08. Total USD 2,160.00, gross 1,612.74 kg."
+  },
+  {
+   "ref": "SHP-012",
+   "buyerKey": "hanami",
+   "buyerName": "Hanami Trading KK",
+   "country": "JP",
+   "exportDate": "2025-08-21",
+   "mode": "AIR",
+   "pol": "INMAA",
+   "pod": "JPNRT",
+   "incoterm": "FCA",
+   "place": "Chennai Air",
+   "payment": "TT_AFTER",
+   "invoiceNo": "EXP/012",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "MPC-N100-8G",
+     "description": "Industrial fanless mini PC, Intel N100, 8 GB",
+     "hs8": "84714110",
+     "qty": 380,
+     "uqc": "NOS",
+     "price": "303.25"
+    }
+   ],
+   "totals": {
+    "qty": 380,
+    "amountMinor": 11523500,
+    "packages": 38,
+    "pcsPerPackage": 10,
+    "grossKg": "567.970",
+    "netKg": "456.000"
+   },
+   "findings": [],
+   "title": "380 mini PCs to Narita",
+   "summary": "SHP-012: Hanami Trading KK (Japan), exported 2025-08-21, air Chennai to Narita. 380 NOS Industrial fanless mini PC, Intel N100, 8 GB (HS 8471.41) at USD 303.25. Total USD 115,235.00, gross 567.97 kg."
+  },
+  {
+   "ref": "SHP-013",
+   "buyerKey": "hanami",
+   "buyerName": "Hanami Trading KK",
+   "country": "JP",
+   "exportDate": "2025-10-09",
+   "mode": "AIR",
+   "pol": "INMAA",
+   "pod": "JPNRT",
+   "incoterm": "FCA",
+   "place": "Chennai Air",
+   "payment": "TT_AFTER",
+   "invoiceNo": "EXP/013",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "BOLT-M8X40-A2",
+     "description": "Stainless steel hex bolts M8x40, A2-70",
+     "hs8": "73181500",
+     "qty": 17000,
+     "uqc": "PCS",
+     "price": "0.08"
+    }
+   ],
+   "totals": {
+    "qty": 17000,
+    "amountMinor": 136000,
+    "packages": 17,
+    "pcsPerPackage": 1000,
+    "grossKg": "1036.806",
+    "netKg": "816.000"
+   },
+   "findings": [],
+   "title": "17,000 bolts to Narita",
+   "summary": "SHP-013: Hanami Trading KK (Japan), exported 2025-10-09, air Chennai to Narita. 17,000 PCS Stainless steel hex bolts M8x40, A2-70 (HS 7318.15) at USD 0.08. Total USD 1,360.00, gross 1,036.806 kg."
+  },
+  {
+   "ref": "SHP-014",
+   "buyerKey": "hanami",
+   "buyerName": "Hanami Trading KK",
+   "country": "JP",
+   "exportDate": "2025-12-04",
+   "mode": "AIR",
+   "pol": "INMAA",
+   "pod": "JPNRT",
+   "incoterm": "FCA",
+   "place": "Chennai Air",
+   "payment": "TT_AFTER",
+   "invoiceNo": "EXP/014",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "MPC-N100-8G",
+     "description": "Industrial fanless mini PC, Intel N100, 8 GB",
+     "hs8": "84714110",
+     "qty": 320,
+     "uqc": "NOS",
+     "price": "318.08"
+    }
+   ],
+   "totals": {
+    "qty": 320,
+    "amountMinor": 10178560,
+    "packages": 32,
+    "pcsPerPackage": 10,
+    "grossKg": "481.502",
+    "netKg": "384.000"
+   },
+   "findings": [],
+   "title": "320 mini PCs to Narita",
+   "summary": "SHP-014: Hanami Trading KK (Japan), exported 2025-12-04, air Chennai to Narita. 320 NOS Industrial fanless mini PC, Intel N100, 8 GB (HS 8471.41) at USD 318.08. Total USD 101,785.60, gross 481.502 kg."
+  },
+  {
+   "ref": "SHP-015",
+   "buyerKey": "hanami",
+   "buyerName": "Hanami Trading KK",
+   "country": "JP",
+   "exportDate": "2026-03-12",
+   "mode": "AIR",
+   "pol": "INMAA",
+   "pod": "JPNRT",
+   "incoterm": "FCA",
+   "place": "Chennai Air",
+   "payment": "TT_AFTER",
+   "invoiceNo": "EXP/015",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "BOLT-M8X40-A2",
+     "description": "Stainless steel hex bolts M8x40, A2-70",
+     "hs8": "73181500",
+     "qty": 22000,
+     "uqc": "PCS",
+     "price": "0.08"
+    }
+   ],
+   "totals": {
+    "qty": 22000,
+    "amountMinor": 176000,
+    "packages": 22,
+    "pcsPerPackage": 1000,
+    "grossKg": "1315.807",
+    "netKg": "1056.000"
+   },
+   "findings": [],
+   "title": "22,000 bolts to Narita",
+   "summary": "SHP-015: Hanami Trading KK (Japan), exported 2026-03-12, air Chennai to Narita. 22,000 PCS Stainless steel hex bolts M8x40, A2-70 (HS 7318.15) at USD 0.08. Total USD 1,760.00, gross 1,315.807 kg."
+  },
+  {
+   "ref": "SHP-016",
+   "buyerKey": "hanami",
+   "buyerName": "Hanami Trading KK",
+   "country": "JP",
+   "exportDate": "2026-08-06",
+   "mode": "AIR",
+   "pol": "INMAA",
+   "pod": "JPNRT",
+   "incoterm": "FCA",
+   "place": "Chennai Air",
+   "payment": "TT_AFTER",
+   "invoiceNo": "EXP/016",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "MPC-N100-8G",
+     "description": "Industrial fanless mini PC, Intel N100, 8 GB",
+     "hs8": "84714110",
+     "qty": 370,
+     "uqc": "NOS",
+     "price": "308.77"
+    }
+   ],
+   "totals": {
+    "qty": 370,
+    "amountMinor": 11424490,
+    "packages": 37,
+    "pcsPerPackage": 10,
+    "grossKg": "563.402",
+    "netKg": "444.000"
+   },
+   "findings": [],
+   "title": "370 mini PCs to Narita",
+   "summary": "SHP-016: Hanami Trading KK (Japan), exported 2026-08-06, air Chennai to Narita. 370 NOS Industrial fanless mini PC, Intel N100, 8 GB (HS 8471.41) at USD 308.77. Total USD 114,244.90, gross 563.402 kg."
+  },
+  {
+   "ref": "SHP-017",
+   "buyerKey": "rheinwerk",
+   "buyerName": "Rheinwerk Systeme GmbH",
+   "country": "DE",
+   "exportDate": "2025-03-27",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INMAA",
+   "pod": "DEHAM",
+   "incoterm": "CIF",
+   "place": "Chennai",
+   "payment": "TT_ADVANCE",
+   "invoiceNo": "EXP/017",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "MPC-N100-8G",
+     "description": "Industrial fanless mini PC, Intel N100, 8 GB",
+     "hs8": "84714110",
+     "qty": 280,
+     "uqc": "NOS",
+     "price": "306.70"
+    }
+   ],
+   "totals": {
+    "qty": 280,
+    "amountMinor": 8587600,
+    "packages": 28,
+    "pcsPerPackage": 10,
+    "grossKg": "428.894",
+    "netKg": "336.000"
+   },
+   "findings": [],
+   "title": "280 mini PCs to Hamburg",
+   "summary": "SHP-017: Rheinwerk Systeme GmbH (Germany), exported 2025-03-27, sea FCL Chennai to Hamburg. 280 NOS Industrial fanless mini PC, Intel N100, 8 GB (HS 8471.41) at USD 306.70. Total USD 85,876.00, gross 428.894 kg."
+  },
+  {
+   "ref": "SHP-018",
+   "buyerKey": "rheinwerk",
+   "buyerName": "Rheinwerk Systeme GmbH",
+   "country": "DE",
+   "exportDate": "2025-06-26",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INMAA",
+   "pod": "DEHAM",
+   "incoterm": "CIF",
+   "place": "Chennai",
+   "payment": "TT_ADVANCE",
+   "invoiceNo": "EXP/018",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "MPC-N100-8G",
+     "description": "Industrial fanless mini PC, Intel N100, 8 GB",
+     "hs8": "84714110",
+     "qty": 230,
+     "uqc": "NOS",
+     "price": "316.38"
+    }
+   ],
+   "totals": {
+    "qty": 230,
+    "amountMinor": 7276740,
+    "packages": 23,
+    "pcsPerPackage": 10,
+    "grossKg": "351.832",
+    "netKg": "276.000"
+   },
+   "findings": [],
+   "title": "230 mini PCs to Hamburg",
+   "summary": "SHP-018: Rheinwerk Systeme GmbH (Germany), exported 2025-06-26, sea FCL Chennai to Hamburg. 230 NOS Industrial fanless mini PC, Intel N100, 8 GB (HS 8471.41) at USD 316.38. Total USD 72,767.40, gross 351.832 kg."
+  },
+  {
+   "ref": "SHP-019",
+   "buyerKey": "rheinwerk",
+   "buyerName": "Rheinwerk Systeme GmbH",
+   "country": "DE",
+   "exportDate": "2025-09-25",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INMAA",
+   "pod": "DEHAM",
+   "incoterm": "CIF",
+   "place": "Chennai",
+   "payment": "TT_ADVANCE",
+   "invoiceNo": "EXP/019",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "MPC-N100-8G",
+     "description": "Industrial fanless mini PC, Intel N100, 8 GB",
+     "hs8": "84714110",
+     "qty": 370,
+     "uqc": "NOS",
+     "price": "308.73"
+    }
+   ],
+   "totals": {
+    "qty": 370,
+    "amountMinor": 11423010,
+    "packages": 37,
+    "pcsPerPackage": 10,
+    "grossKg": "562.664",
+    "netKg": "444.000"
+   },
+   "findings": [
+    {
+     "ruleId": "PRC-001",
+     "severity": "blocker",
+     "message": "Unit price on the invoice differs from the purchase order."
+    }
+   ],
+   "title": "370 mini PCs to Hamburg",
+   "summary": "SHP-019: Rheinwerk Systeme GmbH (Germany), exported 2025-09-25, sea FCL Chennai to Hamburg. 370 NOS Industrial fanless mini PC, Intel N100, 8 GB (HS 8471.41) at USD 308.73. Total USD 114,230.10, gross 562.664 kg. Issues found: PRC-001."
+  },
+  {
+   "ref": "SHP-020",
+   "buyerKey": "rheinwerk",
+   "buyerName": "Rheinwerk Systeme GmbH",
+   "country": "DE",
+   "exportDate": "2025-12-18",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INMAA",
+   "pod": "DEHAM",
+   "incoterm": "CIF",
+   "place": "Chennai",
+   "payment": "TT_ADVANCE",
+   "invoiceNo": "EXP/020",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "MPC-N100-8G",
+     "description": "Industrial fanless mini PC, Intel N100, 8 GB",
+     "hs8": "84714110",
+     "qty": 130,
+     "uqc": "NOS",
+     "price": "313.65"
+    }
+   ],
+   "totals": {
+    "qty": 130,
+    "amountMinor": 4077450,
+    "packages": 13,
+    "pcsPerPackage": 10,
+    "grossKg": "195.884",
+    "netKg": "156.000"
+   },
+   "findings": [],
+   "title": "130 mini PCs to Hamburg",
+   "summary": "SHP-020: Rheinwerk Systeme GmbH (Germany), exported 2025-12-18, sea FCL Chennai to Hamburg. 130 NOS Industrial fanless mini PC, Intel N100, 8 GB (HS 8471.41) at USD 313.65. Total USD 40,774.50, gross 195.884 kg."
+  },
+  {
+   "ref": "SHP-021",
+   "buyerKey": "rheinwerk",
+   "buyerName": "Rheinwerk Systeme GmbH",
+   "country": "DE",
+   "exportDate": "2026-03-19",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INMAA",
+   "pod": "DEHAM",
+   "incoterm": "CIF",
+   "place": "Chennai",
+   "payment": "TT_ADVANCE",
+   "invoiceNo": "EXP/021",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "MPC-N100-8G",
+     "description": "Industrial fanless mini PC, Intel N100, 8 GB",
+     "hs8": "84714110",
+     "qty": 370,
+     "uqc": "NOS",
+     "price": "302.44"
+    }
+   ],
+   "totals": {
+    "qty": 370,
+    "amountMinor": 11190280,
+    "packages": 37,
+    "pcsPerPackage": 10,
+    "grossKg": "561.114",
+    "netKg": "444.000"
+   },
+   "findings": [],
+   "title": "370 mini PCs to Hamburg",
+   "summary": "SHP-021: Rheinwerk Systeme GmbH (Germany), exported 2026-03-19, sea FCL Chennai to Hamburg. 370 NOS Industrial fanless mini PC, Intel N100, 8 GB (HS 8471.41) at USD 302.44. Total USD 111,902.80, gross 561.114 kg."
+  },
+  {
+   "ref": "SHP-022",
+   "buyerKey": "rheinwerk",
+   "buyerName": "Rheinwerk Systeme GmbH",
+   "country": "DE",
+   "exportDate": "2026-06-25",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INMAA",
+   "pod": "DEHAM",
+   "incoterm": "CIF",
+   "place": "Chennai",
+   "payment": "TT_ADVANCE",
+   "invoiceNo": "EXP/022",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "MPC-N100-8G",
+     "description": "Industrial fanless mini PC, Intel N100, 8 GB",
+     "hs8": "84714110",
+     "qty": 140,
+     "uqc": "NOS",
+     "price": "318.79"
+    }
+   ],
+   "totals": {
+    "qty": 140,
+    "amountMinor": 4463060,
+    "packages": 14,
+    "pcsPerPackage": 10,
+    "grossKg": "209.819",
+    "netKg": "168.000"
+   },
+   "findings": [],
+   "title": "140 mini PCs to Hamburg",
+   "summary": "SHP-022: Rheinwerk Systeme GmbH (Germany), exported 2026-06-25, sea FCL Chennai to Hamburg. 140 NOS Industrial fanless mini PC, Intel N100, 8 GB (HS 8471.41) at USD 318.79. Total USD 44,630.60, gross 209.819 kg."
+  },
+  {
+   "ref": "SHP-023",
+   "buyerKey": "gulf",
+   "buyerName": "Gulf Souq Trading LLC",
+   "country": "AE",
+   "exportDate": "2025-02-13",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INTUT",
+   "pod": "AEJEA",
+   "incoterm": "CIF",
+   "place": "Tuticorin",
+   "payment": "LC",
+   "invoiceNo": "EXP/023",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "SH-120-WHT",
+     "description": "Men's cotton woven casual shirt, white, 120 GSM",
+     "hs8": "62052000",
+     "qty": 1740,
+     "uqc": "PCS",
+     "price": "5.22"
+    }
+   ],
+   "totals": {
+    "qty": 1740,
+    "amountMinor": 908280,
+    "packages": 58,
+    "pcsPerPackage": 30,
+    "grossKg": "542.955",
+    "netKg": "435.000"
+   },
+   "findings": [],
+   "title": "1,740 shirts to Jebel Ali",
+   "summary": "SHP-023: Gulf Souq Trading LLC (United Arab Emirates), exported 2025-02-13, sea FCL Tuticorin to Jebel Ali. 1,740 PCS Men's cotton woven casual shirt, white, 120 GSM (HS 6205.20) at USD 5.22. Total USD 9,082.80, gross 542.955 kg."
+  },
+  {
+   "ref": "SHP-024",
+   "buyerKey": "gulf",
+   "buyerName": "Gulf Souq Trading LLC",
+   "country": "AE",
+   "exportDate": "2025-05-22",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INTUT",
+   "pod": "AEJEA",
+   "incoterm": "CIF",
+   "place": "Tuticorin",
+   "payment": "LC",
+   "invoiceNo": "EXP/024",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "TS-180-BLK",
+     "description": "Men's 100% cotton knitted crew-neck T-shirt, black, 180 GSM",
+     "hs8": "61091000",
+     "qty": 2850,
+     "uqc": "PCS",
+     "price": "3.42"
+    }
+   ],
+   "totals": {
+    "qty": 2850,
+    "amountMinor": 974700,
+    "packages": 57,
+    "pcsPerPackage": 50,
+    "grossKg": "1061.510",
+    "netKg": "826.500"
+   },
+   "findings": [],
+   "title": "2,850 T-shirts to Jebel Ali",
+   "summary": "SHP-024: Gulf Souq Trading LLC (United Arab Emirates), exported 2025-05-22, sea FCL Tuticorin to Jebel Ali. 2,850 PCS Men's 100% cotton knitted crew-neck T-shirt, black, 180 GSM (HS 6109.10) at USD 3.42. Total USD 9,747.00, gross 1,061.51 kg."
+  },
+  {
+   "ref": "SHP-025",
+   "buyerKey": "gulf",
+   "buyerName": "Gulf Souq Trading LLC",
+   "country": "AE",
+   "exportDate": "2025-08-14",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INTUT",
+   "pod": "AEJEA",
+   "incoterm": "CIF",
+   "place": "Tuticorin",
+   "payment": "LC",
+   "invoiceNo": "EXP/025",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "TS-180-BLK",
+     "description": "Men's 100% cotton knitted crew-neck T-shirt, black, 180 GSM",
+     "hs8": "61091000",
+     "qty": 5150,
+     "uqc": "PCS",
+     "price": "3.37"
+    },
+    {
+     "style": "SH-120-WHT",
+     "description": "Men's cotton woven casual shirt, white, 120 GSM",
+     "hs8": "62052000",
+     "qty": 1530,
+     "uqc": "PCS",
+     "price": "5.36"
+    }
+   ],
+   "totals": {
+    "qty": 6680,
+    "amountMinor": 2555630,
+    "packages": 134,
+    "pcsPerPackage": 50,
+    "grossKg": "2360.919",
+    "netKg": "1876.000"
+   },
+   "findings": [],
+   "title": "6,680 T-shirts to Jebel Ali",
+   "summary": "SHP-025: Gulf Souq Trading LLC (United Arab Emirates), exported 2025-08-14, sea FCL Tuticorin to Jebel Ali. 5,150 PCS Men's 100% cotton knitted crew-neck T-shirt, black, 180 GSM (HS 6109.10) at USD 3.37; 1,530 PCS Men's cotton woven casual shirt, white, 120 GSM (HS 6205.20) at USD 5.36. Total USD 25,556.30, gross 2,360.919 kg."
+  },
+  {
+   "ref": "SHP-026",
+   "buyerKey": "gulf",
+   "buyerName": "Gulf Souq Trading LLC",
+   "country": "AE",
+   "exportDate": "2025-11-20",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INTUT",
+   "pod": "AEJEA",
+   "incoterm": "CIF",
+   "place": "Tuticorin",
+   "payment": "LC",
+   "invoiceNo": "EXP/026",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "TS-180-BLK",
+     "description": "Men's 100% cotton knitted crew-neck T-shirt, black, 180 GSM",
+     "hs8": "61091000",
+     "qty": 4950,
+     "uqc": "PCS",
+     "price": "3.42"
+    },
+    {
+     "style": "SH-120-WHT",
+     "description": "Men's cotton woven casual shirt, white, 120 GSM",
+     "hs8": "62052000",
+     "qty": 3300,
+     "uqc": "PCS",
+     "price": "5.37"
+    }
+   ],
+   "totals": {
+    "qty": 8250,
+    "amountMinor": 3465000,
+    "packages": 165,
+    "pcsPerPackage": 50,
+    "grossKg": "2826.641",
+    "netKg": "2260.500"
+   },
+   "findings": [],
+   "title": "8,250 T-shirts to Jebel Ali",
+   "summary": "SHP-026: Gulf Souq Trading LLC (United Arab Emirates), exported 2025-11-20, sea FCL Tuticorin to Jebel Ali. 4,950 PCS Men's 100% cotton knitted crew-neck T-shirt, black, 180 GSM (HS 6109.10) at USD 3.42; 3,300 PCS Men's cotton woven casual shirt, white, 120 GSM (HS 6205.20) at USD 5.37. Total USD 34,650.00, gross 2,826.641 kg."
+  },
+  {
+   "ref": "SHP-027",
+   "buyerKey": "gulf",
+   "buyerName": "Gulf Souq Trading LLC",
+   "country": "AE",
+   "exportDate": "2026-02-12",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INTUT",
+   "pod": "AEJEA",
+   "incoterm": "CIF",
+   "place": "Tuticorin",
+   "payment": "LC",
+   "invoiceNo": "EXP/027",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "TS-180-BLK",
+     "description": "Men's 100% cotton knitted crew-neck T-shirt, black, 180 GSM",
+     "hs8": "61091000",
+     "qty": 2750,
+     "uqc": "PCS",
+     "price": "3.30"
+    }
+   ],
+   "totals": {
+    "qty": 2750,
+    "amountMinor": 907500,
+    "packages": 55,
+    "pcsPerPackage": 50,
+    "grossKg": "1017.034",
+    "netKg": "797.500"
+   },
+   "findings": [],
+   "title": "2,750 T-shirts to Jebel Ali",
+   "summary": "SHP-027: Gulf Souq Trading LLC (United Arab Emirates), exported 2026-02-12, sea FCL Tuticorin to Jebel Ali. 2,750 PCS Men's 100% cotton knitted crew-neck T-shirt, black, 180 GSM (HS 6109.10) at USD 3.30. Total USD 9,075.00, gross 1,017.034 kg."
+  },
+  {
+   "ref": "SHP-028",
+   "buyerKey": "gulf",
+   "buyerName": "Gulf Souq Trading LLC",
+   "country": "AE",
+   "exportDate": "2026-07-16",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INTUT",
+   "pod": "AEJEA",
+   "incoterm": "CIF",
+   "place": "Tuticorin",
+   "payment": "LC",
+   "invoiceNo": "EXP/028",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "TS-180-BLK",
+     "description": "Men's 100% cotton knitted crew-neck T-shirt, black, 180 GSM",
+     "hs8": "61091000",
+     "qty": 3100,
+     "uqc": "PCS",
+     "price": "3.36"
+    }
+   ],
+   "totals": {
+    "qty": 3100,
+    "amountMinor": 1041600,
+    "packages": 62,
+    "pcsPerPackage": 50,
+    "grossKg": "1116.068",
+    "netKg": "899.000"
+   },
+   "findings": [],
+   "title": "3,100 T-shirts to Jebel Ali",
+   "summary": "SHP-028: Gulf Souq Trading LLC (United Arab Emirates), exported 2026-07-16, sea FCL Tuticorin to Jebel Ali. 3,100 PCS Men's 100% cotton knitted crew-neck T-shirt, black, 180 GSM (HS 6109.10) at USD 3.36. Total USD 10,416.00, gross 1,116.068 kg."
+  },
+  {
+   "ref": "SHP-029",
+   "buyerKey": "maple",
+   "buyerName": "Maple Leaf Outfitters Inc",
+   "country": "CA",
+   "exportDate": "2025-04-10",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INTUT",
+   "pod": "CAVAN",
+   "incoterm": "FOB",
+   "place": "Tuticorin",
+   "payment": "TT_AFTER",
+   "invoiceNo": "EXP/029",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "HD-320-GRY",
+     "description": "Men's cotton fleece pullover hoodie, grey, 320 GSM",
+     "hs8": "61102000",
+     "qty": 2975,
+     "uqc": "PCS",
+     "price": "8.93"
+    }
+   ],
+   "totals": {
+    "qty": 2975,
+    "amountMinor": 2656675,
+    "packages": 119,
+    "pcsPerPackage": 25,
+    "grossKg": "2109.827",
+    "netKg": "1636.250"
+   },
+   "findings": [],
+   "title": "2,975 hoodies to Vancouver",
+   "summary": "SHP-029: Maple Leaf Outfitters Inc (Canada), exported 2025-04-10, sea FCL Tuticorin to Vancouver. 2,975 PCS Men's cotton fleece pullover hoodie, grey, 320 GSM (HS 6110.20) at USD 8.93. Total USD 26,566.75, gross 2,109.827 kg."
+  },
+  {
+   "ref": "SHP-030",
+   "buyerKey": "maple",
+   "buyerName": "Maple Leaf Outfitters Inc",
+   "country": "CA",
+   "exportDate": "2025-07-03",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INTUT",
+   "pod": "CAVAN",
+   "incoterm": "FOB",
+   "place": "Tuticorin",
+   "payment": "TT_AFTER",
+   "invoiceNo": "EXP/030",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "HD-320-GRY",
+     "description": "Men's cotton fleece pullover hoodie, grey, 320 GSM",
+     "hs8": "61102000",
+     "qty": 1350,
+     "uqc": "PCS",
+     "price": "8.93"
+    }
+   ],
+   "totals": {
+    "qty": 1350,
+    "amountMinor": 1205550,
+    "packages": 54,
+    "pcsPerPackage": 25,
+    "grossKg": "931.559",
+    "netKg": "742.500"
+   },
+   "findings": [],
+   "title": "1,350 hoodies to Vancouver",
+   "summary": "SHP-030: Maple Leaf Outfitters Inc (Canada), exported 2025-07-03, sea FCL Tuticorin to Vancouver. 1,350 PCS Men's cotton fleece pullover hoodie, grey, 320 GSM (HS 6110.20) at USD 8.93. Total USD 12,055.50, gross 931.559 kg."
+  },
+  {
+   "ref": "SHP-031",
+   "buyerKey": "maple",
+   "buyerName": "Maple Leaf Outfitters Inc",
+   "country": "CA",
+   "exportDate": "2025-09-18",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INTUT",
+   "pod": "CAVAN",
+   "incoterm": "FOB",
+   "place": "Tuticorin",
+   "payment": "TT_AFTER",
+   "invoiceNo": "EXP/031",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "HD-320-GRY",
+     "description": "Men's cotton fleece pullover hoodie, grey, 320 GSM",
+     "hs8": "61102000",
+     "qty": 1875,
+     "uqc": "PCS",
+     "price": "8.85"
+    }
+   ],
+   "totals": {
+    "qty": 1875,
+    "amountMinor": 1659375,
+    "packages": 75,
+    "pcsPerPackage": 25,
+    "grossKg": "1314.129",
+    "netKg": "1031.250"
+   },
+   "findings": [],
+   "title": "1,875 hoodies to Vancouver",
+   "summary": "SHP-031: Maple Leaf Outfitters Inc (Canada), exported 2025-09-18, sea FCL Tuticorin to Vancouver. 1,875 PCS Men's cotton fleece pullover hoodie, grey, 320 GSM (HS 6110.20) at USD 8.85. Total USD 16,593.75, gross 1,314.129 kg."
+  },
+  {
+   "ref": "SHP-032",
+   "buyerKey": "maple",
+   "buyerName": "Maple Leaf Outfitters Inc",
+   "country": "CA",
+   "exportDate": "2025-12-11",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INTUT",
+   "pod": "CAVAN",
+   "incoterm": "FOB",
+   "place": "Tuticorin",
+   "payment": "TT_AFTER",
+   "invoiceNo": "EXP/032",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "HD-320-GRY",
+     "description": "Men's cotton fleece pullover hoodie, grey, 320 GSM",
+     "hs8": "61102000",
+     "qty": 1675,
+     "uqc": "PCS",
+     "price": "9.11"
+    }
+   ],
+   "totals": {
+    "qty": 1675,
+    "amountMinor": 1525925,
+    "packages": 67,
+    "pcsPerPackage": 25,
+    "grossKg": "1157.427",
+    "netKg": "921.250"
+   },
+   "findings": [],
+   "title": "1,675 hoodies to Vancouver",
+   "summary": "SHP-032: Maple Leaf Outfitters Inc (Canada), exported 2025-12-11, sea FCL Tuticorin to Vancouver. 1,675 PCS Men's cotton fleece pullover hoodie, grey, 320 GSM (HS 6110.20) at USD 9.11. Total USD 15,259.25, gross 1,157.427 kg."
+  },
+  {
+   "ref": "SHP-033",
+   "buyerKey": "brooklyn",
+   "buyerName": "Brooklyn Basics LLC",
+   "country": "US",
+   "exportDate": "2026-01-15",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INTUT",
+   "pod": "USNYC",
+   "incoterm": "FOB",
+   "place": "Tuticorin",
+   "payment": "TT_AFTER",
+   "invoiceNo": "EXP/033",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "TS-180-WHT",
+     "description": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+     "hs8": "61091000",
+     "qty": 4450,
+     "uqc": "PCS",
+     "price": "3.40"
+    },
+    {
+     "style": "TS-180-BLK",
+     "description": "Men's 100% cotton knitted crew-neck T-shirt, black, 180 GSM",
+     "hs8": "61091000",
+     "qty": 4350,
+     "uqc": "PCS",
+     "price": "3.34"
+    }
+   ],
+   "totals": {
+    "qty": 8800,
+    "amountMinor": 2965900,
+    "packages": 176,
+    "pcsPerPackage": 50,
+    "grossKg": "3205.997",
+    "netKg": "2552.000"
+   },
+   "findings": [],
+   "title": "8,800 T-shirts to New York",
+   "summary": "SHP-033: Brooklyn Basics LLC (United States), exported 2026-01-15, sea FCL Tuticorin to New York. 4,450 PCS Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM (HS 6109.10) at USD 3.40; 4,350 PCS Men's 100% cotton knitted crew-neck T-shirt, black, 180 GSM (HS 6109.10) at USD 3.34. Total USD 29,659.00, gross 3,205.997 kg."
+  },
+  {
+   "ref": "SHP-034",
+   "buyerKey": "brooklyn",
+   "buyerName": "Brooklyn Basics LLC",
+   "country": "US",
+   "exportDate": "2026-04-09",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INTUT",
+   "pod": "USNYC",
+   "incoterm": "FOB",
+   "place": "Tuticorin",
+   "payment": "TT_AFTER",
+   "invoiceNo": "EXP/034",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "TS-180-WHT",
+     "description": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+     "hs8": "61091000",
+     "qty": 3300,
+     "uqc": "PCS",
+     "price": "3.43"
+    },
+    {
+     "style": "TS-180-BLK",
+     "description": "Men's 100% cotton knitted crew-neck T-shirt, black, 180 GSM",
+     "hs8": "61091000",
+     "qty": 2900,
+     "uqc": "PCS",
+     "price": "3.33"
+    }
+   ],
+   "totals": {
+    "qty": 6200,
+    "amountMinor": 2097600,
+    "packages": 124,
+    "pcsPerPackage": 50,
+    "grossKg": "2291.999",
+    "netKg": "1798.000"
+   },
+   "findings": [
+    {
+     "ruleId": "DOC-002",
+     "severity": "blocker",
+     "message": "GST invoice number differs from the commercial invoice number."
+    }
+   ],
+   "title": "6,200 T-shirts to New York",
+   "summary": "SHP-034: Brooklyn Basics LLC (United States), exported 2026-04-09, sea FCL Tuticorin to New York. 3,300 PCS Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM (HS 6109.10) at USD 3.43; 2,900 PCS Men's 100% cotton knitted crew-neck T-shirt, black, 180 GSM (HS 6109.10) at USD 3.33. Total USD 20,976.00, gross 2,291.999 kg. Issues found: DOC-002."
+  },
+  {
+   "ref": "SHP-035",
+   "buyerKey": "brooklyn",
+   "buyerName": "Brooklyn Basics LLC",
+   "country": "US",
+   "exportDate": "2026-07-30",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INTUT",
+   "pod": "USNYC",
+   "incoterm": "FOB",
+   "place": "Tuticorin",
+   "payment": "TT_AFTER",
+   "invoiceNo": "EXP/035",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "TS-180-WHT",
+     "description": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+     "hs8": "61091000",
+     "qty": 2500,
+     "uqc": "PCS",
+     "price": "3.36"
+    },
+    {
+     "style": "TS-180-BLK",
+     "description": "Men's 100% cotton knitted crew-neck T-shirt, black, 180 GSM",
+     "hs8": "61091000",
+     "qty": 2150,
+     "uqc": "PCS",
+     "price": "3.41"
+    }
+   ],
+   "totals": {
+    "qty": 4650,
+    "amountMinor": 1573150,
+    "packages": 93,
+    "pcsPerPackage": 50,
+    "grossKg": "1686.143",
+    "netKg": "1348.500"
+   },
+   "findings": [],
+   "title": "4,650 T-shirts to New York",
+   "summary": "SHP-035: Brooklyn Basics LLC (United States), exported 2026-07-30, sea FCL Tuticorin to New York. 2,500 PCS Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM (HS 6109.10) at USD 3.36; 2,150 PCS Men's 100% cotton knitted crew-neck T-shirt, black, 180 GSM (HS 6109.10) at USD 3.41. Total USD 15,731.50, gross 1,686.143 kg."
+  },
+  {
+   "ref": "SHP-036",
+   "buyerKey": "brooklyn",
+   "buyerName": "Brooklyn Basics LLC",
+   "country": "US",
+   "exportDate": "2026-10-22",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INTUT",
+   "pod": "USNYC",
+   "incoterm": "FOB",
+   "place": "Tuticorin",
+   "payment": "TT_AFTER",
+   "invoiceNo": "EXP/036",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "TS-180-WHT",
+     "description": "Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM",
+     "hs8": "61091000",
+     "qty": 3500,
+     "uqc": "PCS",
+     "price": "3.44"
+    },
+    {
+     "style": "TS-180-BLK",
+     "description": "Men's 100% cotton knitted crew-neck T-shirt, black, 180 GSM",
+     "hs8": "61091000",
+     "qty": 5650,
+     "uqc": "PCS",
+     "price": "3.46"
+    }
+   ],
+   "totals": {
+    "qty": 9150,
+    "amountMinor": 3158900,
+    "packages": 183,
+    "pcsPerPackage": 50,
+    "grossKg": "3348.632",
+    "netKg": "2653.500"
+   },
+   "findings": [],
+   "title": "9,150 T-shirts to New York",
+   "summary": "SHP-036: Brooklyn Basics LLC (United States), exported 2026-10-22, sea FCL Tuticorin to New York. 3,500 PCS Men's 100% cotton knitted crew-neck T-shirt, white, 180 GSM (HS 6109.10) at USD 3.44; 5,650 PCS Men's 100% cotton knitted crew-neck T-shirt, black, 180 GSM (HS 6109.10) at USD 3.46. Total USD 31,589.00, gross 3,348.632 kg."
+  },
+  {
+   "ref": "SHP-037",
+   "buyerKey": "nordic",
+   "buyerName": "Nordic Knit AB",
+   "country": "SE",
+   "exportDate": "2025-05-29",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INTUT",
+   "pod": "SEGOT",
+   "incoterm": "FOB",
+   "place": "Tuticorin",
+   "payment": "LC",
+   "invoiceNo": "EXP/037",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "HD-320-GRY",
+     "description": "Men's cotton fleece pullover hoodie, grey, 320 GSM",
+     "hs8": "61102000",
+     "qty": 2725,
+     "uqc": "PCS",
+     "price": "8.91"
+    }
+   ],
+   "totals": {
+    "qty": 2725,
+    "amountMinor": 2427975,
+    "packages": 109,
+    "pcsPerPackage": 25,
+    "grossKg": "1921.426",
+    "netKg": "1498.750"
+   },
+   "findings": [],
+   "title": "2,725 hoodies to Gothenburg",
+   "summary": "SHP-037: Nordic Knit AB (Sweden), exported 2025-05-29, sea FCL Tuticorin to Gothenburg. 2,725 PCS Men's cotton fleece pullover hoodie, grey, 320 GSM (HS 6110.20) at USD 8.91. Total USD 24,279.75, gross 1,921.426 kg."
+  },
+  {
+   "ref": "SHP-038",
+   "buyerKey": "nordic",
+   "buyerName": "Nordic Knit AB",
+   "country": "SE",
+   "exportDate": "2025-10-16",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INTUT",
+   "pod": "SEGOT",
+   "incoterm": "FOB",
+   "place": "Tuticorin",
+   "payment": "LC",
+   "invoiceNo": "EXP/038",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "HD-320-GRY",
+     "description": "Men's cotton fleece pullover hoodie, grey, 320 GSM",
+     "hs8": "61102000",
+     "qty": 1900,
+     "uqc": "PCS",
+     "price": "8.71"
+    }
+   ],
+   "totals": {
+    "qty": 1900,
+    "amountMinor": 1654900,
+    "packages": 76,
+    "pcsPerPackage": 25,
+    "grossKg": "1328.129",
+    "netKg": "1045.000"
+   },
+   "findings": [],
+   "title": "1,900 hoodies to Gothenburg",
+   "summary": "SHP-038: Nordic Knit AB (Sweden), exported 2025-10-16, sea FCL Tuticorin to Gothenburg. 1,900 PCS Men's cotton fleece pullover hoodie, grey, 320 GSM (HS 6110.20) at USD 8.71. Total USD 16,549.00, gross 1,328.129 kg."
+  },
+  {
+   "ref": "SHP-039",
+   "buyerKey": "nordic",
+   "buyerName": "Nordic Knit AB",
+   "country": "SE",
+   "exportDate": "2026-01-29",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INTUT",
+   "pod": "SEGOT",
+   "incoterm": "FOB",
+   "place": "Tuticorin",
+   "payment": "LC",
+   "invoiceNo": "EXP/039",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "HD-320-GRY",
+     "description": "Men's cotton fleece pullover hoodie, grey, 320 GSM",
+     "hs8": "61102000",
+     "qty": 1425,
+     "uqc": "PCS",
+     "price": "8.84"
+    }
+   ],
+   "totals": {
+    "qty": 1425,
+    "amountMinor": 1259700,
+    "packages": 57,
+    "pcsPerPackage": 25,
+    "grossKg": "993.233",
+    "netKg": "783.750"
+   },
+   "findings": [],
+   "title": "1,425 hoodies to Gothenburg",
+   "summary": "SHP-039: Nordic Knit AB (Sweden), exported 2026-01-29, sea FCL Tuticorin to Gothenburg. 1,425 PCS Men's cotton fleece pullover hoodie, grey, 320 GSM (HS 6110.20) at USD 8.84. Total USD 12,597.00, gross 993.233 kg."
+  },
+  {
+   "ref": "SHP-040",
+   "buyerKey": "nordic",
+   "buyerName": "Nordic Knit AB",
+   "country": "SE",
+   "exportDate": "2026-06-11",
+   "mode": "SEA",
+   "load": "FCL",
+   "pol": "INTUT",
+   "pod": "SEGOT",
+   "incoterm": "FOB",
+   "place": "Tuticorin",
+   "payment": "LC",
+   "invoiceNo": "EXP/040",
+   "currency": "USD",
+   "lines": [
+    {
+     "style": "HD-320-GRY",
+     "description": "Men's cotton fleece pullover hoodie, grey, 320 GSM",
+     "hs8": "61102000",
+     "qty": 1975,
+     "uqc": "PCS",
+     "price": "9.09"
+    }
+   ],
+   "totals": {
+    "qty": 1975,
+    "amountMinor": 1795275,
+    "packages": 79,
+    "pcsPerPackage": 25,
+    "grossKg": "1392.746",
+    "netKg": "1086.250"
+   },
+   "findings": [],
+   "title": "1,975 hoodies to Gothenburg",
+   "summary": "SHP-040: Nordic Knit AB (Sweden), exported 2026-06-11, sea FCL Tuticorin to Gothenburg. 1,975 PCS Men's cotton fleece pullover hoodie, grey, 320 GSM (HS 6110.20) at USD 9.09. Total USD 17,952.75, gross 1,392.746 kg."
+  }
+ ]
+}
