@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NiryatIQ: finale demo video (LogiTHON 3.0, PS 2)</title>
+<meta name="description" content="Watch the NiryatIQ finale demo: one export shipment from papers in to the owner's phone approval.">
+<meta property="og:title" content="NiryatIQ: finale demo video">
+<meta property="og:image" content="poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f8f9fc; --surface:#fff; --ink:#0b1022; --muted:#555d72; --line:rgba(11,16,34,.1); --cobalt:#2447e6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0b0c0f; --surface:#121418; --ink:#ececef; --muted:#9b9fa8; --line:rgba(236,236,239,.1); --cobalt:#6d86ff; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 Geist, system-ui, sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:32px 20px 64px; }
+  header { display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  h1 { font:400 44px/1.05 "Instrument Serif", serif; margin:0; letter-spacing:-.5px; }
+  h1 em { color:var(--cobalt); }
+  header p { margin:6px 0 0; color:var(--muted); }
+  nav a { color:var(--ink); margin-left:16px; font-size:15px; }
+  .player { margin-top:24px; background:#000; border-radius:16px; overflow:hidden; border:1px solid var(--line); }
+  video { display:block; width:100%; aspect-ratio:16/9; background:#000; }
+  .bar { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:14px; }
+  .group { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  .group span { color:var(--muted); font-size:14px; margin-right:4px; }
+  button { font:inherit; font-size:14px; padding:7px 12px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; }
+  button[aria-pressed="true"] { background:var(--cobalt); border-color:var(--cobalt); color:#fff; }
+  button:focus-visible, a:focus-visible { outline:2px solid var(--cobalt); outline-offset:2px; }
+  h2 { font-size:18px; margin:36px 0 10px; }
+  ol { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:8px; }
+  ol button { width:100%; text-align:left; border-radius:12px; padding:10px 14px; display:flex; gap:12px; }
+  ol button time { font-variant-numeric:tabular-nums; color:var(--muted); min-width:3.2em; }
+  ol button.on { border-color:var(--cobalt); box-shadow: inset 0 0 0 1px var(--cobalt); }
+  .links { margin-top:36px; color:var(--muted); font-size:15px; }
+  .links a { color:var(--ink); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Niryat<em>IQ</em>: the finale demo</h1>
+      <p>One export shipment, from papers in to the owner's phone approval. LogiTHON 3.0 finale, Problem Statement 2, Team Paradigm.</p>
+    </div>
+    <nav><a href="https://niryatiqai.vercel.app">Live site</a><a href="https://github.com/Abhishek222983101/niryatiq">Code</a></nav>
+  </header>
+
+  <div class="player">
+    <video id="v" controls preload="metadata" poster="poster.jpg" playsinline>
+      <source src="niryatiq-finale.mp4" type="video/mp4">
+      Your browser can't play this video. <a href="niryatiq-finale.mp4">Download it</a>.
+    </video>
+  </div>
+
+  <div class="bar">
+    <div class="group" role="group" aria-label="Version">
+      <span>Version</span>
+      <button data-src="niryatiq-finale.mp4" aria-pressed="true">Full, narrated (6:35)</button>
+      <button data-src="niryatiq-demo-3x.mp4" aria-pressed="false">Quick look, 3x (2:12)</button>
+    </div>
+    <div class="group" role="group" aria-label="Playback speed">
+      <span>Speed</span>
+      <button data-rate="1" aria-pressed="true">1x</button>
+      <button data-rate="1.5" aria-pressed="false">1.5x</button>
+      <button data-rate="2" aria-pressed="false">2x</button>
+      <button data-rate="3" aria-pressed="false">3x</button>
+    </div>
+  </div>
+
+  <h2 id="chapters-h">Chapters <small style="color:var(--muted);font-weight:400">(full version)</small></h2>
+  <ol id="chapters" aria-labelledby="chapters-h"></ol>
+
+  <p class="links">
+    Try it yourself: <a href="https://niryatiqai.vercel.app/app/s/SHP-118">the live desk</a> ·
+    <a href="https://niryatiqai.vercel.app/proof">proof</a> ·
+    <a href="https://niryatiqai.vercel.app/proof#schemes">schemes and the law</a> ·
+    <a href="https://github.com/Abhishek222983101/niryatiq/releases/tag/finale-2026-12-13">deck and downloads</a>
+  </p>
+</main>
+<script>
+  const v = document.getElementById("v");
+  const chapters = [
+    [0, "The problem: Ramesh and one typo"], [50.4, "Problem statement 2"], [62.3, "Our answer: one verified record"],
+    [76.9, "Seven agents"], [129.9, "Drop the papers"], [145.5, "No-Go: five blockers"], [152.7, "Every paper side by side"],
+    [185.5, "Accept the fixes → Go"], [194.0, "Ten documents, 0 differences"], [204.3, "Hand-off to the CHA"],
+    [210.9, "The CHA checklist comes back"], [224.6, "The phone call: 'haan'"], [235.2, "App, email, then a call"],
+    [241.9, "Around every shipment"], [314.5, "Ask in plain English"], [324.9, "Inside XportPRO"],
+    [353.2, "Live architecture"], [362.6, "Proof"], [382.7, "Close"],
+  ];
+  const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  const list = document.getElementById("chapters");
+  chapters.forEach(([t, label]) => {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.innerHTML = `<time>${fmt(t)}</time><span>${label}</span>`;
+    b.onclick = () => { if (!v.currentSrc.endsWith("niryatiq-finale.mp4")) switchSrc("niryatiq-finale.mp4"); v.currentTime = t; v.play(); };
+    li.appendChild(b); list.appendChild(li);
+  });
+  const btns = [...list.querySelectorAll("button")];
+  v.addEventListener("timeupdate", () => {
+    if (!v.currentSrc.endsWith("niryatiq-finale.mp4")) return btns.forEach((b) => b.classList.remove("on"));
+    let i = 0; chapters.forEach(([t], k) => { if (v.currentTime >= t) i = k; });
+    btns.forEach((b, k) => b.classList.toggle("on", k === i));
+  });
+  const press = (sel, el) => document.querySelectorAll(sel).forEach((b) => b.setAttribute("aria-pressed", String(b === el)));
+  let rate = 1;
+  function switchSrc(src) {
+    v.src = src; v.load(); v.playbackRate = rate;
+    press("[data-src]", document.querySelector(`[data-src="${src}"]`));
+  }
+  document.querySelectorAll("[data-src]").forEach((b) => b.onclick = () => { switchSrc(b.dataset.src); v.play(); });
+  document.querySelectorAll("[data-rate]").forEach((b) => b.onclick = () => { rate = Number(b.dataset.rate); v.playbackRate = rate; press("[data-rate]", b); });
+  v.addEventListener("loadedmetadata", () => { v.playbackRate = rate; });
+  const t = Number(new URLSearchParams(location.search).get("t")); if (t) v.addEventListener("loadedmetadata", () => { v.currentTime = t; }, { once: true });
+</script>
+</body>
+</html>
