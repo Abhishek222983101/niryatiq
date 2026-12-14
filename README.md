@@ -21,7 +21,7 @@
 
 [**▶ Live site**](https://niryatiqai.vercel.app) &nbsp;·&nbsp;
 [**🖥 Live desk (SHP-118)**](https://niryatiqai.vercel.app/app/s/SHP-118) &nbsp;·&nbsp;
-[**🎬 Finale video (6:35)**](https://github.com/Abhishek222983101/niryatiq/releases/download/finale-2026-12-13/niryatiq-finale.mp4) &nbsp;·&nbsp;
+[**🎬 Watch the demo (6:35)**](https://abhishek222983101.github.io/niryatiq/) &nbsp;·&nbsp;
 [**📊 Deck**](https://github.com/Abhishek222983101/niryatiq/releases/download/finale-2026-12-13/NiryatIQ-LogiTHON-Finale.pptx) &nbsp;·&nbsp;
 [**🧾 Proof**](https://niryatiqai.vercel.app/proof) &nbsp;·&nbsp;
 [**⚖️ Schemes and the law**](https://niryatiqai.vercel.app/proof#schemes) &nbsp;·&nbsp;
@@ -30,9 +30,15 @@
 
 <br>
 
+<a href="https://abhishek222983101.github.io/niryatiq/"><img src="docs/assets/finale/video-poster-play.jpg" alt="Watch the finale demo video (6 min 35 s): opens the player with chapters" width="86%"></a>
+
+<sub><b><a href="https://abhishek222983101.github.io/niryatiq/">▶ Watch the full demo with chapters and 1x-3x speed</a></b> (6 min 35 s, plays in the browser)</sub>
+
+<br><br>
+
 <img src="docs/assets/finale/tour.gif" alt="The whole product at 3x speed: papers in, No-Go with five blockers, fixes accepted, ten documents, hand-off, the CHA checklist back-check and the phone approval" width="86%">
 
-<sub>The finale demo at 3x speed. Full narrated version: <a href="https://github.com/Abhishek222983101/niryatiq/releases/download/finale-2026-12-13/niryatiq-finale.mp4">niryatiq-finale.mp4</a> (6 min 35 s).</sub>
+<sub>The same demo at 3x speed, as a silent loop.</sub>
 
 </div>
 
@@ -248,11 +254,13 @@ pnpm install && pnpm eval:findings && pnpm check:proof && pnpm test
 
 Large files live on the GitHub Release [**finale-2026-12-13**](https://github.com/Abhishek222983101/niryatiq/releases/tag/finale-2026-12-13), not in git.
 
-<a href="https://github.com/Abhishek222983101/niryatiq/releases/download/finale-2026-12-13/niryatiq-finale.mp4"><img src="docs/assets/finale/video-poster.jpg" alt="Finale video: click to download (6 min 35 s)" width="70%"></a>
+**Watch it in the browser:** https://abhishek222983101.github.io/niryatiq/ (player with 19 chapters, 1x / 1.5x / 2x / 3x, full or 3x version). Link to a moment with `?t=<seconds>`, e.g. [the phone call](https://abhishek222983101.github.io/niryatiq/?t=225).
+
+The watch page is served by GitHub Pages from the `gh-pages` branch (`index.html` + the two videos); `main` stays free of video files.
 
 | File | What | Rebuild from |
 |---|---|---|
-| `niryatiq-finale.mp4` | Finale video, narrated, 6:35, 1080p, -14 LUFS | `media/finale-video/` + `finale-video-media.tar` |
+| `niryatiq-finale.mp4` | Finale video, narrated, 6:35, 1080p, -14 LUFS ([watch online](https://abhishek222983101.github.io/niryatiq/)) | `media/finale-video/` + `finale-video-media.tar` |
 | `niryatiq-demo-3x.mp4` | The same at 3x speed (2:12), used on the deck's last slide | `ffmpeg` from the above |
 | `niryatiq-demo-screens.mp4` | Screens-only fallback (9:07) | `tools/record-finale.mjs` |
 | `NiryatIQ-LogiTHON-Finale.pptx` / `.pdf` | Finale deck, 24 slides, speaker notes on every slide | `presentation/finale-deck/` + `finale-deck-assets.tar` |

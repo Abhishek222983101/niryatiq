@@ -50,6 +50,7 @@ Subagents (`.claude/agents/`): `scout` (Haiku, find things), `shooter` (Haiku, s
 - Repo: `github.com/Abhishek222983101/niryatiq`, branch `main`; Round 1 lives on `round-1`. Commit as the GitHub noreply identity; push only when the owner says so.
 - Before a push: `pnpm check:secrets && pnpm check:boundaries && pnpm test`; nothing over 10 MB in `git status`. What is and isn't committed: README "Working on this repo".
 - Files over ~10 MB (video, deck, model, recordings) go to a GitHub Release (`gh release upload <tag> <file>`), linked from the README.
+- The demo video watch page is GitHub Pages from branch `gh-pages` (`index.html` + the mp4s): https://abhishek222983101.github.io/niryatiq/. Never put video files on `main`.
 - A push does not deploy (`vercel.json` git deploys off). Production: `npx vercel deploy --prod --yes`, then curl `/`, `/app`, `/proof`, `/api/v1/shipments/SHP-118`.
 
 ## When the owner says "handoff", "ship", "done"
