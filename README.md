@@ -1,6 +1,8 @@
 <div align="center">
 
-# NiryatIQ
+<img src="docs/assets/finale/banner.png" alt="NiryatIQ: export papers fanning into one verified record. No-Go with 5 blockers, Go with 10 documents and 0 differences, the owner says haan on the call" width="100%">
+
+<br>
 
 **Exporters retype the same numbers into a dozen papers for every shipment, and one slip costs a bank refusal, a stuck GST refund or a lost incentive.**
 **NiryatIQ reads every export paper, checks it against one verified record, writes the documents and hands them to the customs agent, inside XportPRO.**

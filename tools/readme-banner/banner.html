@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- README banner. Render: node tools/readme-banner/render.mjs → docs/assets/finale/banner.png -->
+<html><head><meta charset="utf-8"><style>
+  :root { --bg:#f8f9fc; --ink:#0b1022; --muted:#555d72; --line:rgba(11,16,34,.09); --cobalt:#2447e6; --risk:#c2261b; --good:#0b6a40; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { width:1200px; height:460px; background:transparent; }
+  .card { position:relative; width:1200px; height:460px; border-radius:28px; overflow:hidden;
+    background: radial-gradient(circle at 78% 42%, #e8ecfb 0, rgba(232,236,251,0) 55%), var(--bg);
+    border:1px solid var(--line); font-family:Geist, sans-serif; color:var(--ink); }
+  .dots { position:absolute; inset:0; background-image: radial-gradient(rgba(11,16,34,.11) 1px, transparent 1.2px); background-size:22px 22px; mask-image: linear-gradient(90deg, transparent 0, #000 45%, #000 100%); }
+  .left { position:absolute; left:64px; top:66px; width:500px; }
+  .brand { display:flex; align-items:center; gap:18px; }
+  .brand svg { width:58px; height:58px; }
+  h1 { font-family:"Instrument Serif", serif; font-weight:400; font-size:84px; letter-spacing:-1.5px; line-height:1; }
+  h1 em { font-style:italic; color:var(--cobalt); }
+  .tag { margin-top:26px; font-size:25px; line-height:1.3; font-weight:500; letter-spacing:-.2px; }
+  .sub { margin-top:14px; font-size:16px; line-height:1.55; color:var(--muted); max-width:450px; }
+  .meta { margin-top:30px; display:flex; gap:10px; flex-wrap:wrap; }
+  .meta span { font-size:13px; padding:7px 12px; border-radius:999px; background:#fff; border:1px solid var(--line); color:var(--ink); }
+  .meta span b { color:var(--cobalt); font-weight:600; }
+
+  /* 3D scene */
+  .scene { position:absolute; left:560px; top:0; width:640px; height:460px; perspective:1400px; }
+  .world { position:absolute; left:330px; top:236px; transform-style:preserve-3d; transform: rotateX(58deg) rotateZ(-38deg) scale3d(.84,.84,.84); }
+  .paper { position:absolute; width:150px; height:196px; left:-75px; top:-98px; border-radius:7px; background:#fff;
+    border:1px solid rgba(11,16,34,.12); box-shadow: 0 1px 0 rgba(11,16,34,.04); padding:13px 13px; transform-style:preserve-3d; }
+  .paper .t { font-size:11px; font-weight:600; letter-spacing:.1px; }
+  .paper .r { height:5px; border-radius:3px; background:#e6e9f2; margin-top:9px; }
+  .paper .r.s { width:62%; } .paper .r.m { width:82%; }
+  .paper .v { margin-top:10px; font-family:"Geist Mono", monospace; font-size:10.5px; display:flex; justify-content:space-between; color:var(--muted); }
+  .paper .v b { color:var(--ink); font-weight:500; }
+  .paper.bad .v.q b { color:var(--risk); }
+  .paper.bad { border-color: rgba(194,38,27,.45); }
+  .shadow { position:absolute; width:150px; height:196px; left:-75px; top:-98px; border-radius:8px; background:rgba(11,16,34,.10); filter:blur(10px); }
+  .record { position:absolute; width:210px; height:250px; left:-105px; top:-125px; border-radius:12px; background:var(--cobalt);
+    color:#fff; padding:18px; box-shadow: 0 0 0 1px rgba(36,71,230,.5); }
+  .record .t { font-size:13px; font-weight:600; opacity:.95; }
+  .record .ref { font-family:"Geist Mono", monospace; font-size:11px; opacity:.75; margin-top:3px; }
+  .record .row { display:flex; justify-content:space-between; font-family:"Geist Mono", monospace; font-size:11px; margin-top:12px; padding-top:9px; border-top:1px solid rgba(255,255,255,.18); }
+  .record .row b { font-weight:500; }
+  .edge { position:absolute; width:210px; height:16px; left:-105px; top:125px; background:#1a35b4; transform-origin:top; transform: rotateX(-90deg); border-radius:0 0 6px 6px; }
+  .edge2 { position:absolute; width:16px; height:250px; left:105px; top:-125px; background:#142a93; transform-origin:left; transform: rotateY(90deg); }
+  /* floating chips (flat, not in 3D) */
+  .chip { position:absolute; font-size:13px; padding:8px 12px; border-radius:10px; background:#fff; border:1px solid var(--line);
+    box-shadow: 0 6px 20px -8px rgba(11,16,34,.25); display:flex; align-items:center; gap:8px; white-space:nowrap; }
+  .dot { width:8px; height:8px; border-radius:50%; }
+  .chip.nogo { right:26px; top:150px; } .chip.nogo .dot { background:var(--risk); }
+  .chip.go { right:26px; top:396px; } .chip.go .dot { background:var(--good); }
+  .chip.call { left:10px; top:396px; } .chip.call .dot { background:var(--cobalt); }
+  .chip small { color:var(--muted); font-size:12px; }
+</style></head><body>
+<div class="card">
+  <div class="dots"></div>
+  <div class="left">
+    <div class="brand">
+      <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0b1022"/><circle cx="16" cy="16" r="9.5" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="16" cy="16" r="6" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="2 1.7"/><path d="M12.4 16.4l2.7 2.6 5.2-5.4" fill="none" stroke="#3fd08f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h1>Niryat<em>IQ</em></h1>
+    </div>
+    <p class="tag">Every document, rule and rupee for your export shipment.</p>
+    <p class="sub">Reads every export paper, checks it against one verified record, writes the documents and hands them to the customs agent. Inside XportPRO.</p>
+    <div class="meta"><span>LogiTHON 3.0 · <b>PS 2 finale</b></span><span><b>7</b> agents</span><span><b>22</b> cited rules</span></div>
+  </div>
+
+  <div class="scene">
+    <div class="world">
+      <div class="shadow" style="transform: translate3d(-270px,-160px,0)"></div>
+      <div class="shadow" style="transform: translate3d(-142px,-148px,0)"></div>
+      <div class="shadow" style="transform: translate3d(-14px,-136px,0)"></div>
+      <div class="shadow" style="transform: translate3d(114px,-124px,0)"></div>
+      <div class="shadow" style="width:210px;height:250px;left:-105px;top:-125px;transform: translate3d(-10px,150px,0)"></div>
+      <div style="position:absolute; transform-style:preserve-3d; transform: translate3d(-10px,150px,14px)">
+        <div class="edge"></div><div class="edge2"></div>
+        <div class="record">
+          <div class="t">Verified record</div><div class="ref">SHP-118 · Thames Street Apparel</div>
+          <div class="row"><span>Quantity</span><b>5,000 pcs</b></div>
+          <div class="row"><span>HS code</span><b>6109.10.00</b></div>
+          <div class="row"><span>Gross wt</span><b>1,840 kg</b></div>
+          <div class="row"><span>Scheme</span><b>RoSCTL + DBK</b></div>
+        </div>
+      </div>
+      <div class="paper" style="transform: translate3d(-270px,-160px,40px)"><div class="t">Buyer's order</div><div class="r m"></div><div class="r s"></div><div class="v"><span>Qty</span><b>5,000</b></div><div class="v"><span>HS</span><b>6109.10</b></div><div class="r"></div><div class="r s"></div></div>
+      <div class="paper" style="transform: translate3d(-142px,-148px,80px)"><div class="t">Commercial invoice</div><div class="r m"></div><div class="r s"></div><div class="v"><span>Qty</span><b>5,000</b></div><div class="v"><span>Price</span><b>3.20</b></div><div class="r"></div><div class="r s"></div></div>
+      <div class="paper bad" style="transform: translate3d(-14px,-136px,120px)"><div class="t">Packing list</div><div class="r m"></div><div class="r s"></div><div class="v q"><span>Qty</span><b>4,800</b></div><div class="v"><span>Gross</span><b>1,480</b></div><div class="r"></div><div class="r s"></div></div>
+      <div class="paper" style="transform: translate3d(114px,-124px,160px)"><div class="t">Letter of credit</div><div class="r m"></div><div class="r s"></div><div class="v"><span>Price</span><b>3.40</b></div><div class="v"><span>Expiry</span><b>15 Jan</b></div><div class="r"></div><div class="r s"></div></div>
+    </div>
+    <div class="chip nogo"><span class="dot"></span>No-Go · 5 blockers <small>₹ at risk shown</small></div>
+    <div class="chip go"><span class="dot"></span>Go · 10 documents, 0 differences</div>
+    <div class="chip call"><span class="dot"></span>Owner says "haan" on the call</div>
+  </div>
+</div>
+</body></html>
